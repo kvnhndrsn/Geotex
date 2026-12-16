@@ -162,7 +162,7 @@
     'Strata': 'logos/strata.svg',
     'US Fabrics': 'logos/usfabrics.png',
     'Typar': 'logos/typar.png',
-    'Tenax': 'logos/tenax.png?v=2',
+    'Tenax': 'logos/tenax.png?v=3',
     'TenCate Geosynthetics': 'logos/tencate.png'
   };
 
