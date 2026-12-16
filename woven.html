@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Woven geotextiles — GeoMatch</title>
+  <meta name="description" content="One big table of woven geotextiles.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="fonts.css?v=2">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('geomatch-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (err) {}
+  </script>
+  <link rel="stylesheet" href="style.css?v=42">
+</head>
+<body class="page-finder cat-woven">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <nav class="site-nav" aria-label="Main">
+        <a href="woven.html" aria-current="page">Woven</a>
+        <a href="nonwoven.html">Non-woven</a>
+        <a href="geogrids.html">Geogrids / Composites</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" class="theme-btn" data-theme="light" aria-pressed="true" aria-label="Light" title="Light">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+        <button type="button" class="theme-btn" data-theme="dark" aria-pressed="false" aria-label="Dark" title="Dark">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap finder" data-category="woven">
+    <header class="finder-top">
+      <h1><span class="pseudo-title">Woven geotextiles</span> are woven like cloth, thin and can restrict water flow. They provide excellent <a href="properties.html#reinforcement"><strong>Reinforcement</strong></a> and <a href="properties.html#separation"><strong>Separation</strong></a>.</h1>
+    </header>
+
+    <div class="matrix-bar">
+      <p class="count" role="status" aria-live="polite"><strong id="shown">–</strong><span> / <span id="total">–</span></span><span class="count-label">fabrics shown</span></p>
+      <span class="hidden-note" id="missing" hidden></span>
+      <div class="search" role="search">
+        <label class="visually-hidden" for="search-input">Search manufacturer or product</label>
+        <input class="search-input" id="search-input" type="search" placeholder="Search woven geotextiles" autocomplete="off" spellcheck="false">
+      </div>
+      <button type="button" class="clear" id="clear" hidden>Clear filters</button>
+      <div class="units" role="group" aria-label="Units">
+        <button type="button" class="unit-btn" data-unit="metric" aria-pressed="true">Metric</button>
+        <button type="button" class="unit-btn" data-unit="imperial" aria-pressed="false">Imperial</button>
+      </div>
+    </div>
+
+    <p class="search-note" id="search-note" hidden></p>
+
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead>
+          <tr id="head-row"></tr>
+          <tr class="filter-row" id="filter-row"></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <p class="sparse-note" id="sparse-note" hidden>Columns marked * give a value for fewer than half of the fabrics. When you set a limit in one, fabrics without a value are hidden.</p>
+    <p class="empty" id="empty" hidden>No fabric meets all your limits. Raise one limit, or clear them all.</p>
+  </main>
+
+  <dialog class="viewer" id="viewer" aria-label="Datasheet viewer">
+    <div class="viewer-tools" id="viewer-tools" role="group" aria-label="Zoom" hidden>
+      <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+      <span class="viewer-zoom-level" id="zoom-level" aria-live="polite">100%</span>
+      <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" class="viewer-fit" id="zoom-fit" aria-label="Fit page to window" title="Fit page to window">Fit</button>
+    </div>
+    <button type="button" class="viewer-close" id="viewer-close" aria-label="Close viewer">×</button>
+    <div class="viewer-body" id="viewer-body">
+      <div class="viewer-pages" id="viewer-pages"></div>
+      <iframe class="viewer-frame" id="viewer-frame" title="Spec page" hidden></iframe>
+    </div>
+  </dialog>
+
+  <div class="tip" id="tip" hidden></div>
+  <script src="app.js?v=44"></script>
+</body>
+</html>

@@ -1,0 +1,1141 @@
+/* GeoMatch finder logic. One file for all families.
+   The family comes from <main id="main" data-category="woven|nonwoven|grids">. */
+(function () {
+  'use strict';
+
+  var main = document.getElementById('main');
+  if (!main) return;
+  var category = main.dataset.category || '';
+  var hasTable = !!(category && document.getElementById('rows') && document.getElementById('head-row'));
+
+  // Units: data is kept in metric. 'us' mode changes only how values show.
+  // us = multiply the metric value by this number.
+  var unitSystem = 'metric';
+  try {
+    var unitParam = new URLSearchParams(window.location.search).get('units');
+    if (unitParam === 'imperial' || unitParam === 'metric') unitSystem = unitParam;
+    else if (window.localStorage && localStorage.getItem('geomatch-units') === 'imperial') unitSystem = 'imperial';
+  } catch (err) { /* keep metric */ }
+
+  var fmtCache = {};
+  function fmtNumber(n, col) {
+    var digits = unitSystem === 'imperial' && typeof col.usDigits === 'number' ? col.usDigits : 3;
+    if (!fmtCache[digits]) fmtCache[digits] = new Intl.NumberFormat('en-US', { maximumFractionDigits: digits });
+    return fmtCache[digits].format(n);
+  }
+
+  function convertValue(v, col) {
+    if (typeof v !== 'number') return null;
+    if (unitSystem === 'imperial' && typeof col.us === 'number') return v * col.us;
+    return v;
+  }
+
+  function currentUnit(col) {
+    return unitSystem === 'imperial' && col.usUnit ? col.usUnit : col.unit;
+  }
+
+  // Every numeric column in the table.
+  // A column is shown if one product has a value for it.
+  // Mass shows on non-woven, but only 101 of 250 products list a value; the rest show a dash.
+  // Woven sheets do not list mass, so that table leaves the column out.
+  var COLUMN_DEFS = [
+    { key: 'mass',           info: 'mass',           label: 'Mass per unit area', unit: 'g/m²',     usUnit: 'oz/yd²',       us: 1 / 33.9057, usDigits: 2, param: 'mass',      dir: 'min', always: true, hideOn: ['woven'],
+      hint: 'Weight per square metre.' },
+    { key: 'thickness',      info: 'thickness',      label: 'Thickness',          unit: 'mm',       usUnit: 'mil',          us: 1 / 0.0254,  usDigits: 1, param: 'thickness', dir: 'min',
+      hint: 'How thick the fabric is.' },
+    { key: 'grab_tensile',   info: 'grab-tensile',   label: 'Grab tensile',       unit: 'N',        usUnit: 'lb',           us: 1 / 4.4482216, usDigits: 1, param: 'tensile',   dir: 'min', kind: 'grab',
+      hint: 'Pull before a small piece tears.' },
+    { key: 'wide_width',     info: 'wide-width',     label: 'Wide-width tensile', unit: 'kN/m',     usUnit: 'lb/in',        us: 5.710147,    usDigits: 1, param: 'wide',      dir: 'min', kind: 'wide',
+      hint: 'Pull before a wide strip tears.' },
+    { key: 'cbr_puncture',   info: 'cbr-puncture',   label: 'CBR puncture',       unit: 'N',        usUnit: 'lb',           us: 1 / 4.4482216, usDigits: 1, param: 'cbr',       dir: 'min',
+      hint: 'Force to push a rod through.' },
+    { key: 'trapezoid_tear', info: 'trapezoid-tear', label: 'Trapezoid tear',     unit: 'N',        usUnit: 'lb',           us: 1 / 4.4482216, usDigits: 1, param: 'tear',      dir: 'min', kind: 'tear',
+      hint: 'Force to start a tear.' },
+    { key: 'aos',            info: 'aos',            label: 'Pore size (AOS)',    unit: 'mm',       usUnit: 'in',           us: 1 / 25.4,    usDigits: 4, param: 'aos',       dir: 'max',
+      hint: 'Size of the holes in the fabric.' },
+    { key: 'water_flow',     info: 'water-flow',     label: 'Water flow',         unit: 'L/min/m²', usUnit: 'gal/min/ft²',  us: 0.264172 / 10.7639, usDigits: 2, param: 'flow',      dir: 'min',
+      hint: 'Water through the fabric in a minute.' },
+    { key: 'permittivity',   info: 'permittivity',   label: 'Permittivity',       unit: '1/s',      param: 'perm',      dir: 'min',
+      hint: 'How easily water passes through the fabric.' }
+  ];
+
+  var els = {
+    tbody: document.getElementById('rows'),
+    headRow: document.getElementById('head-row'),
+    filterRow: document.getElementById('filter-row'),
+    shown: document.getElementById('shown'),
+    total: document.getElementById('total'),
+    missing: document.getElementById('missing'),
+    clear: document.getElementById('clear'),
+    empty: document.getElementById('empty'),
+    tip: document.getElementById('tip'),
+    viewer: document.getElementById('viewer'),
+    viewerBody: document.getElementById('viewer-body'),
+    viewerPages: document.getElementById('viewer-pages'),
+    viewerFrame: document.getElementById('viewer-frame'),
+    viewerClose: document.getElementById('viewer-close'),
+    viewerTools: document.getElementById('viewer-tools'),
+    zoomIn: document.getElementById('zoom-in'),
+    zoomOut: document.getElementById('zoom-out'),
+    zoomFit: document.getElementById('zoom-fit'),
+    zoomLevel: document.getElementById('zoom-level'),
+    search: document.getElementById('search-input'),
+    searchNote: document.getElementById('search-note'),
+    sparseNote: document.getElementById('sparse-note'),
+    makerFilter: null,
+    productFilter: null,
+    typeFilter: null,
+    gridFilters: {}
+  };
+
+  var openerLink = null;
+  var viewerToken = 0;
+  var drawId = 0;
+  var pdfDoc = null;
+  var pdfjsLib = null;
+  var ZOOM_STEPS = [1, 1.25, 1.5, 2, 2.5, 3];
+  var viewerZoom = 1;
+  var pdfBaseW = 0;
+  var wheelAccum = 0;
+  var wheelLockUntil = 0;
+
+  var products = [];
+  var cols = [];   // column defs with an .input reference, in display order
+  var others = []; // products from the other table pages, for search links
+  var sortKey = '';  // column key, or 'manufacturer' / 'product'
+  var sortDir = 'asc';
+
+  var FAMILY = {
+    woven: { label: 'Woven geotextiles', url: 'woven.html', data: 'data/woven.json' },
+    nonwoven: { label: 'Non-woven geotextiles', url: 'nonwoven.html', data: 'data/nonwoven.json' },
+    grids: { label: 'Geogrids / Composites', url: 'geogrids.html', data: 'data/grids.json' }
+  };
+
+  // Bump this one number when a data file changes.
+  var DATA_VERSION = '22';
+
+  var GRID_TEXT_DEFS = [
+    { key: 'type', info: 'grid-type', label: 'Type', param: 'type', hint: 'Grid type. Woven means a woven sheet with no grid.' },
+    { key: 'polymer', info: 'polymer', label: 'Polymer', param: 'polymer', hint: 'The main plastic it is made from.' }
+  ];
+
+  var GRID_COLUMN_DEFS = [
+    { key: 'tensile',        info: 'tensile',        label: 'Ultimate tensile',       unit: 'kN/m', usUnit: 'lb/ft', us: 68.5218, usDigits: 0, param: 'tensile',  dir: 'min', kind: 'tensile',
+      hint: 'Most pull before the grid breaks.' },
+    { key: 'tensile_2',      info: 'tensile-2',      label: 'Tensile @ 2% strain',  unit: 'kN/m', usUnit: 'lb/ft', us: 68.5218, usDigits: 0, param: 't2',       dir: 'min', kind: 'tensile2',
+      hint: 'Pull at 2% stretch.' },
+    { key: 'tensile_5',      info: 'tensile-5',      label: 'Tensile @ 5% strain',  unit: 'kN/m', usUnit: 'lb/ft', us: 68.5218, usDigits: 0, param: 't5',       dir: 'min', kind: 'tensile5',
+      hint: 'Pull at 5% stretch.' },
+    { key: 'stiffness_05',   info: 'stiffness',   label: 'Radial stiffness, 0.5%', unit: 'kN/m', usUnit: 'lb/ft', us: 68.5218, usDigits: 0, param: 'stiff',  dir: 'min',
+      hint: 'Load at 0.5% stretch.' },
+    { key: 'aperture',       info: 'aperture',       label: 'Aperture size',         unit: 'mm',   usUnit: 'in',    us: 1 / 25.4, usDigits: 2, param: 'aperture', dir: 'min', kind: 'aperture',
+      hint: 'Size of the holes in the grid.' },
+    { key: 'junction_efficiency', info: 'junction-efficiency', label: 'Junction efficiency', unit: '%', param: 'junction', dir: 'min',
+      hint: 'Strength kept where ribs join.' },
+    { key: 'fabric_mass',    info: 'fabric-mass',    label: 'Fabric mass',           unit: 'g/m²', usUnit: 'oz/yd²', us: 1 / 33.9057, usDigits: 2, param: 'mass', dir: 'min',
+      hint: 'Weight of the attached fabric.' },
+    { key: 'fabric_flow',    info: 'fabric-flow',    label: 'Water flow',            unit: 'L/min/m²', usUnit: 'gal/min/ft²', us: 0.264172 / 10.7639, usDigits: 2, param: 'flow', dir: 'min',
+      hint: 'Water through the attached fabric in a minute.' },
+    { key: 'fabric_aos',     info: 'fabric-aos',     label: 'Fabric AOS',            unit: 'mm',   usUnit: 'in',    us: 1 / 25.4, usDigits: 3, param: 'aos', dir: 'max',
+      hint: 'Size of the holes in the attached fabric.' }
+  ];
+
+  // Logo mark only (no wordmark). The full company name shows beside it as text.
+  var MAKER_LOGOS = {
+    'Titan Environmental Containment': 'logos/titan.png',
+    'Layfield Group Ltd.': 'logos/layfield.svg',
+    'Propex Operating Company, LLC': 'logos/propex.png',
+    'Nilex Inc.': 'logos/nilex.png',
+    'Carthage Mills': 'logos/carthage.png',
+    'Terrafix Geosynthetics Inc.': 'logos/terrafix.png',
+    'Mirafi': 'logos/solmax.png',
+    'SKAPS Industries': 'logos/skaps.png',
+    'Hanes Geo Components': 'logos/hanes.png',
+    'Thrace-LINQ': 'logos/thrace.png',
+    'WINFAB Industrial Fabrics': 'logos/winfab.svg',
+    'Solmax': 'logos/solmax.png',
+    'Naue GmbH & Co. KG': 'logos/naue.png',
+    'Tensar International Corporation': 'logos/tensar.png',
+    'HUESKER Synthetic GmbH': 'logos/huesker.png',
+    'Maccaferri': 'logos/maccaferri.png',
+    'Texel Technical Materials Inc.': 'logos/texel.svg?v=3',
+    'Strata': 'logos/strata.svg'
+  };
+
+  function esc(text) {
+    return String(text == null ? '' : text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function lowerOf(a, b) {
+    var vals = [];
+    if (typeof a === 'number') vals.push(a);
+    if (typeof b === 'number') vals.push(b);
+    return vals.length ? Math.min.apply(null, vals) : null;
+  }
+
+  // Number used to test a limit. Two-way specs use the lower direction.
+  function filterValue(product, col) {
+    var s = product.specs || {};
+    if (col.kind === 'grab') return lowerOf(s.grab_tensile_md, s.grab_tensile_cd);
+    if (col.kind === 'wide') return lowerOf(s.wide_width_md, s.wide_width_cd);
+    if (col.kind === 'tensile') return lowerOf(s.tensile_md, s.tensile_cd);
+    if (col.kind === 'tensile2') return lowerOf(s.tensile_2_md, s.tensile_2_cd);
+    if (col.kind === 'tensile5') return lowerOf(s.tensile_5_md, s.tensile_5_cd);
+    if (col.kind === 'aperture') return lowerOf(s.aperture_md, s.aperture_cd);
+    if (col.kind === 'tear') {
+      var t = lowerOf(s.trapezoid_tear_md, s.trapezoid_tear_cd);
+      return t != null ? t : (typeof s.trapezoid_tear === 'number' ? s.trapezoid_tear : null);
+    }
+    return typeof s[col.key] === 'number' ? s[col.key] : null;
+  }
+
+  function formatPair(a, b, col) {
+    var A = convertValue(a, col);
+    var B = convertValue(b, col);
+    var hasA = typeof A === 'number';
+    var hasB = typeof B === 'number';
+    if (!hasA && !hasB) return null;
+    if (!hasB || (hasA && A === B)) return fmtNumber(hasA ? A : B, col);
+    return fmtNumber(A, col) + ' × ' + fmtNumber(B, col);
+  }
+
+  // Text for a cell. Null when the datasheet has no value.
+  function cellText(product, col) {
+    var s = product.specs || {};
+    if (col.kind === 'grab') return formatPair(s.grab_tensile_md, s.grab_tensile_cd, col);
+    if (col.kind === 'wide') return formatPair(s.wide_width_md, s.wide_width_cd, col);
+    if (col.kind === 'tensile') return formatPair(s.tensile_md, s.tensile_cd, col);
+    if (col.kind === 'tensile2') return formatPair(s.tensile_2_md, s.tensile_2_cd, col);
+    if (col.kind === 'tensile5') return formatPair(s.tensile_5_md, s.tensile_5_cd, col);
+    if (col.kind === 'aperture') return formatPair(s.aperture_md, s.aperture_cd, col);
+    if (col.kind === 'tear') {
+      var pair = formatPair(s.trapezoid_tear_md, s.trapezoid_tear_cd, col);
+      if (pair != null) return pair;
+    }
+    var v = convertValue(s[col.key], col);
+    return typeof v === 'number' ? fmtNumber(v, col) : null;
+  }
+
+  function buildColumns() {
+    var defs = category === 'grids' ? GRID_COLUMN_DEFS : COLUMN_DEFS;
+    cols = defs.filter(function (def) {
+      if (def.hideOn && def.hideOn.indexOf(category) !== -1) return false;
+      return def.always || products.some(function (p) { return filterValue(p, def) != null; });
+    }).map(function (def) {
+      var col = {};
+      Object.keys(def).forEach(function (k) { col[k] = def[k]; });
+      col.count = products.filter(function (p) { return filterValue(p, col) != null; }).length;
+      col.sparse = products.length > 0 && col.count < products.length / 2;
+      return col;
+    });
+  }
+
+  function renderHead() {
+    var head = '<th scope="col" tabindex="0" data-sort="manufacturer">Manufacturer<span class="sort-mark" aria-hidden="true"></span></th>' +
+               '<th scope="col" tabindex="0" data-sort="product">Product<span class="sort-mark" aria-hidden="true"></span></th>';
+    var filters = '<th><input class="col-filter col-text" id="maker-filter" type="search" placeholder="filter maker"' +
+                  ' aria-label="Filter by manufacturer" autocomplete="off"></th>' +
+                  '<th><input class="col-filter col-text" id="product-filter" type="search" placeholder="filter product"' +
+                  ' aria-label="Filter by product name" autocomplete="off"></th>';
+
+    if (category === 'nonwoven') {
+      head += '<th scope="col" class="col-type" tabindex="0" data-sort="type" data-tip="Enviro grades list weight and thickness.">Type<a class="th-info" href="properties.html#nonwoven-type" aria-label="About type">i</a><span class="sort-mark" aria-hidden="true"></span></th>';
+      filters += '<th class="col-type"><select class="col-filter col-select" id="type-filter" aria-label="Filter by type">' +
+                 '<option value="">All</option><option value="civil">Civil</option>' +
+                 '<option value="environmental">Enviro</option></select></th>';
+    }
+
+    var textDefs = category === 'grids' ? GRID_TEXT_DEFS : null;
+    if (textDefs) {
+      textDefs.forEach(function (def) {
+        var opts = [];
+        products.forEach(function (p) {
+          var v = p[def.key];
+          if (v && opts.indexOf(v) === -1) opts.push(v);
+        });
+        opts.sort();
+        head += '<th scope="col" class="col-type" tabindex="0" data-sort="' + esc(def.key) + '" data-tip="' + esc(def.hint) + '">' +
+                esc(def.label) + '<a class="th-info" href="properties.html#' + esc(def.info) + '" aria-label="About ' + esc(def.label) + '">i</a>' +
+                '<span class="sort-mark" aria-hidden="true"></span></th>';
+        filters += '<th class="col-type"><select class="col-filter col-select" data-key="' + esc(def.key) +
+                   '" aria-label="Filter by ' + esc(def.label) + '">' +
+                   '<option value="">All</option>' +
+                   opts.map(function (o) { return '<option value="' + esc(o) + '">' + esc(o) + '</option>'; }).join('') +
+                   '</select></th>';
+      });
+    }
+
+    cols.forEach(function (col) {
+      var tip = col.hint;
+      if (col.count < products.length) {
+        tip += ' Listed by ' + col.count + ' of ' + products.length + ' ' +
+               (category === 'grids' ? 'products.' : 'fabrics.');
+      }
+      head += '<th scope="col" tabindex="0" data-sort="' + esc(col.key) + '" data-tip="' + esc(tip) + '">' +
+              '<span class="th-label">' + esc(col.label) + '</span>' +
+              (col.sparse ? '<span class="th-sparse-mark" aria-hidden="true">*</span>' : '') +
+              '<a class="th-info" href="properties.html#' + esc(col.info) + '" aria-label="About ' + esc(col.label) + '">i</a>' +
+              '<span class="sort-mark" aria-hidden="true"></span>' +
+              '<span class="th-unit">' + esc(currentUnit(col)) + '</span>' +
+              '<span class="visually-hidden">. ' + esc(tip) + '</span></th>';
+      filters += '<th><input class="col-filter" type="number" inputmode="decimal" min="0" step="any"' +
+                 ' placeholder="' + (col.dir === 'max' ? 'max' : 'min') + '"' +
+                 ' aria-label="' + esc(col.label + ', ' + (col.dir === 'max' ? 'at most' : 'at least') + ', ' + currentUnit(col)) + '"></th>';
+    });
+
+    els.headRow.innerHTML = head;
+    els.filterRow.innerHTML = filters;
+
+    if (els.sparseNote) {
+      els.sparseNote.hidden = !cols.some(function (col) { return col.sparse; });
+    }
+
+    els.makerFilter = document.getElementById('maker-filter');
+    els.productFilter = document.getElementById('product-filter');
+    els.typeFilter = document.getElementById('type-filter');
+    els.gridFilters = {};
+    if (textDefs) {
+      var selects = els.filterRow.querySelectorAll('select.col-select[data-key]');
+      for (var gi = 0; gi < selects.length; gi++) {
+        els.gridFilters[selects[gi].dataset.key] = selects[gi];
+      }
+    }
+
+    // The numeric boxes are built in column order, so the index gives the match.
+    var inputs = els.filterRow.querySelectorAll('input.col-filter:not(.col-text)');
+    var units = els.headRow.querySelectorAll('.th-unit');
+    cols.forEach(function (col, i) {
+      col.input = inputs[i];
+      col.unitEl = units[i];
+    });
+
+    updateSortMarks();
+    updateSticky();
+  }
+
+  var TEXT_SORTS = { manufacturer: true, product: true, type: true, polymer: true };
+
+  function isSortable(key) {
+    if (key === 'type') return category === 'nonwoven' || category === 'grids';
+    if (key === 'polymer') return category === 'grids';
+    if (TEXT_SORTS[key]) return true;
+    return cols.some(function (c) { return c.key === key; });
+  }
+
+  function updateSortMarks() {
+    var ths = els.headRow.querySelectorAll('th[data-sort]');
+    for (var i = 0; i < ths.length; i++) {
+      var th = ths[i];
+      var active = th.dataset.sort === sortKey;
+      var mark = th.querySelector('.sort-mark');
+      th.classList.toggle('sorted', active);
+      if (active) {
+        th.setAttribute('aria-sort', sortDir === 'desc' ? 'descending' : 'ascending');
+        if (mark) {
+          mark.textContent = sortDir === 'desc' ? '↓' : '↑';
+          mark.classList.remove('off');
+        }
+      } else {
+        th.removeAttribute('aria-sort');
+        if (mark) {
+          mark.textContent = '↕';
+          mark.classList.add('off');
+        }
+      }
+    }
+  }
+
+  function sortValue(product, key) {
+    if (key === 'manufacturer') return (product.manufacturer || '').toLowerCase();
+    if (key === 'product') return (product.name || '').toLowerCase();
+    if (key === 'type') return (product.type || '').toLowerCase();
+    if (key === 'polymer') return (product.polymer || '').toLowerCase();
+    for (var i = 0; i < cols.length; i++) {
+      if (cols[i].key === key) return filterValue(product, cols[i]);
+    }
+    return null;
+  }
+
+  function sortShown(list) {
+    if (!sortKey) return list;
+    return list.slice().sort(function (a, b) {
+      var av = sortValue(a, sortKey);
+      var bv = sortValue(b, sortKey);
+      var aMiss = av == null || av === '';
+      var bMiss = bv == null || bv === '';
+      if (aMiss && bMiss) return 0;
+      if (aMiss) return 1;   // empty cells stay at the bottom
+      if (bMiss) return -1;
+      var cmp = typeof av === 'string' ? av.localeCompare(bv) : av - bv;
+      if (cmp === 0) cmp = (a.name || '').localeCompare(b.name || '');
+      return sortDir === 'desc' ? -cmp : cmp;
+    });
+  }
+
+  function toggleSort(key) {
+    if (!isSortable(key)) return;
+    if (sortKey !== key) {
+      sortKey = key;
+      sortDir = 'asc';
+    } else if (sortDir === 'asc') {
+      sortDir = 'desc';
+    } else {
+      sortKey = '';
+      sortDir = 'asc';
+    }
+    updateSortMarks();
+    render();
+  }
+
+  function wireSort() {
+    els.headRow.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      var th = e.target.closest('th[data-sort]');
+      if (th) toggleSort(th.dataset.sort);
+    });
+    els.headRow.addEventListener('keydown', function (e) {
+      if (e.target.closest('a')) return;
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var th = e.target.closest('th[data-sort]');
+      if (!th) return;
+      e.preventDefault();
+      toggleSort(th.dataset.sort);
+    });
+  }
+
+  // Keep the filter row right under the column names when the page scrolls.
+  function updateSticky() {
+    var h = els.headRow.getBoundingClientRect().height;
+    if (h > 0) document.documentElement.style.setProperty('--filter-top', h + 'px');
+  }
+
+  // All boxes with a number in them.
+  function activeFilters() {
+    var active = [];
+    cols.forEach(function (col) {
+      var raw = col.input.value.trim();
+      if (raw === '') return;
+      var n = Number(raw);
+      if (!Number.isFinite(n)) return;
+      // A limit typed in US units is turned into metric for the test.
+      var metric = unitSystem === 'imperial' && typeof col.us === 'number' ? n / col.us : n;
+      active.push({ col: col, value: metric });
+    });
+    return active;
+  }
+
+  // 'ok'      = meets every limit
+  // 'fail'    = breaks at least one limit
+  // 'missing' = no value for a limit, so it cannot be checked
+  function check(product, active) {
+    var missing = false;
+    for (var i = 0; i < active.length; i++) {
+      var col = active[i].col;
+      var v = filterValue(product, col);
+      if (v == null) { missing = true; continue; }
+      var limit = active[i].value;
+      if (col.dir === 'min' ? v < limit : v > limit) return 'fail';
+    }
+    return missing ? 'missing' : 'ok';
+  }
+
+  function productCell(product) {
+    var name;
+    if (product.viewer_url) {
+      var href = product.viewer_url;
+      var isPdf = /\.pdf(\?.*)?$/i.test(href);
+      var kind = isPdf ? 'Datasheet' : 'Spec page';
+      var makerText = product.manufacturer ? ' by ' + product.manufacturer : '';
+      var title = product.manufacturer + ' · ' + (product.source_date || '') + ' · ' + kind;
+      name = '<a class="prod-link" href="' + esc(href) + '" target="_blank" rel="noopener"' +
+             ' data-name="' + esc(product.name + makerText) + '"' +
+             ' data-maker="' + esc(product.manufacturer || '') + '"' +
+             ' data-kind="' + kind + '" aria-haspopup="dialog"' +
+             ' aria-label="' + esc(product.name + makerText + ' (' + kind + ')') + '"' +
+             ' title="' + esc(title) + '">' + esc(product.name) + '</a>';
+    } else {
+      name = '<span class="prod-name">' + esc(product.name) + '</span>';
+    }
+    return '<td class="prod">' + name + '</td>';
+  }
+
+  function rowHtml(product) {
+    var cells = cols.map(function (col) {
+      var text = cellText(product, col);
+      return text == null
+        ? '<td class="na" aria-label="Not listed">—</td>'
+        : '<td>' + esc(text) + '</td>';
+    }).join('');
+    var maker;
+    if (product.manufacturer) {
+      var logo = MAKER_LOGOS[product.manufacturer];
+      var mark = logo
+        ? '<img class="maker-logo" src="' + esc(logo) + '" alt="">'
+        : '';
+      maker = '<td class="maker"><span class="maker-inner">' + mark +
+              '<span>' + esc(product.manufacturer) + '</span></span></td>';
+    } else {
+      maker = '<td class="maker na">—</td>';
+    }
+    var typeCell = '';
+    if (category === 'nonwoven') {
+      typeCell = '<td class="type">' + esc(product.type === 'Environmental' ? 'Enviro' : (product.type || '—')) + '</td>';
+    } else if (category === 'grids') {
+      typeCell = GRID_TEXT_DEFS.map(function (def) {
+        return '<td class="type">' + esc(product[def.key] || '—') + '</td>';
+      }).join('');
+    }
+    return '<tr>' + maker + productCell(product) + typeCell + cells + '</tr>';
+  }
+
+  // ---- Header search: maker or product name ----
+
+  function searchTerm() {
+    return els.search ? els.search.value.trim() : '';
+  }
+
+  // Every word in the query must appear in the text.
+  function wordsMatch(hay, term) {
+    if (!term) return true;
+    hay = String(hay).toLowerCase();
+    return term.toLowerCase().split(/\s+/).every(function (word) {
+      return hay.indexOf(word) !== -1;
+    });
+  }
+
+  // Every word in the query must appear in the maker or the product name.
+  function textMatch(product, term) {
+    if (!term) return true;
+    var hay = (product.manufacturer || '') + ' ' + (product.name || '');
+    if (Array.isArray(product.aliases)) hay += ' ' + product.aliases.join(' ');
+    return wordsMatch(hay, term);
+  }
+
+  function fetchFamily(id) {
+    return fetch(FAMILY[id].data + '?v=' + DATA_VERSION)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        return {
+          id: id,
+          label: FAMILY[id].label,
+          url: FAMILY[id].url,
+          products: Array.isArray(data.products) ? data.products : []
+        };
+      })
+      .catch(function () { return null; });
+  }
+
+  // Matches on other family pages become links, so types never mix in one table.
+  function renderSearchNote(term) {
+    if (!els.searchNote) return;
+    els.searchNote.innerHTML = '';
+    if (!hasTable) {
+      els.searchNote.textContent = term ? 'No products in this category yet. The table will come later.' : '';
+      els.searchNote.hidden = !term;
+      return;
+    }
+    if (!term || !others.length) {
+      els.searchNote.hidden = true;
+      return;
+    }
+    var count = 0;
+    others.forEach(function (fam) {
+      var n = fam.products.filter(function (p) { return textMatch(p, term); }).length;
+      if (!n) return;
+      var a = document.createElement('a');
+      a.href = fam.url + '?q=' + encodeURIComponent(term) + (unitSystem === 'imperial' ? '&units=imperial' : '');
+      a.textContent = n + (n === 1 ? ' match in ' : ' matches in ') + fam.label + ' →';
+      els.searchNote.appendChild(a);
+      count++;
+    });
+    els.searchNote.hidden = count === 0;
+  }
+
+  function onSearch() {
+    if (hasTable) render();
+    else renderSearchNote(searchTerm());
+  }
+
+  function setParam(url, name, value) {
+    if (value === '' || value == null) url.searchParams.delete(name);
+    else url.searchParams.set(name, value);
+  }
+
+  // Put the current limits, filters and sort in the address bar, so a copied link keeps them.
+  function syncUrl() {
+    try {
+      var url = new URL(window.location.href);
+      cols.forEach(function (col) {
+        var raw = col.input.value.trim();
+        if (raw === '') url.searchParams.delete(col.param);
+        else url.searchParams.set(col.param, raw);
+      });
+      var term = searchTerm();
+      if (term === '') url.searchParams.delete('q');
+      else url.searchParams.set('q', term);
+      setParam(url, 'maker', els.makerFilter ? els.makerFilter.value.trim() : '');
+      setParam(url, 'prod', els.productFilter ? els.productFilter.value.trim() : '');
+      setParam(url, 'type', els.typeFilter ? els.typeFilter.value : (els.gridFilters.type ? els.gridFilters.type.value : ''));
+      setParam(url, 'polymer', els.gridFilters.polymer ? els.gridFilters.polymer.value : '');
+      setParam(url, 'sort', sortKey);
+      setParam(url, 'dir', sortKey ? sortDir : '');
+      if (unitSystem === 'imperial') url.searchParams.set('units', 'imperial');
+      else url.searchParams.delete('units');
+      window.history.replaceState(null, '', url);
+    } catch (err) {
+      // The finder still works without a URL update (for example, on file://).
+    }
+  }
+
+  function render() {
+    var active = activeFilters();
+    var term = searchTerm();
+    var makerTerm = els.makerFilter ? els.makerFilter.value.trim() : '';
+    var productTerm = els.productFilter ? els.productFilter.value.trim() : '';
+    var typeTerm = els.typeFilter ? els.typeFilter.value : '';
+    var gridTypeTerm = els.gridFilters.type ? els.gridFilters.type.value : '';
+    var polymerTerm = els.gridFilters.polymer ? els.gridFilters.polymer.value : '';
+    var shown = [];
+    var hidden = 0;
+
+    products.forEach(function (p) {
+      var state = check(p, active);
+      if (state === 'missing') hidden++;
+      else if (state === 'ok' && textMatch(p, term) &&
+               wordsMatch(p.manufacturer || '', makerTerm) &&
+               wordsMatch(p.name || '', productTerm) &&
+               (typeTerm === '' || (p.type || '').toLowerCase() === typeTerm) &&
+               (gridTypeTerm === '' || (p.type || '') === gridTypeTerm) &&
+               (polymerTerm === '' || (p.polymer || '') === polymerTerm)) shown.push(p);
+    });
+
+    shown = sortShown(shown);
+
+    els.tbody.innerHTML = shown.map(rowHtml).join('');
+    els.shown.textContent = shown.length;
+    els.total.textContent = products.length;
+    els.empty.hidden = shown.length !== 0;
+    var anyGridFilter = gridTypeTerm !== '' || polymerTerm !== '';
+    els.clear.hidden = !(active.length > 0 || term !== '' || makerTerm !== '' || productTerm !== '' || typeTerm !== '' || anyGridFilter);
+    var noun = category === 'grids' ? 'product' : 'fabric';
+
+    if (term && shown.length === 0) {
+      els.empty.textContent = active.length === 0
+        ? 'No ' + noun + ' matches your search. Try another maker or product name.'
+        : 'No ' + noun + ' meets your search and limits. Raise a limit, or clear them all.';
+    } else {
+      els.empty.textContent = 'No ' + noun + ' meets all your limits. Raise one limit, or clear them all.';
+    }
+
+    els.missing.hidden = hidden === 0;
+    if (hidden > 0) {
+      els.missing.textContent = hidden + (hidden === 1 ? ' ' + noun + ' hidden' : ' ' + noun + 's hidden') +
+        ' (no value for a limit).';
+    }
+
+    renderSearchNote(term);
+    syncUrl();
+  }
+
+  function clearFilters() {
+    if (els.search) els.search.value = '';
+    cols.forEach(function (col) { col.input.value = ''; });
+    if (els.makerFilter) els.makerFilter.value = '';
+    if (els.productFilter) els.productFilter.value = '';
+    if (els.typeFilter) els.typeFilter.value = '';
+    GRID_TEXT_DEFS.forEach(function (def) {
+      if (els.gridFilters[def.key]) els.gridFilters[def.key].value = '';
+    });
+    render();
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    var btns = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].dataset.theme === theme ? 'true' : 'false');
+    }
+  }
+
+  function wireTheme() {
+    var btns = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        var theme = this.dataset.theme === 'dark' ? 'dark' : 'light';
+        try { localStorage.setItem('geomatch-theme', theme); } catch (err) { /* ignore */ }
+        applyTheme(theme);
+      });
+    }
+    var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    applyTheme(current);
+  }
+
+  function updateUnitButtons() {
+    var btns = document.querySelectorAll('.unit-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].dataset.unit === unitSystem ? 'true' : 'false');
+    }
+  }
+
+  function setUnits(system) {
+    if (system === unitSystem || (system !== 'metric' && system !== 'imperial')) return;
+    var prev = unitSystem;
+    unitSystem = system;
+    try { localStorage.setItem('geomatch-units', system); } catch (err) { /* ignore */ }
+    cols.forEach(function (col) {
+      var hasUs = typeof col.us === 'number';
+      if (col.input && col.input.value.trim() !== '' && hasUs) {
+        var n = Number(col.input.value);
+        if (Number.isFinite(n)) {
+          var metric = prev === 'imperial' ? n / col.us : n;
+          var shown = system === 'imperial' ? metric * col.us : metric;
+          var digits = system === 'imperial' && typeof col.usDigits === 'number' ? col.usDigits : 3;
+          col.input.value = String(Number(shown.toFixed(digits)));
+        }
+      }
+      if (col.unitEl) col.unitEl.textContent = currentUnit(col);
+      if (col.input) {
+        col.input.setAttribute('aria-label', col.label + ', ' +
+          (col.dir === 'max' ? 'at most' : 'at least') + ', ' + currentUnit(col));
+      }
+    });
+    updateUnitButtons();
+    render();
+  }
+
+  function wireUnits() {
+    var btns = document.querySelectorAll('.unit-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () { setUnits(this.dataset.unit); });
+    }
+    updateUnitButtons();
+  }
+
+  // One popup, moved next to the header title you point at or tab to.
+  function showTip(th) {
+    if (!els.tip) return;
+    els.tip.textContent = th.dataset.tip;
+    els.tip.hidden = false;
+
+    var r = th.getBoundingClientRect();
+    var w = els.tip.offsetWidth;
+    var h = els.tip.offsetHeight;
+    var left = r.left + r.width / 2 - w / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    var top = r.bottom + 6;
+    if (top + h > window.innerHeight - 8) top = r.top - h - 6;
+
+    els.tip.style.left = left + 'px';
+    els.tip.style.top = Math.max(8, top) + 'px';
+  }
+
+  function hideTip() {
+    if (els.tip) els.tip.hidden = true;
+  }
+
+  function wireTips() {
+    els.headRow.addEventListener('mouseover', function (e) {
+      var th = e.target.closest('th[data-tip]');
+      if (th) showTip(th);
+    });
+    els.headRow.addEventListener('mouseout', function (e) {
+      var th = e.target.closest('th[data-tip]');
+      if (th && !th.contains(e.relatedTarget)) hideTip();
+    });
+    els.headRow.addEventListener('focusin', function (e) {
+      var th = e.target.closest('th[data-tip]');
+      if (th) showTip(th);
+    });
+    els.headRow.addEventListener('focusout', function (e) {
+      if (e.target.closest('th[data-tip]')) hideTip();
+    });
+    window.addEventListener('scroll', hideTip, true);
+    window.addEventListener('resize', hideTip);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') hideTip();
+    });
+  }
+
+  // Datasheet viewer: PDFs are drawn page by page with PDF.js, in a dialog
+  // over the table. HTML spec pages still show in the frame.
+  function loadPdfJs() {
+    if (!pdfjsLib) {
+      pdfjsLib = import('./vendor/pdf.min.mjs').then(function (lib) {
+        lib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.mjs';
+        return lib;
+      });
+    }
+    return pdfjsLib;
+  }
+
+  function stopPdf() {
+    drawId++;
+    if (pdfDoc) {
+      try { pdfDoc.destroy(); } catch (err) { /* ignore */ }
+      pdfDoc = null;
+    }
+  }
+
+  function viewerMsg(text, url) {
+    if (!els.viewerPages) return;
+    els.viewerPages.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'viewer-msg';
+    p.textContent = text;
+    if (url) {
+      var a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'Open in new tab ↗';
+      p.appendChild(document.createElement('br'));
+      p.appendChild(a);
+    }
+    els.viewerPages.appendChild(p);
+  }
+
+  // Draw the pages at the current zoom. Page width is set in CSS pixels;
+  // the canvas bitmap is drawn larger so zoomed pages stay sharp.
+  function drawPdf(doc, token) {
+    var id = ++drawId;
+    var pageCssW = Math.max(180, Math.floor(pdfBaseW * viewerZoom));
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var renderW = pageCssW * dpr;
+    els.viewerPages.innerHTML = '';
+
+    function next(n) {
+      if (n > doc.numPages || token !== viewerToken || id !== drawId) return Promise.resolve();
+      return doc.getPage(n).then(function (page) {
+        if (token !== viewerToken || id !== drawId) return;
+        var pageBase = page.getViewport({ scale: 1 });
+        var viewport = page.getViewport({ scale: renderW / pageBase.width });
+        var canvas = document.createElement('canvas');
+        canvas.className = 'viewer-page';
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        canvas.style.width = pageCssW + 'px';
+        canvas.style.height = 'auto';
+        canvas.setAttribute('aria-label', 'Page ' + n + ' of ' + doc.numPages);
+        els.viewerPages.appendChild(canvas);
+        return page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise
+          .then(function () {
+            if (token !== viewerToken || id !== drawId) return;
+            return next(n + 1);
+          });
+      });
+    }
+    return next(1);
+  }
+
+  // Draw the PDF in a borderless dialog that takes the shape of page 1.
+  function renderPdf(doc, token) {
+    return doc.getPage(1).then(function (first) {
+      if (token !== viewerToken || !els.viewer.open) return;
+      var base = first.getViewport({ scale: 1 });
+      var maxW = Math.min(window.innerWidth * 0.94, 1400);
+      var maxH = window.innerHeight * 0.92;
+      var fit = Math.min(maxW / base.width, maxH / base.height);
+      var cssW = Math.max(180, Math.floor(base.width * fit));
+      var cssH = Math.max(140, Math.floor(base.height * fit));
+      pdfBaseW = cssW;
+      els.viewer.style.width = cssW + 'px';
+      els.viewer.style.height = cssH + 'px';
+      return drawPdf(doc, token);
+    });
+  }
+
+  function applyZoomButtons() {
+    if (!els.zoomIn) return;
+    var i = ZOOM_STEPS.indexOf(viewerZoom);
+    els.zoomIn.disabled = i >= ZOOM_STEPS.length - 1;
+    els.zoomOut.disabled = i <= 0;
+    els.zoomFit.disabled = viewerZoom === 1;
+    els.zoomLevel.textContent = Math.round(viewerZoom * 100) + '%';
+  }
+
+  // Keep the point under the pointer fixed while zooming (or the centre for buttons).
+  function setZoom(index, anchor) {
+    if (!pdfDoc || !els.viewer.open) return;
+    if (index < 0) index = 0;
+    if (index >= ZOOM_STEPS.length) index = ZOOM_STEPS.length - 1;
+    if (ZOOM_STEPS[index] === viewerZoom) return;
+    var token = viewerToken;
+    var body = els.viewerBody;
+    var rect = body.getBoundingClientRect();
+    var offsetX = anchor ? anchor.x - rect.left : body.clientWidth / 2;
+    var offsetY = anchor ? anchor.y - rect.top : body.clientHeight / 2;
+    var fx = body.scrollWidth > 0 ? (body.scrollLeft + offsetX) / body.scrollWidth : 0.5;
+    var fy = body.scrollHeight > 0 ? (body.scrollTop + offsetY) / body.scrollHeight : 0.5;
+    viewerZoom = ZOOM_STEPS[index];
+    applyZoomButtons();
+    drawPdf(pdfDoc, token).then(function () {
+      if (token !== viewerToken) return;
+      body.scrollLeft = Math.max(0, fx * body.scrollWidth - offsetX);
+      body.scrollTop = Math.max(0, fy * body.scrollHeight - offsetY);
+    });
+  }
+
+  function stepZoom(delta, anchor) {
+    var i = ZOOM_STEPS.indexOf(viewerZoom);
+    setZoom((i < 0 ? 0 : i) + delta, anchor);
+  }
+
+  // Ctrl (or Cmd) + wheel zooms the PDF. A plain wheel scrolls the pages.
+  // Small trackpad moves add up before one zoom step.
+  function onViewerWheel(e) {
+    if (!pdfDoc || !els.viewer.open || els.viewerBody.classList.contains('is-frame')) return;
+    if (!(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault();
+    var delta = e.deltaY;
+    if (e.deltaMode === 1) delta *= 16;
+    else if (e.deltaMode === 2) delta *= window.innerHeight;
+    var now = Date.now();
+    if (now < wheelLockUntil) {
+      wheelAccum = 0;
+      return;
+    }
+    wheelAccum += delta;
+    if (Math.abs(wheelAccum) < 50) return;
+    var dir = wheelAccum < 0 ? 1 : -1;
+    wheelAccum = 0;
+    wheelLockUntil = now + 100;
+    stepZoom(dir, { x: e.clientX, y: e.clientY });
+  }
+
+  function openViewer(link) {
+    if (!els.viewer || !els.viewerFrame || !els.viewerPages) return false;
+    var url = link.href;
+    if (typeof els.viewer.showModal !== 'function') {
+      window.open(url, '_blank', 'noopener');
+      return true;
+    }
+
+    openerLink = link;
+    viewerToken++;
+    var token = viewerToken;
+    var kind = link.dataset.kind || 'Datasheet';
+    var isPdf = kind === 'Datasheet' || kind === 'ASTM';
+    var name = link.dataset.name || (kind === 'ASTM' ? 'ASTM standard' : 'Datasheet');
+
+    els.viewer.setAttribute('aria-label', name + (kind === 'ASTM' ? ' PDF' : (isPdf ? ' datasheet' : ' spec page')));
+    stopPdf();
+    viewerZoom = 1;
+    pdfBaseW = 0;
+    wheelAccum = 0;
+    wheelLockUntil = 0;
+    if (els.viewerTools) els.viewerTools.hidden = !isPdf;
+    applyZoomButtons();
+    els.viewer.style.width = '';
+    els.viewer.style.height = '';
+
+    if (isPdf) {
+      els.viewerFrame.hidden = true;
+      els.viewerFrame.removeAttribute('src');
+      els.viewerBody.classList.remove('is-frame');
+      els.viewerPages.hidden = false;
+      els.viewerBody.scrollTop = 0;
+      els.viewer.style.width = 'min(320px, 86vw)';
+      els.viewer.style.height = '150px';
+      viewerMsg('Loading PDF…');
+    } else {
+      els.viewerPages.hidden = true;
+      els.viewerBody.classList.add('is-frame');
+      els.viewerFrame.title = 'Spec page for ' + name;
+      els.viewerFrame.src = url;
+      els.viewerFrame.hidden = false;
+      els.viewer.style.width = 'min(1040px, 92vw)';
+      els.viewer.style.height = '88vh';
+    }
+
+    if (!els.viewer.open) els.viewer.showModal();
+    document.body.classList.add('viewer-open');
+
+    if (isPdf) {
+      loadPdfJs()
+        .then(function (lib) { return lib.getDocument({ url: url }).promise; })
+        .then(function (doc) {
+          if (token !== viewerToken || !els.viewer.open) { doc.destroy(); return; }
+          pdfDoc = doc;
+          return renderPdf(doc, token);
+        })
+        .catch(function () {
+          if (token !== viewerToken) return;
+          viewerMsg('Could not show the PDF here.', url);
+        });
+    }
+    return true;
+  }
+
+  function resetViewer() {
+    if (els.viewer && els.viewer.open) return;
+    viewerToken++;
+    stopPdf();
+    viewerZoom = 1;
+    pdfBaseW = 0;
+    wheelAccum = 0;
+    wheelLockUntil = 0;
+    if (els.viewerTools) els.viewerTools.hidden = true;
+    if (els.viewerPages) els.viewerPages.innerHTML = '';
+    if (els.viewerFrame) {
+      els.viewerFrame.hidden = true;
+      els.viewerFrame.src = 'about:blank';
+    }
+    if (els.viewerBody) els.viewerBody.classList.remove('is-frame');
+    if (els.viewer) {
+      els.viewer.style.width = '';
+      els.viewer.style.height = '';
+    }
+    document.body.classList.remove('viewer-open');
+    if (openerLink) openerLink.focus();
+    openerLink = null;
+  }
+
+  function closeViewer() {
+    if (els.viewer && els.viewer.open) els.viewer.close();
+    resetViewer();
+  }
+
+  function wireViewer() {
+    if (!els.viewer) return;
+    if (els.tbody) els.tbody.addEventListener('click', function (e) {
+      var link = e.target.closest('a.prod-link');
+      if (!link) {
+        var row = e.target.closest('#rows tr');
+        if (!row) return;
+        link = row.querySelector('a.prod-link');
+        if (!link) return;
+        if (window.getSelection && String(window.getSelection()).trim()) return;
+      }
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (openViewer(link)) e.preventDefault();
+    });
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a.astm-link');
+      if (!link) return;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (openViewer(link)) e.preventDefault();
+    });
+    if (els.viewerClose) els.viewerClose.addEventListener('click', closeViewer);
+    if (els.zoomIn) els.zoomIn.addEventListener('click', function () { stepZoom(1); });
+    if (els.zoomOut) els.zoomOut.addEventListener('click', function () { stepZoom(-1); });
+    if (els.zoomFit) els.zoomFit.addEventListener('click', function () { setZoom(0); });
+    if (els.viewerBody) els.viewerBody.addEventListener('wheel', onViewerWheel, { passive: false });
+    // A click on the dark area around the panel closes it.
+    els.viewer.addEventListener('click', function (e) {
+      if (e.target === els.viewer) closeViewer();
+    });
+    // Esc: close the same way as the button.
+    els.viewer.addEventListener('cancel', function (e) {
+      e.preventDefault();
+      closeViewer();
+    });
+    els.viewer.addEventListener('close', resetViewer);
+  }
+
+  function loadOtherFamilies() {
+    var ids = Object.keys(FAMILY).filter(function (id) { return id !== category; });
+    if (!ids.length) return Promise.resolve();
+    return Promise.all(ids.map(fetchFamily)).then(function (list) {
+      others = list.filter(Boolean);
+      renderSearchNote(searchTerm());
+    });
+  }
+
+  // Default order: lowest grab tensile first, or lowest ultimate tensile for grids and composites.
+  function setDefaultSort() {
+    sortKey = '';
+    sortDir = 'asc';
+    if (isSortable('grab_tensile')) {
+      sortKey = 'grab_tensile';
+      sortDir = 'asc';
+    } else if (isSortable('tensile')) {
+      sortKey = 'tensile';
+      sortDir = 'asc';
+    }
+  }
+
+  // Fill the boxes from the URL, so a shared link or the Back button keeps its limits, filters and sort.
+  function applyUrlState() {
+    var params = new URLSearchParams(window.location.search);
+    cols.forEach(function (col) {
+      var v = params.get(col.param);
+      if (v !== null && v !== '' && Number.isFinite(Number(v))) col.input.value = v;
+      else col.input.value = '';
+    });
+    if (els.search) els.search.value = params.get('q') || '';
+    if (els.makerFilter) els.makerFilter.value = params.get('maker') || '';
+    if (els.productFilter) els.productFilter.value = params.get('prod') || '';
+    if (els.typeFilter) els.typeFilter.value = params.get('type') || '';
+    GRID_TEXT_DEFS.forEach(function (def) {
+      var input = els.gridFilters[def.key];
+      if (!input) return;
+      var val = params.get(def.param) || '';
+      var ok = !val || Array.prototype.some.call(input.options, function (o) { return o.value === val; });
+      input.value = ok ? val : '';
+    });
+    var urlSort = params.get('sort') || '';
+    if (urlSort && isSortable(urlSort)) {
+      sortKey = urlSort;
+      sortDir = params.get('dir') === 'desc' ? 'desc' : 'asc';
+    } else {
+      setDefaultSort();
+    }
+    updateSortMarks();
+    render();
+  }
+
+  function load() {
+    return fetch('data/' + category + '.json?v=' + DATA_VERSION)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        products = Array.isArray(data.products) ? data.products : [];
+        buildColumns();
+        setDefaultSort();
+        renderHead();
+        applyUrlState();
+        return loadOtherFamilies();
+      });
+  }
+
+  // Fill the search box from the URL, so a link from another table keeps the search.
+  var startQuery = new URLSearchParams(window.location.search).get('q');
+  if (els.search && startQuery) els.search.value = startQuery;
+
+  if (els.search) {
+    els.search.addEventListener('input', onSearch);
+    els.search.addEventListener('search', onSearch);
+  }
+
+  wireTheme();
+  wireViewer();
+
+  if (!hasTable) return;
+
+  wireUnits();
+  wireSort();
+  els.filterRow.addEventListener('input', render);
+  els.filterRow.addEventListener('change', render);
+  els.clear.addEventListener('click', clearFilters);
+  window.addEventListener('resize', updateSticky);
+  window.addEventListener('popstate', applyUrlState);
+  wireTips();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateSticky);
+  }
+
+  load().catch(function () {
+    els.missing.textContent =
+      'Could not load the product data. Open the site from a local web server or GitHub Pages.';
+    els.missing.hidden = false;
+  });
+})();
