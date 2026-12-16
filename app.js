@@ -112,7 +112,7 @@
   };
 
   // Bump this one number when a data file changes.
-  var DATA_VERSION = '22';
+  var DATA_VERSION = '23';
 
   var GRID_TEXT_DEFS = [
     { key: 'type', info: 'grid-type', label: 'Type', param: 'type', hint: 'Grid type. Woven means a woven sheet with no grid.' },
@@ -159,7 +159,11 @@
     'HUESKER Synthetic GmbH': 'logos/huesker.png',
     'Maccaferri': 'logos/maccaferri.png',
     'Texel Technical Materials Inc.': 'logos/texel.svg?v=3',
-    'Strata': 'logos/strata.svg'
+    'Strata': 'logos/strata.svg',
+    'US Fabrics': 'logos/usfabrics.png',
+    'Typar': 'logos/typar.png',
+    'Tenax': 'logos/tenax.png',
+    'TenCate Geosynthetics': 'logos/tencate.png'
   };
 
   function esc(text) {
