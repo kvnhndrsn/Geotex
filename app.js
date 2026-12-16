@@ -7,6 +7,7 @@
   if (!main) return;
   var category = main.dataset.category || '';
   var hasTable = !!(category && document.getElementById('rows') && document.getElementById('head-row'));
+  var mobileQuery = window.matchMedia ? window.matchMedia('(max-width: 720px)') : null;
 
   // Units: data is kept in metric. 'us' mode changes only how values show.
   // us = multiply the metric value by this number.
@@ -85,7 +86,11 @@
     makerFilter: null,
     productFilter: null,
     typeFilter: null,
-    gridFilters: {}
+    gridFilters: {},
+    mobileCards: null,
+    mobileFilterToggle: null,
+    mobileSortKey: null,
+    mobileSortDir: null
   };
 
   var openerLink = null;
@@ -241,14 +246,14 @@
   function renderHead() {
     var head = '<th scope="col" tabindex="0" data-sort="manufacturer">Manufacturer<span class="sort-mark" aria-hidden="true"></span></th>' +
                '<th scope="col" tabindex="0" data-sort="product">Product<span class="sort-mark" aria-hidden="true"></span></th>';
-    var filters = '<th><input class="col-filter col-text" id="maker-filter" type="search" placeholder="filter maker"' +
+    var filters = '<th data-label="Manufacturer"><input class="col-filter col-text" id="maker-filter" type="search" placeholder="filter maker"' +
                   ' aria-label="Filter by manufacturer" autocomplete="off"></th>' +
-                  '<th><input class="col-filter col-text" id="product-filter" type="search" placeholder="filter product"' +
+                  '<th data-label="Product"><input class="col-filter col-text" id="product-filter" type="search" placeholder="filter product"' +
                   ' aria-label="Filter by product name" autocomplete="off"></th>';
 
     if (category === 'nonwoven') {
       head += '<th scope="col" class="col-type" tabindex="0" data-sort="type" data-tip="Enviro grades list weight and thickness.">Type<a class="th-info" href="properties.html#nonwoven-type" aria-label="About type">i</a><span class="sort-mark" aria-hidden="true"></span></th>';
-      filters += '<th class="col-type"><select class="col-filter col-select" id="type-filter" aria-label="Filter by type">' +
+      filters += '<th class="col-type" data-label="Type"><select class="col-filter col-select" id="type-filter" aria-label="Filter by type">' +
                  '<option value="">All</option><option value="civil">Civil</option>' +
                  '<option value="environmental">Enviro</option></select></th>';
     }
@@ -265,7 +270,7 @@
         head += '<th scope="col" class="col-type" tabindex="0" data-sort="' + esc(def.key) + '" data-tip="' + esc(def.hint) + '">' +
                 esc(def.label) + '<a class="th-info" href="properties.html#' + esc(def.info) + '" aria-label="About ' + esc(def.label) + '">i</a>' +
                 '<span class="sort-mark" aria-hidden="true"></span></th>';
-        filters += '<th class="col-type"><select class="col-filter col-select" data-key="' + esc(def.key) +
+        filters += '<th class="col-type" data-label="' + esc(def.label) + '"><select class="col-filter col-select" data-key="' + esc(def.key) +
                    '" aria-label="Filter by ' + esc(def.label) + '">' +
                    '<option value="">All</option>' +
                    opts.map(function (o) { return '<option value="' + esc(o) + '">' + esc(o) + '</option>'; }).join('') +
@@ -286,7 +291,7 @@
               '<span class="sort-mark" aria-hidden="true"></span>' +
               '<span class="th-unit">' + esc(currentUnit(col)) + '</span>' +
               '<span class="visually-hidden">. ' + esc(tip) + '</span></th>';
-      filters += '<th><input class="col-filter" type="number" inputmode="decimal" min="0" step="any"' +
+      filters += '<th data-label="' + esc(col.label) + '"><input class="col-filter" type="number" inputmode="decimal" min="0" step="any"' +
                  ' placeholder="' + (col.dir === 'max' ? 'max' : 'min') + '"' +
                  ' aria-label="' + esc(col.label + ', ' + (col.dir === 'max' ? 'at most' : 'at least') + ', ' + currentUnit(col)) + '"></th>';
     });
@@ -317,6 +322,7 @@
       col.unitEl = units[i];
     });
 
+    populateMobileSort();
     updateSortMarks();
     updateSticky();
   }
@@ -328,6 +334,31 @@
     if (key === 'polymer') return category === 'grids';
     if (TEXT_SORTS[key]) return true;
     return cols.some(function (c) { return c.key === key; });
+  }
+
+  function populateMobileSort() {
+    if (!els.mobileSortKey) return;
+    var items = [
+      { key: '', label: 'Default order' },
+      { key: 'manufacturer', label: 'Manufacturer' },
+      { key: 'product', label: 'Product' }
+    ];
+    if (category === 'nonwoven' || category === 'grids') items.push({ key: 'type', label: 'Type' });
+    if (category === 'grids') items.push({ key: 'polymer', label: 'Polymer' });
+    cols.forEach(function (col) { items.push({ key: col.key, label: col.label }); });
+    els.mobileSortKey.innerHTML = items.map(function (item) {
+      return '<option value="' + esc(item.key) + '">' + esc(item.label) + '</option>';
+    }).join('');
+  }
+
+  function syncMobileSort() {
+    if (!els.mobileSortKey || !els.mobileSortDir) return;
+    els.mobileSortKey.value = sortKey || '';
+    var desc = sortDir === 'desc';
+    els.mobileSortDir.textContent = desc ? '↓' : '↑';
+    els.mobileSortDir.disabled = !sortKey;
+    els.mobileSortDir.setAttribute('aria-label', desc ? 'Sort descending. Click for ascending.' : 'Sort ascending. Click for descending.');
+    els.mobileSortDir.title = desc ? 'Descending' : 'Ascending';
   }
 
   function updateSortMarks() {
@@ -351,6 +382,7 @@
         }
       }
     }
+    syncMobileSort();
   }
 
   function sortValue(product, key) {
@@ -415,6 +447,20 @@
   function updateSticky() {
     var h = els.headRow.getBoundingClientRect().height;
     if (h > 0) document.documentElement.style.setProperty('--filter-top', h + 'px');
+    updateTableFit();
+  }
+
+  // Turn on sideways scrolling only when the table is wider than its box,
+  // and record the maker column width so both sticky columns line up.
+  function updateTableFit() {
+    var wrap = document.querySelector('.matrix-wrap');
+    if (!wrap) return;
+    var table = wrap.querySelector('.matrix');
+    if (!table) return;
+    var first = table.querySelector('thead tr:first-child th:nth-child(1)');
+    if (!first || first.getBoundingClientRect().width === 0) return;
+    table.style.setProperty('--maker-col-w', first.getBoundingClientRect().width + 'px');
+    wrap.classList.toggle('is-scroll', table.getBoundingClientRect().width > wrap.clientWidth + 1);
   }
 
   // All boxes with a number in them.
@@ -447,24 +493,53 @@
     return missing ? 'missing' : 'ok';
   }
 
-  function productCell(product) {
-    var name;
+  function productLinkHtml(product) {
     if (product.viewer_url) {
       var href = product.viewer_url;
       var isPdf = /\.pdf(\?.*)?$/i.test(href);
       var kind = isPdf ? 'Datasheet' : 'Spec page';
       var makerText = product.manufacturer ? ' by ' + product.manufacturer : '';
       var title = product.manufacturer + ' · ' + (product.source_date || '') + ' · ' + kind;
-      name = '<a class="prod-link" href="' + esc(href) + '" target="_blank" rel="noopener"' +
+      return '<a class="prod-link" href="' + esc(href) + '" target="_blank" rel="noopener"' +
              ' data-name="' + esc(product.name + makerText) + '"' +
              ' data-maker="' + esc(product.manufacturer || '') + '"' +
              ' data-kind="' + kind + '" aria-haspopup="dialog"' +
              ' aria-label="' + esc(product.name + makerText + ' (' + kind + ')') + '"' +
              ' title="' + esc(title) + '">' + esc(product.name) + '</a>';
-    } else {
-      name = '<span class="prod-name">' + esc(product.name) + '</span>';
     }
-    return '<td class="prod">' + name + '</td>';
+    return '<span class="prod-name">' + esc(product.name) + '</span>';
+  }
+
+  function productCell(product) {
+    return '<td class="prod">' + productLinkHtml(product) + '</td>';
+  }
+
+  function cardHtml(product) {
+    var logo = MAKER_LOGOS[product.manufacturer];
+    var maker = product.manufacturer
+      ? '<div class="card-maker">' + (logo ? '<img class="maker-logo" src="' + esc(logo) + '" alt="">' : '') +
+        '<span>' + esc(product.manufacturer) + '</span></div>'
+      : '';
+    var tags = [];
+    if (category === 'nonwoven' && product.type) {
+      tags.push(product.type === 'Environmental' ? 'Enviro' : product.type);
+    }
+    if (category === 'grids') {
+      if (product.type) tags.push(product.type);
+      if (product.polymer) tags.push(product.polymer);
+    }
+    var tagHtml = tags.length
+      ? '<div class="card-tags">' + tags.map(function (t) { return '<span class="card-tag">' + esc(t) + '</span>'; }).join('') + '</div>'
+      : '';
+    var specs = cols.map(function (col) {
+      var text = cellText(product, col);
+      if (text == null) return '';
+      return '<div class="card-spec"><dt>' + esc(col.label) + '</dt><dd>' + esc(text) +
+             ' <span class="unit">' + esc(currentUnit(col)) + '</span></dd></div>';
+    }).join('');
+    return '<article class="card">' + maker +
+      '<h2 class="card-title">' + productLinkHtml(product) + '</h2>' + tagHtml +
+      (specs ? '<dl class="card-specs">' + specs + '</dl>' : '') + '</article>';
   }
 
   function rowHtml(product) {
@@ -623,6 +698,9 @@
     shown = sortShown(shown);
 
     els.tbody.innerHTML = shown.map(rowHtml).join('');
+    if (els.mobileCards) {
+      els.mobileCards.innerHTML = (!mobileQuery || mobileQuery.matches) ? shown.map(cardHtml).join('') : '';
+    }
     els.shown.textContent = shown.length;
     els.total.textContent = products.length;
     els.empty.hidden = shown.length !== 0;
@@ -646,6 +724,7 @@
 
     renderSearchNote(term);
     syncUrl();
+    updateTableFit();
   }
 
   function clearFilters() {
@@ -1006,20 +1085,69 @@
     resetViewer();
   }
 
+  function onProductAreaClick(e) {
+    var link = e.target.closest('a.prod-link');
+    if (!link) {
+      var row = e.target.closest('#rows tr, .card');
+      if (!row) return;
+      link = row.querySelector('a.prod-link');
+      if (!link) return;
+      if (window.getSelection && String(window.getSelection()).trim()) return;
+    }
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (openViewer(link)) e.preventDefault();
+  }
+
+  function setupMobile() {
+    var wrap = document.querySelector('.matrix-wrap');
+    if (!wrap) return;
+    var tools = document.createElement('div');
+    tools.className = 'mobile-tools';
+    tools.innerHTML =
+      '<button type="button" class="mobile-filter-toggle" id="mobile-filter-toggle" aria-expanded="false" aria-controls="filter-row">Filters</button>' +
+      '<div class="mobile-sort" role="group" aria-label="Sort products">' +
+        '<label class="mobile-sort-label" for="mobile-sort-key">Sort</label>' +
+        '<select class="mobile-sort-select" id="mobile-sort-key"></select>' +
+        '<button type="button" class="mobile-sort-dir" id="mobile-sort-dir" aria-label="Sort ascending" title="Ascending">↑</button>' +
+      '</div>';
+    wrap.parentNode.insertBefore(tools, wrap);
+    var cards = document.createElement('div');
+    cards.className = 'mobile-cards';
+    cards.id = 'mobile-cards';
+    wrap.parentNode.insertBefore(cards, wrap.nextSibling);
+    els.mobileCards = cards;
+    els.mobileFilterToggle = document.getElementById('mobile-filter-toggle');
+    els.mobileSortKey = document.getElementById('mobile-sort-key');
+    els.mobileSortDir = document.getElementById('mobile-sort-dir');
+    els.mobileFilterToggle.addEventListener('click', function () {
+      var open = wrap.classList.toggle('show-filters');
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      this.textContent = open ? 'Hide filters' : 'Filters';
+    });
+    els.mobileSortKey.addEventListener('change', function () {
+      sortKey = this.value;
+      sortDir = 'asc';
+      updateSortMarks();
+      render();
+    });
+    els.mobileSortDir.addEventListener('click', function () {
+      sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      updateSortMarks();
+      render();
+    });
+    if (mobileQuery) {
+      if (mobileQuery.addEventListener) {
+        mobileQuery.addEventListener('change', function () { render(); });
+      } else if (mobileQuery.addListener) {
+        mobileQuery.addListener(function () { render(); });
+      }
+    }
+  }
+
   function wireViewer() {
     if (!els.viewer) return;
-    if (els.tbody) els.tbody.addEventListener('click', function (e) {
-      var link = e.target.closest('a.prod-link');
-      if (!link) {
-        var row = e.target.closest('#rows tr');
-        if (!row) return;
-        link = row.querySelector('a.prod-link');
-        if (!link) return;
-        if (window.getSelection && String(window.getSelection()).trim()) return;
-      }
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (openViewer(link)) e.preventDefault();
-    });
+    if (els.tbody) els.tbody.addEventListener('click', onProductAreaClick);
+    if (els.mobileCards) els.mobileCards.addEventListener('click', onProductAreaClick);
     document.addEventListener('click', function (e) {
       var link = e.target.closest('a.astm-link');
       if (!link) return;
@@ -1121,6 +1249,7 @@
   }
 
   wireTheme();
+  if (hasTable) setupMobile();
   wireViewer();
 
   if (!hasTable) return;
