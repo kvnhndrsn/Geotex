@@ -158,7 +158,7 @@
     'Tensar International Corporation': 'logos/tensar.png',
     'HUESKER Synthetic GmbH': 'logos/huesker.png',
     'Maccaferri': 'logos/maccaferri.png',
-    'Texel Technical Materials Inc.': 'logos/texel.svg?v=3',
+    'Texel Technical Materials Inc.': 'logos/texel.svg?v=4',
     'Strata': 'logos/strata.svg',
     'US Fabrics': 'logos/usfabrics.png',
     'Typar': 'logos/typar.png',
