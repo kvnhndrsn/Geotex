@@ -127,6 +127,16 @@ a { color: inherit; }
 
 /* ---------- Header ---------- */
 
+.disclaimer {
+  margin: 0 auto;
+  padding-top: .4rem;
+  padding-bottom: .4rem;
+  font-size: .68rem;
+  line-height: 1.3;
+  color: var(--muted);
+  text-align: center;
+}
+
 .site-head {
   border-bottom: 1px solid var(--line);
   background: var(--header-bg);
