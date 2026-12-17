@@ -117,7 +117,7 @@
   };
 
   // Bump this one number when a data file changes.
-  var DATA_VERSION = '23';
+  var DATA_VERSION = '24';
 
   var GRID_TEXT_DEFS = [
     { key: 'type', info: 'grid-type', label: 'Type', param: 'type', hint: 'Grid type. Woven means a woven sheet with no grid.' },
@@ -280,10 +280,6 @@
 
     cols.forEach(function (col) {
       var tip = col.hint;
-      if (col.count < products.length) {
-        tip += ' Listed by ' + col.count + ' of ' + products.length + ' ' +
-               (category === 'grids' ? 'products.' : 'fabrics.');
-      }
       head += '<th scope="col" tabindex="0" data-sort="' + esc(col.key) + '" data-tip="' + esc(tip) + '">' +
               '<span class="th-label">' + esc(col.label) + '</span>' +
               (col.sparse ? '<span class="th-sparse-mark" aria-hidden="true">*</span>' : '') +
