@@ -15,7 +15,7 @@
       }
     } catch (err) {}
   </script>
-  <link rel="stylesheet" href="style.css?v=52">
+  <link rel="stylesheet" href="style.css?v=55">
 </head>
 <body class="page-finder cat-grids">
   <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +27,10 @@
         <a href="nonwoven.html">Non-woven</a>
         <a href="geogrids.html" aria-current="page">Geogrids<span class="nav-more"> / Composites</span></a>
       </nav>
+      <div class="search" role="search">
+        <label class="visually-hidden" for="search-input">Search manufacturer or product</label>
+        <input class="search-input" id="search-input" type="search" placeholder="Search geogrids and composites" autocomplete="off" spellcheck="false">
+      </div>
       <div class="theme-switch" role="group" aria-label="Color theme">
         <button type="button" class="theme-btn" data-theme="light" aria-pressed="true" aria-label="Light" title="Light">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -47,16 +51,12 @@
 
   <main id="main" class="wrap finder" data-category="grids">
     <header class="finder-top">
-      <h1><span class="pseudo-title">Geogrids</span> are open grids of plastic that provide unmatched <a href="properties.html#reinforcement"><strong>Reinforcement</strong></a>. They are often bonded to non-woven geotextiles to form <span class="pseudo-title">Composites</span> that add the missing <a href="properties.html#filtration"><strong>Filtration</strong></a>, <a href="properties.html#drainage"><strong>Drainage</strong></a> and <a href="properties.html#separation"><strong>Separation</strong></a> properties.</h1>
+      <h1><span class="pseudo-title">Geogrids</span><span class="pseudo-title finder-title-extra"> / Composites</span> <span class="finder-lede">are open grids of plastic that provide unmatched <a href="properties.html#reinforcement"><strong>Reinforcement</strong></a>. They are often bonded to non-woven geotextiles to form <span class="pseudo-title">Composites</span> that add the missing <a href="properties.html#filtration"><strong>Filtration</strong></a>, <a href="properties.html#drainage"><strong>Drainage</strong></a> and <a href="properties.html#separation"><strong>Separation</strong></a> properties.</span></h1>
     </header>
 
     <div class="matrix-bar">
       <p class="count" role="status" aria-live="polite"><strong id="shown">–</strong><span> / <span id="total">–</span></span><span class="count-label">geogrids shown</span></p>
       <span class="hidden-note" id="missing" hidden></span>
-      <div class="search" role="search">
-        <label class="visually-hidden" for="search-input">Search manufacturer or product</label>
-        <input class="search-input" id="search-input" type="search" placeholder="Search geogrids and composites" autocomplete="off" spellcheck="false">
-      </div>
       <button type="button" class="clear" id="clear" hidden>Clear filters</button>
       <div class="units" role="group" aria-label="Units">
         <button type="button" class="unit-btn" data-unit="metric" aria-pressed="true">Metric</button>
@@ -95,6 +95,6 @@
   </dialog>
 
   <div class="tip" id="tip" hidden></div>
-  <script src="app.js?v=51"></script>
+  <script src="app.js?v=54"></script>
 </body>
 </html>

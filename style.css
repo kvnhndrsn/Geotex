@@ -143,8 +143,11 @@ a { color: inherit; }
 }
 
 .site-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   border-bottom: 1px solid var(--line);
-  background: var(--header-bg);
+  background: var(--paper);
 }
 
 .head-inner {
@@ -182,10 +185,12 @@ a { color: inherit; }
   border-color: var(--accent-deep);
 }
 
-.matrix-bar .search {
+.head-inner .search {
   display: flex;
   align-items: center;
+  margin-left: auto;
 }
+.head-inner .search + .theme-switch { margin-left: 0; }
 
 .search-input {
   width: clamp(170px, 20vw, 230px);
@@ -218,6 +223,21 @@ a { color: inherit; }
 .finder-top {
   margin-bottom: 1.1rem;
   max-width: 80ch;
+}
+
+/* Keep the page title in view while the long table scrolls. */
+.finder-title-extra { display: none; }
+@media (min-width: 721px) {
+  .finder-top {
+    position: sticky;
+    top: var(--header-h, 0px);
+    z-index: 6;
+    max-width: none;
+    background: var(--paper);
+  }
+  .finder-top h1 { max-width: 80ch; }
+  .finder-top.is-stuck .finder-lede { display: none; }
+  .finder-top.is-stuck .finder-title-extra { display: inline; }
 }
 
 .finder-top h1 {
@@ -416,7 +436,7 @@ a { color: inherit; }
 /* Header row 1: column names (sticky) */
 .matrix thead tr:first-child th {
   position: sticky;
-  top: 0;
+  top: calc(var(--header-h, 0px) + var(--title-h, 0px));
   z-index: 3;
   padding: .42rem .2rem .26rem;
   text-align: right;
@@ -497,7 +517,7 @@ a { color: inherit; }
 /* Header row 2: filter boxes (sticky) */
 .matrix thead tr.filter-row th {
   position: sticky;
-  top: var(--filter-top);
+  top: calc(var(--header-h, 0px) + var(--title-h, 0px) + var(--filter-top, 40px));
   z-index: 2;
   padding: .26rem .16rem .3rem;
   text-align: right;
@@ -921,7 +941,7 @@ body.viewer-open { overflow: hidden; }
 
 @media (max-width: 720px) {
   .head-inner {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: flex-start;
     gap: .45rem;
     padding-block: .5rem;
@@ -935,7 +955,11 @@ body.viewer-open { overflow: hidden; }
   .nav-more { display: none; }
   .theme-switch { margin-left: 0; align-self: flex-start; }
   .theme-btn { width: 28px; height: 28px; }
-  .search { flex: 1 1 100%; }
+  .head-inner .search {
+    order: 3;
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
   .search-input { width: 100%; }
   .finder { padding-block: 1rem 1.4rem; }
   .pseudo-title { font-size: 1.55rem; }

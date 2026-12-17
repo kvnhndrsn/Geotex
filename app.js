@@ -117,7 +117,7 @@
   };
 
   // Bump this one number when a data file changes.
-  var DATA_VERSION = '25';
+  var DATA_VERSION = '28';
 
   var GRID_TEXT_DEFS = [
     { key: 'type', info: 'grid-type', label: 'Type', param: 'type', hint: 'Grid type. Woven means a woven sheet with no grid.' },
@@ -439,10 +439,43 @@
     });
   }
 
-  // Keep the filter row right under the column names when the page scrolls.
+  var finderTop = document.querySelector('.finder-top');
+  var siteHead = document.querySelector('.site-head');
+  var titleOffset = 0;
+
+  // Shrink the title to one line when it reaches the top bar, without moving the table.
+  function updateTitleStuck() {
+    if (!finderTop) return;
+    var active = window.innerWidth > 720;
+    var headerH = siteHead ? siteHead.getBoundingClientRect().height : 0;
+    var stuck = active && window.scrollY >= titleOffset - headerH - 0.5;
+    if (stuck === finderTop.classList.contains('is-stuck')) return;
+    if (stuck) {
+      var fullH = finderTop.getBoundingClientRect().height;
+      var baseMargin = parseFloat(getComputedStyle(finderTop).marginBottom) || 0;
+      finderTop.classList.add('is-stuck');
+      var compactH = finderTop.getBoundingClientRect().height;
+      finderTop.style.marginBottom = Math.max(0, fullH - compactH + baseMargin) + 'px';
+    } else {
+      finderTop.classList.remove('is-stuck');
+      finderTop.style.marginBottom = '';
+    }
+    updateSticky();
+  }
+
+  // Keep the top bar, title, column names and filter row stacked when the page scrolls.
   function updateSticky() {
+    var headerH = siteHead ? siteHead.getBoundingClientRect().height : 0;
+    document.documentElement.style.setProperty('--header-h', headerH + 'px');
     var h = els.headRow.getBoundingClientRect().height;
     if (h > 0) document.documentElement.style.setProperty('--filter-top', h + 'px');
+    var titleH = finderTop ? finderTop.getBoundingClientRect().height : 0;
+    document.documentElement.style.setProperty('--title-h', titleH + 'px');
+    var main = document.querySelector('main.finder');
+    if (main) {
+      titleOffset = main.getBoundingClientRect().top + window.scrollY +
+        (parseFloat(getComputedStyle(main).paddingTop) || 0);
+    }
     updateTableFit();
   }
 
@@ -1255,7 +1288,8 @@
   els.filterRow.addEventListener('input', render);
   els.filterRow.addEventListener('change', render);
   els.clear.addEventListener('click', clearFilters);
-  window.addEventListener('resize', updateSticky);
+  window.addEventListener('resize', function () { updateSticky(); updateTitleStuck(); });
+  window.addEventListener('scroll', updateTitleStuck, { passive: true });
   window.addEventListener('popstate', applyUrlState);
   wireTips();
   if (document.fonts && document.fonts.ready) {
