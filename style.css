@@ -364,6 +364,7 @@ a { color: inherit; }
 
 .matrix-wrap {
   overflow-x: auto;
+  overflow-y: clip;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper-2);
@@ -377,8 +378,9 @@ a { color: inherit; }
   .matrix thead tr:first-child th:last-child { border-top-right-radius: var(--radius); }
 }
 
-/* If the table still does not fit, allow sideways scroll instead of clipping it. */
-.matrix-wrap.is-scroll { overflow-x: auto; }
+/* If the table still does not fit, allow sideways scroll instead of clipping it.
+   Clip only the vertical axis, so the header can still stick to the page. */
+.matrix-wrap.is-scroll { overflow-x: auto; overflow-y: clip; }
 
 /* Pin Maker and Product while a wide table scrolls sideways. */
 .matrix-wrap.is-scroll .matrix tbody td:nth-child(-n+2) {
