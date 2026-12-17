@@ -117,7 +117,7 @@
   };
 
   // Bump this one number when a data file changes.
-  var DATA_VERSION = '24';
+  var DATA_VERSION = '25';
 
   var GRID_TEXT_DEFS = [
     { key: 'type', info: 'grid-type', label: 'Type', param: 'type', hint: 'Grid type. Woven means a woven sheet with no grid.' },
