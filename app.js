@@ -110,6 +110,19 @@
   var sortKey = '';  // column key, or 'manufacturer' / 'product'
   var sortDir = 'asc';
 
+  var rowCache = {};
+  var rowCacheUnits = '';
+  var activeAnims = [];
+  var hasRenderedRows = false;
+  var suppressRowAnimations = false;
+  var lastShownCount = null;
+  var countAnims = [];
+  var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  function prefersReducedMotion() {
+    return !!(motionQuery && motionQuery.matches);
+  }
+
   var FAMILY = {
     woven: { label: 'Woven geotextiles', url: 'woven.html', data: 'data/woven.json' },
     nonwoven: { label: 'Non-woven geotextiles', url: 'nonwoven.html', data: 'data/nonwoven.json' },
@@ -169,6 +182,15 @@
     'Typar': 'logos/typar.png',
     'Tenax': 'logos/tenax.png?v=3',
     'TenCate Geosynthetics': 'logos/tencate.png',
+    'BW Geotextiles': 'logos/bw.png?v=3',
+    'Amanco Wavin': 'logos/amanco-wavin.png?v=3',
+    'Soleno Textile': 'logos/soleno.svg?v=3',
+    'Amoco Fabrics and Fibers Company': 'logos/amoco.png?v=1',
+    'Hoechst Celanese': 'logos/hoechst-celanese.png?v=1',
+    'Phillips Fibers': 'logos/phillips-fibers.png?v=1',
+    'Fiberweb Geosynthetics': 'logos/fiberweb.png?v=1',
+    'Ten Cate Nicolon': 'logos/ten-cate-nicolon.png?v=1',
+    'DuPont': 'logos/dupont.png?v=1',
     'Belton Industries': 'logos/belton.png?v=1'
   };
 
@@ -245,7 +267,12 @@
   }
 
   function renderHead() {
-    var head = '<th scope="col" tabindex="0" data-sort="manufacturer">Manufacturer<span class="sort-mark" aria-hidden="true"></span></th>' +
+    var countNoun = category === 'grids' ? 'geogrids shown' : 'fabrics shown';
+    var head = '<th scope="col" tabindex="0" data-sort="manufacturer">' +
+               '<span class="th-count" aria-hidden="true"><strong id="shown-inline">–</strong>' +
+               '<span> / <span id="total-inline">–</span></span> ' +
+               '<span class="count-label">' + countNoun + '</span></span>' +
+               'Manufacturer<span class="sort-mark" aria-hidden="true"></span></th>' +
                '<th scope="col" tabindex="0" data-sort="product">Product<span class="sort-mark" aria-hidden="true"></span></th>';
     var filters = '<th data-label="Manufacturer"><input class="col-filter col-text" id="maker-filter" type="search" placeholder="filter maker"' +
                   ' aria-label="Filter by manufacturer" autocomplete="off"></th>' +
@@ -295,6 +322,8 @@
 
     els.headRow.innerHTML = head;
     els.filterRow.innerHTML = filters;
+    els.shownInline = document.getElementById('shown-inline');
+    els.totalInline = document.getElementById('total-inline');
 
     if (els.sparseNote) {
       els.sparseNote.hidden = !cols.some(function (col) { return col.sparse; });
@@ -478,6 +507,28 @@
         (parseFloat(getComputedStyle(main).paddingTop) || 0);
     }
     updateTableFit();
+    updateHeadShadow();
+  }
+
+  // Add a soft shadow under the sticky column names once the table scrolls under them.
+  function updateHeadShadow() {
+    var wrap = document.querySelector('.matrix-wrap');
+    if (!wrap || !els.filterRow) return;
+    var cell = els.filterRow.querySelector('th');
+    if (!cell || cell.getBoundingClientRect().width === 0) {
+      if (wrap.classList.contains('is-head-stuck')) wrap.classList.remove('is-head-stuck');
+      return;
+    }
+    var headerH = siteHead ? siteHead.getBoundingClientRect().height : 0;
+    var titleH = finderTop ? finderTop.getBoundingClientRect().height : 0;
+    var headH = els.headRow ? els.headRow.getBoundingClientRect().height : 0;
+    var lineTop = headerH + titleH + headH;
+    var cellRect = cell.getBoundingClientRect();
+    var wrapRect = wrap.getBoundingClientRect();
+    var stuck = cellRect.top <= lineTop + 1 && wrapRect.bottom > lineTop + cellRect.height + 1;
+    if (stuck !== wrap.classList.contains('is-head-stuck')) {
+      wrap.classList.toggle('is-head-stuck', stuck);
+    }
   }
 
   // Turn on sideways scrolling only when the table is wider than its box,
@@ -598,7 +649,211 @@
         return '<td class="type">' + esc(product[def.key] || '—') + '</td>';
       }).join('');
     }
-    return '<tr>' + maker + productCell(product) + typeCell + cells + '</tr>';
+    return '<tr data-id="' + esc(rowKey(product)) + '">' + maker + productCell(product) + typeCell + cells + '</tr>';
+  }
+
+  function rowKey(product) {
+    return String(product.id != null ? product.id : (product.manufacturer || '') + '|' + (product.name || ''));
+  }
+
+  function clearRowEffects() {
+    var list = activeAnims;
+    activeAnims = [];
+    list.forEach(function (anim) {
+      try { anim.cancel(); } catch (err) {}
+    });
+    var ghosts = document.querySelectorAll('.row-ghost');
+    for (var i = 0; i < ghosts.length; i++) ghosts[i].remove();
+  }
+
+  function trackAnim(anim, ghost) {
+    activeAnims.push(anim);
+    function done() {
+      var i = activeAnims.indexOf(anim);
+      if (i !== -1) activeAnims.splice(i, 1);
+      if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+      anim.onfinish = null;
+      anim.oncancel = null;
+    }
+    anim.onfinish = done;
+    anim.oncancel = done;
+  }
+
+  function resetRowCache() {
+    rowCache = {};
+    rowCacheUnits = unitSystem;
+    clearRowEffects();
+  }
+
+  function rowsFor(shown) {
+    if (rowCacheUnits !== unitSystem) {
+      rowCache = {};
+      rowCacheUnits = unitSystem;
+    }
+    var missing = [];
+    var i;
+    for (i = 0; i < shown.length; i++) {
+      if (!rowCache[rowKey(shown[i])]) missing.push(shown[i]);
+    }
+    if (missing.length) {
+      var temp = document.createElement('tbody');
+      temp.innerHTML = missing.map(rowHtml).join('');
+      var built = temp.children;
+      for (i = 0; i < built.length; i++) {
+        rowCache[rowKey(missing[i])] = built[i];
+      }
+    }
+    var rows = new Array(shown.length);
+    for (i = 0; i < shown.length; i++) rows[i] = rowCache[rowKey(shown[i])];
+    return rows;
+  }
+
+  // A fading copy of a row that just left, so it can animate out of the table.
+  function ghostRow(row, table, wrap, rowRect, layout) {
+    var box = document.createElement('div');
+    box.className = 'row-ghost';
+    box.setAttribute('aria-hidden', 'true');
+    box.style.left = (layout.wrapRect.left + window.pageXOffset) + 'px';
+    box.style.top = (rowRect.top + window.pageYOffset) + 'px';
+    box.style.width = layout.wrapRect.width + 'px';
+    box.style.height = rowRect.height + 'px';
+
+    var ghostTable = document.createElement('table');
+    ghostTable.className = table.className + ' ghost-table';
+    ghostTable.style.width = layout.tableRect.width + 'px';
+    ghostTable.style.left = (-wrap.scrollLeft) + 'px';
+
+    var colgroup = document.createElement('colgroup');
+    for (var i = 0; i < layout.colWidths.length; i++) {
+      var col = document.createElement('col');
+      col.style.width = layout.colWidths[i] + 'px';
+      colgroup.appendChild(col);
+    }
+    ghostTable.appendChild(colgroup);
+
+    var body = document.createElement('tbody');
+    var clone = row.cloneNode(true);
+    clone.removeAttribute('data-id');
+    var rowIndex = Array.prototype.indexOf.call(row.parentNode.children, row);
+    if (rowIndex % 2 === 1) clone.className = 'row-alt';
+    body.appendChild(clone);
+    ghostTable.appendChild(body);
+    box.appendChild(ghostTable);
+    document.body.appendChild(box);
+
+    var anim = box.animate([
+      { opacity: 1, transform: 'translateY(0)' },
+      { opacity: 0, transform: 'translateY(-4px)' }
+    ], { duration: 140, easing: 'ease-in' });
+    trackAnim(anim, box);
+    // Safety net in case the animation finish event is delayed.
+    setTimeout(function () {
+      if (box.parentNode) box.parentNode.removeChild(box);
+    }, 170);
+  }
+
+  function updateRows(shown) {
+    var animate = hasRenderedRows && !suppressRowAnimations && !prefersReducedMotion() &&
+      typeof els.tbody.animate === 'function';
+    suppressRowAnimations = false;
+    clearRowEffects();
+
+    var table = els.tbody.closest('table');
+    var wrap = table ? table.closest('.matrix-wrap') : null;
+    var viewportH = window.innerHeight || document.documentElement.clientHeight;
+    var viewportW = window.innerWidth || document.documentElement.clientWidth;
+    var tableVisible = !!(table && wrap && wrap.getClientRects().length && els.tbody.getClientRects().length);
+    var shownKeys = {};
+    var i, rect, key;
+    for (i = 0; i < shown.length; i++) shownKeys[rowKey(shown[i])] = true;
+
+    // Rows under the sticky header are not visible, even if they are in the window.
+    var headerH = siteHead ? siteHead.getBoundingClientRect().height : 0;
+    var titleH = finderTop ? finderTop.getBoundingClientRect().height : 0;
+    var headH = els.headRow ? els.headRow.getBoundingClientRect().height : 0;
+    var filterH = els.filterRow ? els.filterRow.getBoundingClientRect().height : 0;
+    var visibleTop = Math.min(viewportH, headerH + titleH + headH + filterH);
+    var frame = els.filterRow ? els.filterRow.getBoundingClientRect() : null;
+    if (frame && frame.height > 0) {
+      visibleTop = Math.max(visibleTop, Math.min(viewportH, frame.bottom));
+    }
+    visibleTop = Math.max(0, visibleTop);
+
+    var oldVisible = {};
+    var oldRows = els.tbody.children;
+    if (animate && tableVisible) {
+      var layout = {
+        wrapRect: wrap.getBoundingClientRect(),
+        tableRect: table.getBoundingClientRect(),
+        colWidths: []
+      };
+      var headCells = els.headRow ? els.headRow.children : [];
+      for (i = 0; i < headCells.length; i++) layout.colWidths.push(headCells[i].getBoundingClientRect().width);
+      for (i = 0; i < oldRows.length; i++) {
+        var oldRow = oldRows[i];
+        rect = oldRow.getBoundingClientRect();
+        if (rect.top >= viewportH) break;
+        if (rect.height === 0 || rect.bottom <= visibleTop ||
+            rect.right <= 0 || rect.left >= viewportW) continue;
+        key = oldRow.dataset.id;
+        oldVisible[key] = rect.top;
+        if (!shownKeys[key]) ghostRow(oldRow, table, wrap, rect, layout);
+      }
+    }
+
+    var rows = rowsFor(shown);
+    var frag = document.createDocumentFragment();
+    for (i = 0; i < rows.length; i++) frag.appendChild(rows[i]);
+    els.tbody.replaceChildren(frag);
+
+    if (animate && tableVisible) {
+      var enterIndex = 0;
+      for (i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        rect = row.getBoundingClientRect();
+        if (rect.top >= viewportH) break;
+        if (rect.height === 0 || rect.bottom <= visibleTop || rect.right <= 0 || rect.left >= viewportW) continue;
+        key = row.dataset.id;
+        if (Object.prototype.hasOwnProperty.call(oldVisible, key)) {
+          var dy = oldVisible[key] - rect.top;
+          if (Math.abs(dy) > 0.5) {
+            var move = row.animate([
+              { transform: 'translateY(' + dy + 'px)' },
+              { transform: 'translateY(0)' }
+            ], { duration: 190, easing: 'cubic-bezier(.2,.7,.2,1)' });
+            trackAnim(move);
+          }
+        } else {
+          var delay = Math.min(enterIndex, 5) * 10;
+          enterIndex++;
+          var enter = row.animate([
+            { opacity: 0, transform: 'translateY(6px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], { duration: 180, delay: delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+          trackAnim(enter);
+        }
+      }
+    }
+    hasRenderedRows = true;
+  }
+
+  function pulseCount() {
+    countAnims.forEach(function (anim) {
+      try { anim.cancel(); } catch (err) {}
+    });
+    countAnims = [];
+    [els.shown, els.shownInline].forEach(function (el) {
+      if (!el || !el.animate) return;
+      var anim = el.animate([
+        { opacity: .45, transform: 'translateY(-2px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { duration: 170, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      countAnims.push(anim);
+      anim.onfinish = anim.oncancel = function () {
+        var i = countAnims.indexOf(anim);
+        if (i !== -1) countAnims.splice(i, 1);
+      };
+    });
   }
 
   // ---- Header search: maker or product name ----
@@ -727,12 +982,17 @@
 
     shown = sortShown(shown);
 
-    els.tbody.innerHTML = shown.map(rowHtml).join('');
+    updateRows(shown);
     if (els.mobileCards) {
       els.mobileCards.innerHTML = (!mobileQuery || mobileQuery.matches) ? shown.map(cardHtml).join('') : '';
     }
+    var prevCount = lastShownCount;
     els.shown.textContent = shown.length;
+    if (els.shownInline) els.shownInline.textContent = shown.length;
+    lastShownCount = shown.length;
+    if (prevCount !== null && prevCount !== shown.length && !prefersReducedMotion()) pulseCount();
     els.total.textContent = products.length;
+    if (els.totalInline) els.totalInline.textContent = products.length;
     els.empty.hidden = shown.length !== 0;
     var anyGridFilter = gridTypeTerm !== '' || polymerTerm !== '';
     els.clear.hidden = !(active.length > 0 || term !== '' || makerTerm !== '' || productTerm !== '' || typeTerm !== '' || anyGridFilter);
@@ -820,6 +1080,8 @@
       }
     });
     updateUnitButtons();
+    resetRowCache();
+    suppressRowAnimations = true;
     render();
   }
 
@@ -1290,7 +1552,7 @@
   els.filterRow.addEventListener('change', render);
   els.clear.addEventListener('click', clearFilters);
   window.addEventListener('resize', function () { updateSticky(); updateTitleStuck(); });
-  window.addEventListener('scroll', updateTitleStuck, { passive: true });
+  window.addEventListener('scroll', function () { updateTitleStuck(); updateHeadShadow(); }, { passive: true });
   window.addEventListener('popstate', applyUrlState);
   wireTips();
   if (document.fonts && document.fonts.ready) {
