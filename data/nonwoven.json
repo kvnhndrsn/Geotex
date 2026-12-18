@@ -10525,7 +10525,7 @@
       "type": "Civil",
       "specs": {
         "mass": null,
-        "thickness": null,
+        "thickness": 1.3,
         "grab_tensile_md": 400,
         "grab_tensile_cd": null,
         "grab_elongation": 50,
@@ -10555,7 +10555,7 @@
       "type": "Civil",
       "specs": {
         "mass": null,
-        "thickness": null,
+        "thickness": 1.4,
         "grab_tensile_md": 470,
         "grab_tensile_cd": null,
         "grab_elongation": 50,
@@ -10585,7 +10585,7 @@
       "type": "Civil",
       "specs": {
         "mass": null,
-        "thickness": null,
+        "thickness": 1.5,
         "grab_tensile_md": 500,
         "grab_tensile_cd": null,
         "grab_elongation": 50,
@@ -10615,7 +10615,7 @@
       "type": "Civil",
       "specs": {
         "mass": null,
-        "thickness": null,
+        "thickness": 1.7,
         "grab_tensile_md": 700,
         "grab_tensile_cd": null,
         "grab_elongation": 50,
@@ -10645,7 +10645,7 @@
       "type": "Civil",
       "specs": {
         "mass": null,
-        "thickness": null,
+        "thickness": 1.8,
         "grab_tensile_md": 720,
         "grab_tensile_cd": null,
         "grab_elongation": 50,
@@ -10675,7 +10675,7 @@
       "type": "Civil",
       "specs": {
         "mass": null,
-        "thickness": null,
+        "thickness": 2.0,
         "grab_tensile_md": 980,
         "grab_tensile_cd": null,
         "grab_elongation": 50,
@@ -10705,7 +10705,7 @@
       "type": "Civil",
       "specs": {
         "mass": null,
-        "thickness": null,
+        "thickness": 2.2,
         "grab_tensile_md": 1165,
         "grab_tensile_cd": null,
         "grab_elongation": 50,
@@ -10735,7 +10735,7 @@
       "type": "Civil",
       "specs": {
         "mass": null,
-        "thickness": null,
+        "thickness": 2.8,
         "grab_tensile_md": 1310,
         "grab_tensile_cd": null,
         "grab_elongation": 50,
@@ -10765,7 +10765,7 @@
       "type": "Civil",
       "specs": {
         "mass": null,
-        "thickness": null,
+        "thickness": 2.9,
         "grab_tensile_md": 1530,
         "grab_tensile_cd": null,
         "grab_elongation": 50,
@@ -10795,7 +10795,7 @@
       "type": "Civil",
       "specs": {
         "mass": null,
-        "thickness": null,
+        "thickness": 1.3,
         "grab_tensile_md": 470,
         "grab_tensile_cd": null,
         "grab_elongation": 50,
@@ -10825,7 +10825,7 @@
       "type": "Civil",
       "specs": {
         "mass": null,
-        "thickness": null,
+        "thickness": 1.5,
         "grab_tensile_md": 550,
         "grab_tensile_cd": null,
         "grab_elongation": 50,
@@ -10897,7 +10897,7 @@
         "trapezoid_tear_cd": null,
         "aos": null,
         "water_flow": null,
-        "permittivity": null,
+        "permittivity": 2.0,
         "uv_percent": 70,
         "uv_hours": 500
       },
@@ -11047,7 +11047,7 @@
         "trapezoid_tear_cd": null,
         "aos": null,
         "water_flow": null,
-        "permittivity": null,
+        "permittivity": 0.9,
         "uv_percent": 70,
         "uv_hours": 500
       },
@@ -11107,7 +11107,7 @@
         "trapezoid_tear_cd": null,
         "aos": null,
         "water_flow": null,
-        "permittivity": null,
+        "permittivity": 0.7,
         "uv_percent": 70,
         "uv_hours": 500
       },
@@ -11137,7 +11137,7 @@
         "trapezoid_tear_cd": null,
         "aos": null,
         "water_flow": null,
-        "permittivity": null,
+        "permittivity": 0.27,
         "uv_percent": 70,
         "uv_hours": 500
       },
@@ -11167,7 +11167,7 @@
         "trapezoid_tear_cd": null,
         "aos": null,
         "water_flow": null,
-        "permittivity": null,
+        "permittivity": 0.2,
         "uv_percent": 70,
         "uv_hours": 500
       },
@@ -11227,7 +11227,7 @@
         "trapezoid_tear_cd": null,
         "aos": null,
         "water_flow": null,
-        "permittivity": null,
+        "permittivity": 2.0,
         "uv_percent": 70,
         "uv_hours": 500
       },
@@ -11275,7 +11275,7 @@
       "type": "Civil",
       "specs": {
         "mass": null,
-        "thickness": null,
+        "thickness": 1.5,
         "grab_tensile_md": 1000,
         "grab_tensile_cd": null,
         "grab_elongation": 50,
@@ -11349,7 +11349,8 @@
         "water_flow": null,
         "permittivity": 0.05,
         "uv_percent": 70,
-        "uv_hours": 500
+        "uv_hours": 500,
+        "wide_width_5pct_md": 5.0
       },
       "viewer_url": "datasheets/soleno/routex-ii.pdf",
       "source_date": "Rev. 2024.05.14"
@@ -11379,7 +11380,8 @@
         "water_flow": null,
         "permittivity": 0.05,
         "uv_percent": 70,
-        "uv_hours": 500
+        "uv_hours": 500,
+        "wide_width_5pct_md": 5.0
       },
       "viewer_url": "datasheets/soleno/tx-r.pdf",
       "source_date": "Rev. 2024.05.13"
@@ -12125,7 +12127,7 @@
         "thickness": 1.0,
         "grab_tensile_md": null,
         "grab_tensile_cd": null,
-        "grab_elongation": 60,
+        "grab_elongation": null,
         "cbr_puncture": 1350,
         "trapezoid_tear": null,
         "aos": 0.09,

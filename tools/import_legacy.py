@@ -263,16 +263,17 @@ PHILLIPS_W = [
     woven(
         'phillips-supac-4ws', 'Supac 4WS', PHILLIPS, 'Supac woven',
         SUPAC_W_DESC, PHILLIPS_PDF, PHILLIPS_DATE,
+        mass=oz_to_gsm(4.0),
     ),
     woven(
         'phillips-supac-5ws', 'Supac 5WS', PHILLIPS, 'Supac woven',
         SUPAC_W_DESC, PHILLIPS_PDF, PHILLIPS_DATE,
-        grab_md=lb_to_n(295), elong=25,
+        grab_md=lb_to_n(295), elong=25, mass=oz_to_gsm(5.1),
     ),
     woven(
         'phillips-supac-6ws', 'Supac 6WS', PHILLIPS, 'Supac woven',
         SUPAC_W_DESC, PHILLIPS_PDF, PHILLIPS_DATE,
-        grab_md=lb_to_n(320), elong=26,
+        grab_md=lb_to_n(320), elong=26, mass=oz_to_gsm(6.7),
     ),
 ]
 
@@ -317,7 +318,7 @@ FIBERWEB_NW = [
         'fiberweb-minipak', 'Minipak', FIBERWEB, 'Minipak', 'Polypropylene',
         'Non-woven polypropylene. Separation and filtration.',
         'datasheets/legacy/fiberweb/minipak-2012.pdf', 'Issue 1, 14.11.12',
-        'Civil', thickness=1.0, elong=60, wide_md=7.5, cbr=1350,
+        'Civil', thickness=1.0, wide_md=7.5, cbr=1350,
         aos=0.090, flow=6300,
     ),
 ]

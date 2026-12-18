@@ -7976,7 +7976,7 @@
       "polymer": "Polypropylene",
       "description": "Woven polypropylene. Stabilization.",
       "specs": {
-        "mass": null,
+        "mass": 136,
         "thickness": null,
         "grab_tensile_md": null,
         "grab_tensile_cd": null,
@@ -8003,7 +8003,7 @@
       "polymer": "Polypropylene",
       "description": "Woven polypropylene. Stabilization.",
       "specs": {
-        "mass": null,
+        "mass": 173,
         "thickness": null,
         "grab_tensile_md": 1312,
         "grab_tensile_cd": null,
@@ -8030,7 +8030,7 @@
       "polymer": "Polypropylene",
       "description": "Woven polypropylene. Stabilization.",
       "specs": {
-        "mass": null,
+        "mass": 227,
         "thickness": null,
         "grab_tensile_md": 1423,
         "grab_tensile_cd": null,
