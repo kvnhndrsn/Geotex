@@ -117,7 +117,7 @@
   };
 
   // Bump this one number when a data file changes.
-  var DATA_VERSION = '28';
+  var DATA_VERSION = '48';
 
   var GRID_TEXT_DEFS = [
     { key: 'type', info: 'grid-type', label: 'Type', param: 'type', hint: 'Grid type. Woven means a woven sheet with no grid.' },
@@ -168,7 +168,8 @@
     'US Fabrics': 'logos/usfabrics.png',
     'Typar': 'logos/typar.png',
     'Tenax': 'logos/tenax.png?v=3',
-    'TenCate Geosynthetics': 'logos/tencate.png'
+    'TenCate Geosynthetics': 'logos/tencate.png',
+    'Belton Industries': 'logos/belton.png?v=1'
   };
 
   function esc(text) {
