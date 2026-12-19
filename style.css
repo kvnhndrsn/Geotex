@@ -898,6 +898,40 @@ body.viewer-open { overflow: hidden; }
   pointer-events: none;
 }
 
+.viewer-sheets {
+  position: absolute;
+  left: .5rem;
+  bottom: .5rem;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  max-width: calc(100% - 1rem);
+  padding: .25rem;
+  background: rgba(28, 26, 22, .72);
+  border-radius: 10px;
+}
+.viewer-sheets[hidden] { display: none; }
+.viewer-sheet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.9rem;
+  padding: 0 .65rem;
+  font-family: var(--font-sans);
+  font-size: .78rem;
+  font-weight: 500;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.viewer-sheet:hover { background: rgba(255, 255, 255, .18); }
+.viewer-sheet:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.viewer-sheet.is-active { color: #1c1a16; background: #fbf8f1; }
+.viewer-sheet.is-active:hover { background: #fbf8f1; }
+
 .viewer-body {
   flex: 1 1 auto;
   min-height: 0;

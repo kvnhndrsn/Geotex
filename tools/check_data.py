@@ -183,15 +183,23 @@ def main():
         url = row.get('viewer_url', '')
         if not url or not (ROOT / url).is_file():
             missing_pdfs.append((fname, row.get('id'), row.get('name'), url))
+        legacy = row.get('legacy_url', '')
+        if legacy and (legacy.startswith(('http://', 'https://')) or not (ROOT / legacy).is_file()):
+            missing_pdfs.append((fname, row.get('id'), row.get('name'), legacy))
     if missing_pdfs:
-        print('   FAIL: %d products have a missing or empty datasheet.' % len(missing_pdfs))
+        print('   FAIL: %d products have a missing, empty or non-local datasheet.' % len(missing_pdfs))
         for item in missing_pdfs:
             print('   - %s / %s: %s' % (item[0], item[2], item[3] or '(empty)'))
         hard_fail = True
     else:
-        print('   OK: all products point to an existing PDF.')
+        print('   OK: all products point to existing local PDFs.')
 
-    used_urls = {os.path.normpath(row.get('viewer_url', '')) for _, row in all_rows if row.get('viewer_url')}
+    used_urls = set()
+    for _, row in all_rows:
+        for field in ('viewer_url', 'legacy_url'):
+            url = row.get(field, '')
+            if url:
+                used_urls.add(os.path.normpath(url))
     on_disk = sorted(os.path.normpath(str(p.relative_to(ROOT)))
                      for p in (ROOT / 'datasheets').rglob('*.pdf'))
     orphan = [p for p in on_disk if p not in used_urls]

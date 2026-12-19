@@ -76,6 +76,7 @@
     viewerFrame: document.getElementById('viewer-frame'),
     viewerClose: document.getElementById('viewer-close'),
     viewerTools: document.getElementById('viewer-tools'),
+    viewerSheets: document.getElementById('viewer-sheets'),
     zoomIn: document.getElementById('zoom-in'),
     zoomOut: document.getElementById('zoom-out'),
     zoomFit: document.getElementById('zoom-fit'),
@@ -94,6 +95,8 @@
   };
 
   var openerLink = null;
+  var viewerSheets = [];
+  var viewerSheetIndex = 0;
   var viewerToken = 0;
   var drawId = 0;
   var pdfDoc = null;
@@ -130,7 +133,7 @@
   };
 
   // Bump this one number when a data file changes.
-  var DATA_VERSION = '49';
+  var DATA_VERSION = '57';
 
   var GRID_TEXT_DEFS = [
     { key: 'type', info: 'grid-type', label: 'Type', param: 'type', hint: 'Grid type. Woven means a woven sheet with no grid.' },
@@ -161,6 +164,8 @@
   // Logo mark only (no wordmark). The full company name shows beside it as text.
   var MAKER_LOGOS = {
     'Titan Environmental Containment': 'logos/titan.png',
+    'Advanced Drainage Systems, Inc.': 'logos/ads.png?v=1',
+    'Armtec': 'logos/armtec.png?v=1',
     'Layfield Group Ltd.': 'logos/layfield.svg',
     'Propex Operating Company, LLC': 'logos/propex.png',
     'Nilex Inc.': 'logos/nilex.png',
@@ -191,7 +196,11 @@
     'Fiberweb Geosynthetics': 'logos/fiberweb.png?v=1',
     'Ten Cate Nicolon': 'logos/ten-cate-nicolon.png?v=1',
     'DuPont': 'logos/dupont.png?v=1',
-    'Belton Industries': 'logos/belton.png?v=1'
+    'Belton Industries': 'logos/belton.png?v=1',
+    'Polyfelt': 'logos/polyfelt.png?v=1',
+    'Don & Low': 'logos/donlow.png?v=1',
+    'Fibertex Nonwovens': 'logos/fibertex.png?v=1',
+    'Terram': 'logos/terram.png?v=1'
   };
 
   function esc(text) {
@@ -581,10 +590,13 @@
       var kind = isPdf ? 'Datasheet' : 'Spec page';
       var makerText = product.manufacturer ? ' by ' + product.manufacturer : '';
       var title = product.manufacturer + ' · ' + (product.source_date || '') + ' · ' + kind;
+      var altAttr = product.legacy_url
+        ? ' data-alt-url="' + esc(product.legacy_url) + '"'
+        : '';
       return '<a class="prod-link" href="' + esc(href) + '" target="_blank" rel="noopener"' +
              ' data-name="' + esc(product.name + makerText) + '"' +
              ' data-maker="' + esc(product.manufacturer || '') + '"' +
-             ' data-kind="' + kind + '" aria-haspopup="dialog"' +
+             ' data-kind="' + kind + '"' + altAttr + ' aria-haspopup="dialog"' +
              ' aria-label="' + esc(product.name + makerText + ' (' + kind + ')') + '"' +
              ' title="' + esc(title) + '">' + esc(product.name) + '</a>';
     }
@@ -1284,6 +1296,92 @@
     stepZoom(dir, { x: e.clientX, y: e.clientY });
   }
 
+  function viewerSheetUrls(link) {
+    var urls = [];
+    var primary = link.getAttribute('href');
+    if (primary) urls.push(new URL(primary, document.baseURI).href);
+    var alt = link.dataset.altUrl;
+    if (alt) {
+      var altUrl = new URL(alt, document.baseURI).href;
+      if (urls.indexOf(altUrl) === -1) urls.push(altUrl);
+    }
+    return urls;
+  }
+
+  function updateViewerSheetButtons() {
+    if (!els.viewerSheets) return;
+    var buttons = els.viewerSheets.querySelectorAll('button');
+    for (var i = 0; i < buttons.length; i++) {
+      var active = i === viewerSheetIndex;
+      buttons[i].classList.toggle('is-active', active);
+      buttons[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+  }
+
+  function setViewerSheets(link) {
+    viewerSheets = [];
+    viewerSheetIndex = 0;
+    if (!els.viewerSheets) return;
+    els.viewerSheets.innerHTML = '';
+    if (!link.classList.contains('prod-link')) {
+      els.viewerSheets.hidden = true;
+      return;
+    }
+    viewerSheets = viewerSheetUrls(link);
+    if (viewerSheets.length < 2) {
+      els.viewerSheets.hidden = true;
+      return;
+    }
+    viewerSheets.forEach(function (sheetUrl, index) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'viewer-sheet';
+      button.textContent = 'Datasheet ' + (index + 1);
+      button.setAttribute('aria-label', 'View datasheet ' + (index + 1));
+      button.addEventListener('click', function () { switchViewerSheet(index); });
+      els.viewerSheets.appendChild(button);
+    });
+    els.viewerSheets.hidden = false;
+    updateViewerSheetButtons();
+  }
+
+  function showViewerPdf(url) {
+    viewerToken++;
+    var token = viewerToken;
+    stopPdf();
+    viewerZoom = 1;
+    pdfBaseW = 0;
+    wheelAccum = 0;
+    wheelLockUntil = 0;
+    applyZoomButtons();
+    els.viewerFrame.hidden = true;
+    els.viewerFrame.removeAttribute('src');
+    els.viewerBody.classList.remove('is-frame');
+    els.viewerPages.hidden = false;
+    els.viewerBody.scrollTop = 0;
+    els.viewerBody.scrollLeft = 0;
+    viewerMsg('Loading PDF…');
+
+    loadPdfJs()
+      .then(function (lib) { return lib.getDocument({ url: url }).promise; })
+      .then(function (doc) {
+        if (token !== viewerToken || !els.viewer.open) { doc.destroy(); return; }
+        pdfDoc = doc;
+        return renderPdf(doc, token);
+      })
+      .catch(function () {
+        if (token !== viewerToken) return;
+        viewerMsg('Could not show the PDF here.', url);
+      });
+  }
+
+  function switchViewerSheet(index) {
+    if (!viewerSheets[index] || index === viewerSheetIndex) return;
+    viewerSheetIndex = index;
+    updateViewerSheetButtons();
+    showViewerPdf(viewerSheets[index]);
+  }
+
   function openViewer(link) {
     if (!els.viewer || !els.viewerFrame || !els.viewerPages) return false;
     var url = link.href;
@@ -1294,10 +1392,10 @@
 
     openerLink = link;
     viewerToken++;
-    var token = viewerToken;
     var kind = link.dataset.kind || 'Datasheet';
     var isPdf = kind === 'Datasheet' || kind === 'ASTM';
     var name = link.dataset.name || (kind === 'ASTM' ? 'ASTM standard' : 'Datasheet');
+    setViewerSheets(link);
 
     els.viewer.setAttribute('aria-label', name + (kind === 'ASTM' ? ' PDF' : (isPdf ? ' datasheet' : ' spec page')));
     stopPdf();
@@ -1318,7 +1416,6 @@
       els.viewerBody.scrollTop = 0;
       els.viewer.style.width = 'min(320px, 86vw)';
       els.viewer.style.height = '150px';
-      viewerMsg('Loading PDF…');
     } else {
       els.viewerPages.hidden = true;
       els.viewerBody.classList.add('is-frame');
@@ -1332,19 +1429,7 @@
     if (!els.viewer.open) els.viewer.showModal();
     document.body.classList.add('viewer-open');
 
-    if (isPdf) {
-      loadPdfJs()
-        .then(function (lib) { return lib.getDocument({ url: url }).promise; })
-        .then(function (doc) {
-          if (token !== viewerToken || !els.viewer.open) { doc.destroy(); return; }
-          pdfDoc = doc;
-          return renderPdf(doc, token);
-        })
-        .catch(function () {
-          if (token !== viewerToken) return;
-          viewerMsg('Could not show the PDF here.', url);
-        });
-    }
+    if (isPdf) showViewerPdf(url);
     return true;
   }
 
@@ -1357,6 +1442,12 @@
     wheelAccum = 0;
     wheelLockUntil = 0;
     if (els.viewerTools) els.viewerTools.hidden = true;
+    if (els.viewerSheets) {
+      els.viewerSheets.hidden = true;
+      els.viewerSheets.innerHTML = '';
+    }
+    viewerSheets = [];
+    viewerSheetIndex = 0;
     if (els.viewerPages) els.viewerPages.innerHTML = '';
     if (els.viewerFrame) {
       els.viewerFrame.hidden = true;
