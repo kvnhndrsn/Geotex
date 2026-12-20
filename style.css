@@ -1325,6 +1325,10 @@ body.viewer-open { overflow: hidden; }
   }
   .card.card-placeholder:hover { background: var(--paper-2); border-color: var(--line); }
   .card.card-placeholder .loading-row { width: 55%; height: 10px; }
+  .mobile-cards.is-all-filled .card {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
   .card-maker {
     grid-column: 1;
     grid-row: 1;

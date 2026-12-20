@@ -750,6 +750,7 @@
   function renderMobileCards(shown) {
     if (!els.mobileCards) return;
     disconnectCardObserver();
+    els.mobileCards.classList.remove('is-all-filled');
     shownCards = shown;
     if (!shown.length) {
       els.mobileCards.replaceChildren();
@@ -1099,6 +1100,82 @@
     rowObserver = obs;
     var slots = els.tbody.children;
     for (i = 0; i < slots.length; i++) obs.observe(slots[i]);
+  }
+
+  // Fill every placeholder now, for browser Find and Print.
+  function fillAllSlots() {
+    var filled = false;
+    if (els.tbody) {
+      var rows = els.tbody.querySelectorAll('.row-placeholder');
+      if (rows.length) {
+        var rowIds = new Array(rows.length);
+        for (var i = 0; i < rows.length; i++) rowIds[i] = Number(rows[i].dataset.slot);
+        disconnectRowObserver();
+        pendingAnimate = false;
+        pendingOldVisible = null;
+        fillRowSlots(rowIds);
+        filled = true;
+      }
+    }
+    if (els.mobileCards) {
+      var cards = els.mobileCards.querySelectorAll('.card-placeholder');
+      if (cards.length) {
+        var cardIds = new Array(cards.length);
+        for (var j = 0; j < cards.length; j++) cardIds[j] = Number(cards[j].dataset.slot);
+        disconnectCardObserver();
+        fillCardSlots(cardIds);
+        // Let real cards keep their full height, so the scrollbar stays put.
+        els.mobileCards.classList.add('is-all-filled');
+        filled = true;
+      }
+    }
+    return filled;
+  }
+
+  var printFilled = false;
+  var printScrollY = 0;
+
+  function onBeforePrint() {
+    printScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    printFilled = fillAllSlots();
+    // Print uses the table layout at page width. On a phone screen the table
+    // is empty, so build its rows from the cards that are shown.
+    if (isMobileView() && els.tbody && shownCards.length) {
+      disconnectRowObserver();
+      clearRowEffects();
+      var rows = rowsFor(shownCards);
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i]) frag.appendChild(rows[i]);
+      }
+      els.tbody.replaceChildren(frag);
+      shownRows = shownCards.slice();
+      hasRenderedRows = true;
+      pendingAnimate = false;
+      pendingOldVisible = null;
+      updateTableFit();
+      printFilled = true;
+    }
+  }
+
+  // Put the placeholders back after printing, so scrolling stays fast.
+  function onAfterPrint() {
+    if (!printFilled) return;
+    printFilled = false;
+    suppressRowAnimations = true;
+    render();
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (Math.abs(y - printScrollY) > 0.5) window.scrollTo(window.pageXOffset || 0, printScrollY);
+  }
+
+  function wirePrintAndFind() {
+    window.addEventListener('beforeprint', onBeforePrint);
+    window.addEventListener('afterprint', onAfterPrint);
+    document.addEventListener('keydown', function (e) {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      if (e.key !== 'f' && e.key !== 'F') return;
+      fillAllSlots();
+    }, true);
   }
 
   function pulseCount() {
@@ -1939,6 +2016,7 @@
 
   wireUnits();
   wireSort();
+  wirePrintAndFind();
   els.filterRow.addEventListener('input', scheduleRender);
   els.filterRow.addEventListener('change', scheduleRender);
   els.clear.addEventListener('click', clearFilters);
