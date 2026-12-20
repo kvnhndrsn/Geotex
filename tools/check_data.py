@@ -47,8 +47,9 @@ CONV = {
     'fabric_grab': [1 / 1000, 1 / 4.4482216],
     'fabric_cbr': [1 / 1000, 1 / 4.4482216],
     'aos': [1 / 25.4, 1000], 'fabric_aos': [1 / 25.4, 1000],
-    'water_flow': [0.264172 / 10.7639, 1 / 60],
-    'fabric_flow': [0.264172 / 10.7639, 1 / 60],
+    'aperture_md': [1 / 25.4], 'aperture_cd': [1 / 25.4],
+    'water_flow': [0.264172 / 10.7639, 1 / 60, 1 / 60000],
+    'fabric_flow': [0.264172 / 10.7639, 1 / 60, 1 / 60000],
     'wide_width_md': [68.5218, 5.710147],
     'wide_width_cd': [68.5218, 5.710147],
     'wide_width_2pct_md': [68.5218, 5.710147],
@@ -61,11 +62,22 @@ CONV = {
     'stiffness_05': [68.5218],
 }
 
+# Standard US sieve openings in mm. Some datasheets print AOS as a US
+# sieve number (for example 70) instead of the opening in mm (0.212).
+US_SIEVE_MM = {
+    4: 4.75, 5: 4.00, 6: 3.35, 7: 2.80, 8: 2.36, 10: 2.00,
+    12: 1.70, 14: 1.40, 16: 1.18, 18: 1.00, 20: 0.850,
+    25: 0.710, 30: 0.600, 35: 0.500, 40: 0.425, 45: 0.355,
+    50: 0.300, 60: 0.250, 70: 0.212, 80: 0.180, 100: 0.150,
+    120: 0.125, 140: 0.106, 170: 0.090, 200: 0.075, 230: 0.063,
+    270: 0.053, 325: 0.045, 400: 0.038,
+}
+
 # Plain numbers, grouped thousands (1 310 or 1,310), decimal comma (1,7),
 # and leading-dot decimals (.23).
 NUM_RE = re.compile(
     r'(?<![\d.])(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?'
-    r'|\d+(?:[.,]\d+)?|\.\d+)(?![\d.])'
+    r"|\d+(?:[.,'’]\d+)?|\.\d+)(?![\d.])"
 )
 
 
@@ -82,8 +94,14 @@ def pdf_quality(text):
 
 def add_number(out, raw):
     raw = raw.replace(' ', '').replace('\u00a0', '').replace('\u202f', '')
+    raw = raw.replace('’', "'")
     try:
-        if ',' in raw and '.' not in raw:
+        if "'" in raw and ',' not in raw and '.' not in raw:
+            whole, frac = raw.split("'", 1)
+            out.append(float(whole + '.' + frac))
+            if len(frac) == 3 and whole != '0':
+                out.append(float(whole + frac))
+        elif ',' in raw and '.' not in raw:
             whole, frac = raw.split(',', 1)
             if len(frac) == 3 and whole != '0':
                 out.append(float(raw.replace(',', '.')))
@@ -120,6 +138,11 @@ def matches_pdf(value, nums, field):
         tol = max(0.01, abs(target) * rel_tol)
         if any(abs(x - target) <= tol for x in nums):
             return True
+    if field in ('aos', 'fabric_aos'):
+        for sieve, opening in US_SIEVE_MM.items():
+            if abs(value - opening) <= max(0.002, abs(opening) * 0.012):
+                if any(abs(x - sieve) <= 0.01 for x in nums):
+                    return True
     return False
 
 

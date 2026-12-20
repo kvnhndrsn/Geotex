@@ -133,7 +133,7 @@
   };
 
   // Bump this one number when a data file changes.
-  var DATA_VERSION = '58';
+  var DATA_VERSION = '68';
 
   var GRID_TEXT_DEFS = [
     { key: 'type', info: 'grid-type', label: 'Type', param: 'type', hint: 'Grid type. Woven means a woven sheet with no grid.' },
@@ -200,7 +200,19 @@
     'Polyfelt': 'logos/polyfelt.png?v=1',
     'Don & Low': 'logos/donlow.png?v=1',
     'Fibertex Nonwovens': 'logos/fibertex.png?v=1',
-    'Terram': 'logos/terram.png?v=1'
+    'Terram': 'logos/terram.png?v=1',
+    'Syntec': 'logos/syntec.png?v=2',
+    'SRW Products': 'logos/srw.png?v=2',
+    'Dalco Nonwovens, LLC': 'logos/dalco.png?v=2',
+    'GSE Environmental': 'logos/gse.png?v=2',
+    'Industrial Fabrics, Inc.': 'logos/indfab.png?v=2',
+    'ACF Environmental': 'logos/acf.png?v=1',
+    'AGRU America, Inc.': 'logos/agru.png?v=1',
+    'BontexGeo': 'logos/bontexgeo.png?v=1',
+    'DeWitt': 'logos/dewitt.png?v=1',
+    'Edilfloor': 'logos/edilfloor.png?v=1',
+    'Freudenberg Politex': 'logos/freudenberg.png?v=1',
+    'Geotexan S.A.': 'logos/geotexan.png?v=1'
   };
 
   function esc(text) {
