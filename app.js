@@ -122,6 +122,30 @@
   var countAnims = [];
   var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
+  // Every result gets a placeholder first. This keeps the page height and
+  // scrollbar stable. Real rows and cards fill in near the viewport.
+  var ROW_PLACEHOLDER_H = 32.5;
+  var CARD_BASE_H = 61;
+  var CARD_ROW_PITCH = 29.3;
+  var shownRows = [];
+  var shownCards = [];
+  var rowObserver = null;
+  var cardObserver = null;
+  var pendingRowSlots = [];
+  var pendingCardSlots = [];
+  var rowFillFrame = 0;
+  var cardFillFrame = 0;
+  var pendingAnimate = false;
+  var pendingOldVisible = null;
+  var renderTimer = 0;
+  var scrollFrame = 0;
+  var othersPromise = null;
+
+  function isMobileView() {
+    return mobileQuery ? mobileQuery.matches : window.innerWidth <= 720;
+  }
+  var lastMobileView = isMobileView();
+
   function prefersReducedMotion() {
     return !!(motionQuery && motionQuery.matches);
   }
@@ -445,18 +469,22 @@
 
   function sortShown(list) {
     if (!sortKey) return list;
-    return list.slice().sort(function (a, b) {
-      var av = sortValue(a, sortKey);
-      var bv = sortValue(b, sortKey);
+    var key = sortKey;
+    var pairs = list.map(function (p) {
+      return { p: p, v: sortValue(p, key), name: p.name || '' };
+    });
+    pairs.sort(function (a, b) {
+      var av = a.v, bv = b.v;
       var aMiss = av == null || av === '';
       var bMiss = bv == null || bv === '';
       if (aMiss && bMiss) return 0;
       if (aMiss) return 1;   // empty cells stay at the bottom
       if (bMiss) return -1;
       var cmp = typeof av === 'string' ? av.localeCompare(bv) : av - bv;
-      if (cmp === 0) cmp = (a.name || '').localeCompare(b.name || '');
+      if (cmp === 0) cmp = a.name.localeCompare(b.name);
       return sortDir === 'desc' ? -cmp : cmp;
     });
+    return pairs.map(function (x) { return x.p; });
   }
 
   function toggleSort(key) {
@@ -565,6 +593,21 @@
     wrap.classList.toggle('is-scroll', table.getBoundingClientRect().width > wrap.clientWidth + 1);
   }
 
+  function raf(fn) {
+    return window.requestAnimationFrame ? window.requestAnimationFrame(fn) : setTimeout(fn, 16);
+  }
+
+  // Scroll events can fire many times per frame. Measure the sticky header once per frame.
+  function onScroll() {
+    if (scrollFrame) return;
+    scrollFrame = raf(function () {
+      scrollFrame = 0;
+      if (isMobileView()) return;
+      updateTitleStuck();
+      updateHeadShadow();
+    });
+  }
+
   // All boxes with a number in them.
   function activeFilters() {
     var active = [];
@@ -622,7 +665,7 @@
   function cardHtml(product) {
     var logo = MAKER_LOGOS[product.manufacturer];
     var maker = product.manufacturer
-      ? '<div class="card-maker">' + (logo ? '<img class="maker-logo" src="' + esc(logo) + '" alt="">' : '') +
+      ? '<div class="card-maker">' + (logo ? '<img class="maker-logo" src="' + esc(logo) + '" alt="" loading="lazy" decoding="async">' : '') +
         '<span>' + esc(product.manufacturer) + '</span></div>'
       : '';
     var tags = [];
@@ -647,6 +690,97 @@
       (specs ? '<dl class="card-specs">' + specs + '</dl>' : '') + '</article>';
   }
 
+  function cardSpecCount(product) {
+    var n = 0;
+    for (var i = 0; i < cols.length; i++) {
+      if (cellText(product, cols[i]) != null) n++;
+    }
+    return n;
+  }
+
+  function cardSlotHeight(product) {
+    var specs = cardSpecCount(product);
+    if (!specs) return 52;
+    return CARD_BASE_H + Math.ceil(specs / 2) * CARD_ROW_PITCH;
+  }
+
+  function disconnectCardObserver() {
+    if (cardObserver) {
+      cardObserver.disconnect();
+      cardObserver = null;
+    }
+    pendingCardSlots = [];
+    if (cardFillFrame) {
+      if (window.cancelAnimationFrame) cancelAnimationFrame(cardFillFrame);
+      else clearTimeout(cardFillFrame);
+      cardFillFrame = 0;
+    }
+  }
+
+  function queueCardSlots(ids) {
+    for (var i = 0; i < ids.length; i++) {
+      if (pendingCardSlots.indexOf(ids[i]) === -1) pendingCardSlots.push(ids[i]);
+    }
+    if (cardFillFrame || !pendingCardSlots.length) return;
+    cardFillFrame = raf(function () {
+      cardFillFrame = 0;
+      var batch = pendingCardSlots;
+      pendingCardSlots = [];
+      fillCardSlots(batch);
+    });
+  }
+
+  function fillCardSlots(ids) {
+    if (!els.mobileCards || !ids.length) return;
+    ids = ids.slice().sort(function (a, b) { return a - b; });
+    var targets = [];
+    for (var i = 0; i < ids.length; i++) {
+      var ph = els.mobileCards.querySelector('.card-placeholder[data-slot="' + ids[i] + '"]');
+      if (ph && shownCards[ids[i]]) targets.push({ ph: ph, product: shownCards[ids[i]] });
+    }
+    if (!targets.length) return;
+    var holder = document.createElement('div');
+    holder.innerHTML = targets.map(function (t) { return cardHtml(t.product); }).join('');
+    var cards = Array.prototype.slice.call(holder.children);
+    for (var j = 0; j < targets.length; j++) {
+      if (cards[j]) targets[j].ph.replaceWith(cards[j]);
+    }
+  }
+
+  function renderMobileCards(shown) {
+    if (!els.mobileCards) return;
+    disconnectCardObserver();
+    shownCards = shown;
+    if (!shown.length) {
+      els.mobileCards.replaceChildren();
+      return;
+    }
+    var parts = new Array(shown.length);
+    for (var i = 0; i < shown.length; i++) {
+      parts[i] = '<article class="card card-placeholder" data-slot="' + i + '" style="height:' +
+        cardSlotHeight(shown[i]) + 'px" aria-hidden="true"><span class="loading-row"></span></article>';
+    }
+    els.mobileCards.innerHTML = parts.join('');
+    if (!('IntersectionObserver' in window)) {
+      var all = [];
+      for (var a = 0; a < shown.length; a++) all.push(a);
+      fillCardSlots(all);
+      return;
+    }
+    var obs = new IntersectionObserver(function (entries) {
+      var ids = [];
+      for (var e = 0; e < entries.length; e++) {
+        if (!entries[e].isIntersecting) continue;
+        obs.unobserve(entries[e].target);
+        ids.push(Number(entries[e].target.dataset.slot));
+      }
+      if (ids.length) queueCardSlots(ids);
+    }, { rootMargin: '500px 0px' });
+    cardObserver = obs;
+    var slots = els.mobileCards.children;
+    for (var s = 0; s < slots.length; s++) obs.observe(slots[s]);
+  }
+
   function rowHtml(product) {
     var cells = cols.map(function (col) {
       var text = cellText(product, col);
@@ -658,7 +792,7 @@
     if (product.manufacturer) {
       var logo = MAKER_LOGOS[product.manufacturer];
       var mark = logo
-        ? '<img class="maker-logo" src="' + esc(logo) + '" alt="">'
+        ? '<img class="maker-logo" src="' + esc(logo) + '" alt="" loading="lazy" decoding="async">'
         : '';
       maker = '<td class="maker"><span class="maker-inner">' + mark +
               '<span>' + esc(product.manufacturer) + '</span></span></td>';
@@ -732,6 +866,109 @@
     return rows;
   }
 
+  function disconnectRowObserver() {
+    if (rowObserver) {
+      rowObserver.disconnect();
+      rowObserver = null;
+    }
+    pendingRowSlots = [];
+    if (rowFillFrame) {
+      if (window.cancelAnimationFrame) cancelAnimationFrame(rowFillFrame);
+      else clearTimeout(rowFillFrame);
+      rowFillFrame = 0;
+    }
+  }
+
+  function queueRowSlots(ids) {
+    for (var i = 0; i < ids.length; i++) {
+      if (pendingRowSlots.indexOf(ids[i]) === -1) pendingRowSlots.push(ids[i]);
+    }
+    if (rowFillFrame || !pendingRowSlots.length) return;
+    rowFillFrame = raf(function () {
+      rowFillFrame = 0;
+      var batch = pendingRowSlots;
+      pendingRowSlots = [];
+      fillRowSlots(batch);
+    });
+  }
+
+  function fillRowSlots(ids) {
+    if (!els.tbody || !ids.length) return;
+    ids = ids.slice().sort(function (a, b) { return a - b; });
+    var targets = [];
+    for (var i = 0; i < ids.length; i++) {
+      var ph = els.tbody.querySelector('.row-placeholder[data-slot="' + ids[i] + '"]');
+      if (ph && shownRows[ids[i]]) targets.push({ ph: ph, product: shownRows[ids[i]] });
+    }
+    if (!targets.length) return;
+    var products = targets.map(function (t) { return t.product; });
+    var rows = rowsFor(products);
+    var animate = pendingAnimate && !prefersReducedMotion();
+    var oldVisible = pendingOldVisible || {};
+    if (animate) {
+      pendingAnimate = false;
+      pendingOldVisible = null;
+    }
+
+    var viewportH = window.innerHeight || document.documentElement.clientHeight;
+    var viewportW = window.innerWidth || document.documentElement.clientWidth;
+    var headerH = siteHead ? siteHead.getBoundingClientRect().height : 0;
+    var titleH = finderTop ? finderTop.getBoundingClientRect().height : 0;
+    var headH = els.headRow ? els.headRow.getBoundingClientRect().height : 0;
+    var filterH = els.filterRow ? els.filterRow.getBoundingClientRect().height : 0;
+    var visibleTop = Math.min(viewportH, headerH + titleH + headH + filterH);
+    var filterFrame = els.filterRow ? els.filterRow.getBoundingClientRect() : null;
+    if (filterFrame && filterFrame.height > 0) {
+      visibleTop = Math.max(visibleTop, Math.min(viewportH, filterFrame.bottom));
+    }
+    visibleTop = Math.max(0, visibleTop);
+
+    var enterIndex = 0;
+    for (var j = 0; j < targets.length; j++) {
+      var row = rows[j];
+      if (!row) continue;
+      targets[j].ph.replaceWith(row);
+      if (!animate) continue;
+      var rect = row.getBoundingClientRect();
+      if (rect.height === 0 || rect.top >= viewportH || rect.bottom <= visibleTop ||
+          rect.right <= 0 || rect.left >= viewportW) continue;
+      var key = row.dataset.id;
+      if (Object.prototype.hasOwnProperty.call(oldVisible, key)) {
+        var dy = oldVisible[key] - rect.top;
+        if (Math.abs(dy) > 0.5) {
+          var move = row.animate([
+            { transform: 'translateY(' + dy + 'px)' },
+            { transform: 'translateY(0)' }
+          ], { duration: 190, easing: 'cubic-bezier(.2,.7,.2,1)' });
+          trackAnim(move);
+        }
+      } else {
+        var delay = Math.min(enterIndex, 5) * 10;
+        enterIndex++;
+        var enter = row.animate([
+          { opacity: 0, transform: 'translateY(6px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], { duration: 180, delay: delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+        trackAnim(enter);
+      }
+    }
+    updateTableFit();
+  }
+
+  function clearTableForMobile() {
+    disconnectRowObserver();
+    pendingAnimate = false;
+    pendingOldVisible = null;
+    if (hasRenderedRows || els.tbody.firstChild || rowCacheUnits !== unitSystem) {
+      clearRowEffects();
+      els.tbody.replaceChildren();
+      rowCache = {};
+      rowCacheUnits = unitSystem;
+    }
+    shownRows = [];
+    hasRenderedRows = false;
+  }
+
   // A fading copy of a row that just left, so it can animate out of the table.
   function ghostRow(row, table, wrap, rowRect, layout) {
     var box = document.createElement('div');
@@ -777,10 +1014,12 @@
   }
 
   function updateRows(shown) {
+    shownRows = shown;
     var animate = hasRenderedRows && !suppressRowAnimations && !prefersReducedMotion() &&
       typeof els.tbody.animate === 'function';
     suppressRowAnimations = false;
     clearRowEffects();
+    disconnectRowObserver();
 
     var table = els.tbody.closest('table');
     var wrap = table ? table.closest('.matrix-wrap') : null;
@@ -815,6 +1054,7 @@
       for (i = 0; i < headCells.length; i++) layout.colWidths.push(headCells[i].getBoundingClientRect().width);
       for (i = 0; i < oldRows.length; i++) {
         var oldRow = oldRows[i];
+        if (oldRow.classList.contains('row-placeholder')) continue;
         rect = oldRow.getBoundingClientRect();
         if (rect.top >= viewportH) break;
         if (rect.height === 0 || rect.bottom <= visibleTop ||
@@ -825,40 +1065,40 @@
       }
     }
 
-    var rows = rowsFor(shown);
-    var frag = document.createDocumentFragment();
-    for (i = 0; i < rows.length; i++) frag.appendChild(rows[i]);
-    els.tbody.replaceChildren(frag);
+    pendingAnimate = animate;
+    pendingOldVisible = oldVisible;
 
-    if (animate && tableVisible) {
-      var enterIndex = 0;
-      for (i = 0; i < rows.length; i++) {
-        var row = rows[i];
-        rect = row.getBoundingClientRect();
-        if (rect.top >= viewportH) break;
-        if (rect.height === 0 || rect.bottom <= visibleTop || rect.right <= 0 || rect.left >= viewportW) continue;
-        key = row.dataset.id;
-        if (Object.prototype.hasOwnProperty.call(oldVisible, key)) {
-          var dy = oldVisible[key] - rect.top;
-          if (Math.abs(dy) > 0.5) {
-            var move = row.animate([
-              { transform: 'translateY(' + dy + 'px)' },
-              { transform: 'translateY(0)' }
-            ], { duration: 190, easing: 'cubic-bezier(.2,.7,.2,1)' });
-            trackAnim(move);
-          }
-        } else {
-          var delay = Math.min(enterIndex, 5) * 10;
-          enterIndex++;
-          var enter = row.animate([
-            { opacity: 0, transform: 'translateY(6px)' },
-            { opacity: 1, transform: 'translateY(0)' }
-          ], { duration: 180, delay: delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
-          trackAnim(enter);
-        }
-      }
-    }
+    // Give every result a placeholder row now, so the page height and scrollbar
+    // show the full result from the start. Real rows fill in near the viewport.
+    var colCount = els.headRow ? els.headRow.children.length : 1;
+    var parts = new Array(shown.length);
+    var openTag = '<tr class="row-placeholder" data-slot="';
+    var closeTag = '" style="height:' + ROW_PLACEHOLDER_H + 'px" aria-hidden="true"><td colspan="' +
+      colCount + '"><span class="loading-row"></span></td></tr>';
+    for (i = 0; i < shown.length; i++) parts[i] = openTag + i + closeTag;
+    els.tbody.innerHTML = parts.join('');
     hasRenderedRows = true;
+    updateTableFit();
+    if (!shown.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      var all = [];
+      for (i = 0; i < shown.length; i++) all.push(i);
+      fillRowSlots(all);
+      return;
+    }
+    var obs = new IntersectionObserver(function (entries) {
+      var ids = [];
+      for (var e = 0; e < entries.length; e++) {
+        if (!entries[e].isIntersecting) continue;
+        obs.unobserve(entries[e].target);
+        ids.push(Number(entries[e].target.dataset.slot));
+      }
+      if (ids.length) queueRowSlots(ids);
+    }, { rootMargin: '600px 0px' });
+    rowObserver = obs;
+    var slots = els.tbody.children;
+    for (i = 0; i < slots.length; i++) obs.observe(slots[i]);
   }
 
   function pulseCount() {
@@ -886,21 +1126,34 @@
     return els.search ? els.search.value.trim() : '';
   }
 
-  // Every word in the query must appear in the text.
-  function wordsMatch(hay, term) {
-    if (!term) return true;
-    hay = String(hay).toLowerCase();
-    return term.toLowerCase().split(/\s+/).every(function (word) {
-      return hay.indexOf(word) !== -1;
-    });
+  function prepareProduct(product) {
+    if (product._searchLc != null) return product;
+    var maker = product.manufacturer || '';
+    var name = product.name || '';
+    var hay = maker + ' ' + name;
+    if (Array.isArray(product.aliases)) hay += ' ' + product.aliases.join(' ');
+    product._makerLc = maker.toLowerCase();
+    product._nameLc = name.toLowerCase();
+    product._searchLc = hay.toLowerCase();
+    return product;
+  }
+
+  function wordsList(term) {
+    term = String(term || '').trim().toLowerCase();
+    return term ? term.split(/\s+/) : [];
+  }
+
+  function hasWords(hay, words) {
+    for (var i = 0; i < words.length; i++) {
+      if (hay.indexOf(words[i]) === -1) return false;
+    }
+    return true;
   }
 
   // Every word in the query must appear in the maker or the product name.
   function textMatch(product, term) {
     if (!term) return true;
-    var hay = (product.manufacturer || '') + ' ' + (product.name || '');
-    if (Array.isArray(product.aliases)) hay += ' ' + product.aliases.join(' ');
-    return wordsMatch(hay, term);
+    return hasWords(product._searchLc || prepareProduct(product)._searchLc, wordsList(term));
   }
 
   function fetchFamily(id) {
@@ -914,7 +1167,7 @@
           id: id,
           label: FAMILY[id].label,
           url: FAMILY[id].url,
-          products: Array.isArray(data.products) ? data.products : []
+          products: Array.isArray(data.products) ? data.products.map(prepareProduct) : []
         };
       })
       .catch(function () { return null; });
@@ -929,8 +1182,13 @@
       els.searchNote.hidden = !term;
       return;
     }
-    if (!term || !others.length) {
+    if (!term) {
       els.searchNote.hidden = true;
+      return;
+    }
+    if (!others.length) {
+      els.searchNote.hidden = true;
+      loadOtherFamilies();
       return;
     }
     var count = 0;
@@ -946,8 +1204,16 @@
     els.searchNote.hidden = count === 0;
   }
 
+  function scheduleRender() {
+    if (renderTimer) clearTimeout(renderTimer);
+    renderTimer = setTimeout(function () {
+      renderTimer = 0;
+      render();
+    }, 100);
+  }
+
   function onSearch() {
-    if (hasTable) render();
+    if (hasTable) scheduleRender();
     else renderSearchNote(searchTerm());
   }
 
@@ -983,6 +1249,10 @@
   }
 
   function render() {
+    if (renderTimer) {
+      clearTimeout(renderTimer);
+      renderTimer = 0;
+    }
     var active = activeFilters();
     var term = searchTerm();
     var makerTerm = els.makerFilter ? els.makerFilter.value.trim() : '';
@@ -993,12 +1263,15 @@
     var shown = [];
     var hidden = 0;
 
+    var termWords = wordsList(term);
+    var makerWords = wordsList(makerTerm);
+    var productWords = wordsList(productTerm);
     products.forEach(function (p) {
       var state = check(p, active);
       if (state === 'missing') hidden++;
-      else if (state === 'ok' && textMatch(p, term) &&
-               wordsMatch(p.manufacturer || '', makerTerm) &&
-               wordsMatch(p.name || '', productTerm) &&
+      else if (state === 'ok' && hasWords(p._searchLc, termWords) &&
+               hasWords(p._makerLc, makerWords) &&
+               hasWords(p._nameLc, productWords) &&
                (typeTerm === '' || (p.type || '').toLowerCase() === typeTerm) &&
                (gridTypeTerm === '' || (p.type || '') === gridTypeTerm) &&
                (polymerTerm === '' || (p.polymer || '') === polymerTerm)) shown.push(p);
@@ -1006,9 +1279,16 @@
 
     shown = sortShown(shown);
 
-    updateRows(shown);
-    if (els.mobileCards) {
-      els.mobileCards.innerHTML = (!mobileQuery || mobileQuery.matches) ? shown.map(cardHtml).join('') : '';
+    var mobile = isMobileView();
+    lastMobileView = mobile;
+    if (mobile) {
+      clearTableForMobile();
+      renderMobileCards(shown);
+    } else {
+      disconnectCardObserver();
+      if (els.mobileCards && els.mobileCards.firstChild) els.mobileCards.replaceChildren();
+      shownCards = [];
+      updateRows(shown);
     }
     var prevCount = lastShownCount;
     els.shown.textContent = shown.length;
@@ -1038,7 +1318,7 @@
 
     renderSearchNote(term);
     syncUrl();
-    updateTableFit();
+    if (!mobile) updateTableFit();
   }
 
   function clearFilters() {
@@ -1155,7 +1435,7 @@
     els.headRow.addEventListener('focusout', function (e) {
       if (e.target.closest('th[data-tip]')) hideTip();
     });
-    window.addEventListener('scroll', hideTip, true);
+    window.addEventListener('scroll', function () { if (els.tip && !els.tip.hidden) hideTip(); }, true);
     window.addEventListener('resize', hideTip);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') hideTip();
@@ -1532,9 +1812,13 @@
     });
     if (mobileQuery) {
       if (mobileQuery.addEventListener) {
-        mobileQuery.addEventListener('change', function () { render(); });
+        mobileQuery.addEventListener('change', function () {
+          if (isMobileView() !== lastMobileView) render();
+        });
       } else if (mobileQuery.addListener) {
-        mobileQuery.addListener(function () { render(); });
+        mobileQuery.addListener(function () {
+          if (isMobileView() !== lastMobileView) render();
+        });
       }
     }
   }
@@ -1567,12 +1851,17 @@
   }
 
   function loadOtherFamilies() {
+    if (othersPromise) return othersPromise;
     var ids = Object.keys(FAMILY).filter(function (id) { return id !== category; });
-    if (!ids.length) return Promise.resolve();
-    return Promise.all(ids.map(fetchFamily)).then(function (list) {
+    if (!ids.length) {
+      othersPromise = Promise.resolve();
+      return othersPromise;
+    }
+    othersPromise = Promise.all(ids.map(fetchFamily)).then(function (list) {
       others = list.filter(Boolean);
       renderSearchNote(searchTerm());
     });
+    return othersPromise;
   }
 
   // Default order: lowest grab tensile first, or lowest ultimate tensile for grids and composites.
@@ -1625,12 +1914,11 @@
         return res.json();
       })
       .then(function (data) {
-        products = Array.isArray(data.products) ? data.products : [];
+        products = Array.isArray(data.products) ? data.products.map(prepareProduct) : [];
         buildColumns();
         setDefaultSort();
         renderHead();
         applyUrlState();
-        return loadOtherFamilies();
       });
   }
 
@@ -1651,11 +1939,14 @@
 
   wireUnits();
   wireSort();
-  els.filterRow.addEventListener('input', render);
-  els.filterRow.addEventListener('change', render);
+  els.filterRow.addEventListener('input', scheduleRender);
+  els.filterRow.addEventListener('change', scheduleRender);
   els.clear.addEventListener('click', clearFilters);
-  window.addEventListener('resize', function () { updateSticky(); updateTitleStuck(); });
-  window.addEventListener('scroll', function () { updateTitleStuck(); updateHeadShadow(); }, { passive: true });
+  window.addEventListener('resize', function () {
+    if (isMobileView() !== lastMobileView) { render(); return; }
+    updateSticky(); updateTitleStuck();
+  });
+  window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('popstate', applyUrlState);
   wireTips();
   if (document.fonts && document.fonts.ready) {
