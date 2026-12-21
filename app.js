@@ -1,5 +1,5 @@
 /* GeoMatch finder logic. One file for all families.
-   The family comes from <main id="main" data-category="woven|nonwoven|grids">. */
+   The family comes from <main id="main" data-category="woven|nonwoven|grids|ecb">. */
 (function () {
   'use strict';
 
@@ -153,11 +153,12 @@
   var FAMILY = {
     woven: { label: 'Woven geotextiles', url: 'woven.html', data: 'data/woven.json' },
     nonwoven: { label: 'Non-woven geotextiles', url: 'nonwoven.html', data: 'data/nonwoven.json' },
-    grids: { label: 'Geogrids / Composites', url: 'geogrids.html', data: 'data/grids.json' }
+    grids: { label: 'Geogrids / Composites', url: 'geogrids.html', data: 'data/grids.json' },
+    ecb: { label: 'Erosion control blankets', url: 'ecb.html', data: 'data/ecb.json' }
   };
 
   // Bump this one number when a data file changes.
-  var DATA_VERSION = '68';
+  var DATA_VERSION = '69';
 
   var GRID_TEXT_DEFS = [
     { key: 'type', info: 'grid-type', label: 'Type', param: 'type', hint: 'Grid type. Woven means a woven sheet with no grid.' },
@@ -184,6 +185,34 @@
     { key: 'fabric_aos',     info: 'fabric-aos',     label: 'Fabric AOS',            unit: 'mm',   usUnit: 'in',    us: 1 / 25.4, usDigits: 3, param: 'aos', dir: 'max',
       hint: 'Size of the holes in the attached fabric.' }
   ];
+
+  var ECB_TEXT_DEFS = [
+    { key: 'type', info: 'ecb-type', label: 'Type', param: 'type', hint: 'ECB is a temporary blanket. TRM is a permanent turf reinforcement mat.' },
+    { key: 'fiber', info: 'ecb-fiber', label: 'Fiber', param: 'fiber', hint: 'Main fiber or matrix in the product.' }
+  ];
+
+  var ECB_COLUMN_DEFS = [
+    { key: 'mass',              info: 'ecb-mass',             label: 'Mass per unit area',   unit: 'g/m²',   usUnit: 'oz/yd²',  us: 1 / 33.9057, usDigits: 2, param: 'mass',      dir: 'min',
+      hint: 'Weight per square metre.' },
+    { key: 'thickness',         info: 'ecb-thickness',        label: 'Thickness',            unit: 'mm',     usUnit: 'mil',     us: 1 / 0.0254,  usDigits: 1, param: 'thickness', dir: 'min',
+      hint: 'Thickness of the blanket or mat.' },
+    { key: 'tensile',           info: 'ecb-tensile',          label: 'Tensile strength',     unit: 'kN/m',   usUnit: 'lb/ft',   us: 68.5218,     usDigits: 0, param: 'tensile',   dir: 'min', kind: 'tensile',
+      hint: 'Pull before the blanket or mat tears. With two values, the lower one is used.' },
+    { key: 'light_penetration', info: 'light-penetration',   label: 'Light penetration',    unit: '%',      param: 'light',     dir: 'max',
+      hint: 'Share of light that passes through. Lower means more cover.' },
+    { key: 'longevity',         info: 'longevity',           label: 'Functional life',      unit: 'months', param: 'life',      dir: 'min',
+      hint: 'Longest functional life stated for a temporary blanket. Permanent mats leave it blank.' },
+    { key: 'velocity_unveg',    info: 'velocity-unvegetated', label: 'Unvegetated velocity', unit: 'm/s',    usUnit: 'ft/s',    us: 3.28084,     usDigits: 1, param: 'velocity',  dir: 'min',
+      hint: 'Rated flow speed before vegetation grows.' },
+    { key: 'shear_unveg',       info: 'shear-unvegetated',    label: 'Unvegetated shear',    unit: 'Pa',     usUnit: 'lb/ft²',  us: 0.0208854,   usDigits: 2, param: 'shear',     dir: 'min',
+      hint: 'Rated water shear stress before vegetation grows.' },
+    { key: 'velocity_veg',      info: 'velocity-vegetated',   label: 'Vegetated velocity',   unit: 'm/s',    usUnit: 'ft/s',    us: 3.28084,     usDigits: 1, param: 'vvel',      dir: 'min',
+      hint: 'Rated flow speed after vegetation is established.' },
+    { key: 'shear_veg',         info: 'shear-vegetated',      label: 'Vegetated shear',      unit: 'Pa',     usUnit: 'lb/ft²',  us: 0.0208854,   usDigits: 2, param: 'vshear',    dir: 'min',
+      hint: 'Rated shear stress after vegetation is established.' }
+  ];
+
+  var TEXT_DEFS = category === 'grids' ? GRID_TEXT_DEFS : (category === 'ecb' ? ECB_TEXT_DEFS : null);
 
   // Logo mark only (no wordmark). The full company name shows beside it as text.
   var MAKER_LOGOS = {
@@ -298,7 +327,7 @@
   }
 
   function buildColumns() {
-    var defs = category === 'grids' ? GRID_COLUMN_DEFS : COLUMN_DEFS;
+    var defs = category === 'grids' ? GRID_COLUMN_DEFS : (category === 'ecb' ? ECB_COLUMN_DEFS : COLUMN_DEFS);
     cols = defs.filter(function (def) {
       if (def.hideOn && def.hideOn.indexOf(category) !== -1) return false;
       return def.always || products.some(function (p) { return filterValue(p, def) != null; });
@@ -312,7 +341,7 @@
   }
 
   function renderHead() {
-    var countNoun = category === 'grids' ? 'geogrids shown' : 'fabrics shown';
+    var countNoun = category === 'grids' ? 'geogrids shown' : (category === 'ecb' ? 'blankets & mats shown' : 'fabrics shown');
     var head = '<th scope="col" tabindex="0" data-sort="manufacturer">' +
                '<span class="th-count" aria-hidden="true"><strong id="shown-inline">–</strong>' +
                '<span> / <span id="total-inline">–</span></span> ' +
@@ -331,7 +360,7 @@
                  '<option value="environmental">Enviro</option></select></th>';
     }
 
-    var textDefs = category === 'grids' ? GRID_TEXT_DEFS : null;
+    var textDefs = TEXT_DEFS;
     if (textDefs) {
       textDefs.forEach(function (def) {
         var opts = [];
@@ -398,12 +427,14 @@
     updateSticky();
   }
 
-  var TEXT_SORTS = { manufacturer: true, product: true, type: true, polymer: true };
-
   function isSortable(key) {
-    if (key === 'type') return category === 'nonwoven' || category === 'grids';
-    if (key === 'polymer') return category === 'grids';
-    if (TEXT_SORTS[key]) return true;
+    if (key === 'manufacturer' || key === 'product') return true;
+    if (key === 'type' && category === 'nonwoven') return true;
+    if (TEXT_DEFS) {
+      for (var ti = 0; ti < TEXT_DEFS.length; ti++) {
+        if (TEXT_DEFS[ti].key === key) return true;
+      }
+    }
     return cols.some(function (c) { return c.key === key; });
   }
 
@@ -414,8 +445,10 @@
       { key: 'manufacturer', label: 'Manufacturer' },
       { key: 'product', label: 'Product' }
     ];
-    if (category === 'nonwoven' || category === 'grids') items.push({ key: 'type', label: 'Type' });
-    if (category === 'grids') items.push({ key: 'polymer', label: 'Polymer' });
+    if (category === 'nonwoven') items.push({ key: 'type', label: 'Type' });
+    if (TEXT_DEFS) {
+      TEXT_DEFS.forEach(function (def) { items.push({ key: def.key, label: def.label }); });
+    }
     cols.forEach(function (col) { items.push({ key: col.key, label: col.label }); });
     els.mobileSortKey.innerHTML = items.map(function (item) {
       return '<option value="' + esc(item.key) + '">' + esc(item.label) + '</option>';
@@ -460,7 +493,11 @@
     if (key === 'manufacturer') return (product.manufacturer || '').toLowerCase();
     if (key === 'product') return (product.name || '').toLowerCase();
     if (key === 'type') return (product.type || '').toLowerCase();
-    if (key === 'polymer') return (product.polymer || '').toLowerCase();
+    if (TEXT_DEFS) {
+      for (var ti = 0; ti < TEXT_DEFS.length; ti++) {
+        if (TEXT_DEFS[ti].key === key) return String(product[key] || '').toLowerCase();
+      }
+    }
     for (var i = 0; i < cols.length; i++) {
       if (cols[i].key === key) return filterValue(product, cols[i]);
     }
@@ -676,6 +713,10 @@
       if (product.type) tags.push(product.type);
       if (product.polymer) tags.push(product.polymer);
     }
+    if (category === 'ecb') {
+      if (product.type) tags.push(product.type);
+      if (product.fiber) tags.push(product.fiber);
+    }
     var tagHtml = tags.length
       ? '<div class="card-tags">' + tags.map(function (t) { return '<span class="card-tag">' + esc(t) + '</span>'; }).join('') + '</div>'
       : '';
@@ -803,8 +844,8 @@
     var typeCell = '';
     if (category === 'nonwoven') {
       typeCell = '<td class="type">' + esc(product.type === 'Environmental' ? 'Enviro' : (product.type || '—')) + '</td>';
-    } else if (category === 'grids') {
-      typeCell = GRID_TEXT_DEFS.map(function (def) {
+    } else if (TEXT_DEFS) {
+      typeCell = TEXT_DEFS.map(function (def) {
         return '<td class="type">' + esc(product[def.key] || '—') + '</td>';
       }).join('');
     }
@@ -1313,8 +1354,12 @@
       else url.searchParams.set('q', term);
       setParam(url, 'maker', els.makerFilter ? els.makerFilter.value.trim() : '');
       setParam(url, 'prod', els.productFilter ? els.productFilter.value.trim() : '');
-      setParam(url, 'type', els.typeFilter ? els.typeFilter.value : (els.gridFilters.type ? els.gridFilters.type.value : ''));
-      setParam(url, 'polymer', els.gridFilters.polymer ? els.gridFilters.polymer.value : '');
+      if (els.typeFilter) setParam(url, 'type', els.typeFilter.value);
+      if (TEXT_DEFS) {
+        TEXT_DEFS.forEach(function (def) {
+          setParam(url, def.param, els.gridFilters[def.key] ? els.gridFilters[def.key].value : '');
+        });
+      }
       setParam(url, 'sort', sortKey);
       setParam(url, 'dir', sortKey ? sortDir : '');
       if (unitSystem === 'imperial') url.searchParams.set('units', 'imperial');
@@ -1335,8 +1380,13 @@
     var makerTerm = els.makerFilter ? els.makerFilter.value.trim() : '';
     var productTerm = els.productFilter ? els.productFilter.value.trim() : '';
     var typeTerm = els.typeFilter ? els.typeFilter.value : '';
-    var gridTypeTerm = els.gridFilters.type ? els.gridFilters.type.value : '';
-    var polymerTerm = els.gridFilters.polymer ? els.gridFilters.polymer.value : '';
+    var textTerms = {};
+    if (TEXT_DEFS) {
+      TEXT_DEFS.forEach(function (def) {
+        var el = els.gridFilters[def.key];
+        textTerms[def.key] = el ? el.value : '';
+      });
+    }
     var shown = [];
     var hidden = 0;
 
@@ -1350,8 +1400,10 @@
                hasWords(p._makerLc, makerWords) &&
                hasWords(p._nameLc, productWords) &&
                (typeTerm === '' || (p.type || '').toLowerCase() === typeTerm) &&
-               (gridTypeTerm === '' || (p.type || '') === gridTypeTerm) &&
-               (polymerTerm === '' || (p.polymer || '') === polymerTerm)) shown.push(p);
+               (!TEXT_DEFS || TEXT_DEFS.every(function (def) {
+                 var tv = textTerms[def.key];
+                 return tv === '' || String(p[def.key] || '') === tv;
+               }))) shown.push(p);
     });
 
     shown = sortShown(shown);
@@ -1375,9 +1427,12 @@
     els.total.textContent = products.length;
     if (els.totalInline) els.totalInline.textContent = products.length;
     els.empty.hidden = shown.length !== 0;
-    var anyGridFilter = gridTypeTerm !== '' || polymerTerm !== '';
-    els.clear.hidden = !(active.length > 0 || term !== '' || makerTerm !== '' || productTerm !== '' || typeTerm !== '' || anyGridFilter);
-    var noun = category === 'grids' ? 'product' : 'fabric';
+    var anyTextFilter = false;
+    if (TEXT_DEFS) {
+      anyTextFilter = TEXT_DEFS.some(function (def) { return textTerms[def.key] !== ''; });
+    }
+    els.clear.hidden = !(active.length > 0 || term !== '' || makerTerm !== '' || productTerm !== '' || typeTerm !== '' || anyTextFilter);
+    var noun = (category === 'grids' || category === 'ecb') ? 'product' : 'fabric';
 
     if (term && shown.length === 0) {
       els.empty.textContent = active.length === 0
@@ -1404,9 +1459,11 @@
     if (els.makerFilter) els.makerFilter.value = '';
     if (els.productFilter) els.productFilter.value = '';
     if (els.typeFilter) els.typeFilter.value = '';
-    GRID_TEXT_DEFS.forEach(function (def) {
-      if (els.gridFilters[def.key]) els.gridFilters[def.key].value = '';
-    });
+    if (TEXT_DEFS) {
+      TEXT_DEFS.forEach(function (def) {
+        if (els.gridFilters[def.key]) els.gridFilters[def.key].value = '';
+      });
+    }
     render();
   }
 
@@ -1966,13 +2023,15 @@
     if (els.makerFilter) els.makerFilter.value = params.get('maker') || '';
     if (els.productFilter) els.productFilter.value = params.get('prod') || '';
     if (els.typeFilter) els.typeFilter.value = params.get('type') || '';
-    GRID_TEXT_DEFS.forEach(function (def) {
-      var input = els.gridFilters[def.key];
-      if (!input) return;
-      var val = params.get(def.param) || '';
-      var ok = !val || Array.prototype.some.call(input.options, function (o) { return o.value === val; });
-      input.value = ok ? val : '';
-    });
+    if (TEXT_DEFS) {
+      TEXT_DEFS.forEach(function (def) {
+        var input = els.gridFilters[def.key];
+        if (!input) return;
+        var val = params.get(def.param) || '';
+        var ok = !val || Array.prototype.some.call(input.options, function (o) { return o.value === val; });
+        input.value = ok ? val : '';
+      });
+    }
     var urlSort = params.get('sort') || '';
     if (urlSort && isSortable(urlSort)) {
       sortKey = urlSort;

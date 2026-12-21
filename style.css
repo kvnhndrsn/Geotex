@@ -56,6 +56,7 @@ body {
 body.cat-woven { --accent: var(--rust); --accent-deep: var(--rust-deep); }
 body.cat-nonwoven { --accent: var(--moss); --accent-deep: var(--moss-deep); }
 body.cat-grids { --accent: var(--slate); --accent-deep: var(--slate-deep); }
+body.cat-ecb { --accent: var(--plum); --accent-deep: var(--plum-deep); }
 
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -767,6 +768,16 @@ a { color: inherit; }
 .cat-grids .maker-inner { gap: .32rem; }
 .cat-grids .matrix .col-filter.col-select { min-width: 66px; }
 .cat-grids .matrix td.prod { min-width: 108px; }
+
+/* Erosion control blankets: 13 columns, so use the same compact layout as the grids table. */
+.cat-ecb .matrix thead tr:first-child th { padding-left: .14rem; padding-right: .14rem; font-size: .7rem; letter-spacing: .02em; white-space: normal; line-height: 1.15; }
+.cat-ecb .matrix thead tr.filter-row th { padding-left: .12rem; padding-right: .12rem; }
+.cat-ecb .matrix tbody td { padding-left: .22rem; padding-right: .22rem; }
+.cat-ecb .matrix td.maker { font-size: .7rem; }
+.cat-ecb .maker-logo { height: 16px; }
+.cat-ecb .maker-inner { gap: .32rem; }
+.cat-ecb .matrix .col-filter.col-select { min-width: 66px; }
+.cat-ecb .matrix td.prod { min-width: 108px; }
 
 .matrix td.maker {
   text-align: left;
