@@ -865,6 +865,11 @@
       table.style.setProperty('--maker-col-w', first.getBoundingClientRect().width + 'px');
       wrap.classList.toggle('is-scroll', table.getBoundingClientRect().width > wrap.clientWidth + 1);
     }
+    var canScroll = wrap.classList.contains('is-scroll');
+    if (els.scrollHint) {
+      els.scrollHint.hidden = !(canScroll && isMobileView() && !wrap.classList.contains('show-filters'));
+      if (els.scrollHint.hidden) els.scrollHint.classList.remove('is-hidden');
+    }
     measureMobileHead();
     updateMobileHead();
   }
@@ -1251,9 +1256,10 @@
     // Give every result a placeholder row now, so the page height and scrollbar
     // show the full result from the start. Real rows fill in near the viewport.
     var colCount = els.headRow ? els.headRow.children.length : 1;
+    var rowH = isMobileView() ? 42 : ROW_PLACEHOLDER_H;
     var parts = new Array(shown.length);
     var openTag = '<tr class="row-placeholder" data-slot="';
-    var closeTag = '" style="height:' + ROW_PLACEHOLDER_H + 'px" aria-hidden="true"><td colspan="' +
+    var closeTag = '" style="height:' + rowH + 'px" aria-hidden="true"><td colspan="' +
       colCount + '"><span class="loading-row"></span></td></tr>';
     for (i = 0; i < shown.length; i++) parts[i] = openTag + i + closeTag;
     els.tbody.innerHTML = parts.join('');
@@ -2062,13 +2068,65 @@
     els.mobileFilterToggle = document.getElementById('mobile-filter-toggle');
     els.mobileSortKey = document.getElementById('mobile-sort-key');
     els.mobileSortDir = document.getElementById('mobile-sort-dir');
-    els.mobileFilterToggle.addEventListener('click', function () {
-      var open = wrap.classList.toggle('show-filters');
-      this.setAttribute('aria-expanded', open ? 'true' : 'false');
-      this.textContent = open ? 'Hide filters' : 'Filters';
+
+    // Small hint in the count bar for sideways table scrolling.
+    var bar = document.querySelector('.matrix-bar');
+    var hint = document.createElement('span');
+    hint.className = 'matrix-scroll-hint';
+    hint.textContent = 'Swipe →';
+    hint.setAttribute('aria-hidden', 'true');
+    hint.hidden = true;
+    if (bar) bar.appendChild(hint);
+    els.scrollHint = hint;
+
+    // The filter row opens in a bottom sheet on phones.
+    var sheetHead = document.createElement('div');
+    sheetHead.className = 'filter-sheet-head';
+    sheetHead.innerHTML =
+      '<span class="filter-sheet-title">Filters</span>' +
+      '<button type="button" class="filter-sheet-close" aria-label="Close filters">×</button>';
+    wrap.insertBefore(sheetHead, wrap.firstChild);
+    var sheetActions = document.createElement('div');
+    sheetActions.className = 'filter-sheet-actions';
+    sheetActions.innerHTML =
+      '<button type="button" class="filter-sheet-clear">Clear filters</button>' +
+      '<button type="button" class="filter-sheet-apply">Show results</button>';
+    wrap.appendChild(sheetActions);
+    var backdrop = document.createElement('div');
+    backdrop.className = 'filter-sheet-backdrop';
+    document.body.appendChild(backdrop);
+
+    function setFiltersOpen(open) {
+      wrap.classList.toggle('show-filters', open);
+      document.body.classList.toggle('filters-open', open);
+      backdrop.classList.toggle('is-open', open);
+      els.mobileFilterToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      els.mobileFilterToggle.textContent = open ? 'Hide filters' : 'Filters';
       updateTableFit();
       if (!open) raf(fillVisibleRowSlots);
+    }
+
+    els.mobileFilterToggle.addEventListener('click', function () {
+      setFiltersOpen(!wrap.classList.contains('show-filters'));
     });
+    sheetHead.querySelector('.filter-sheet-close').addEventListener('click', function () {
+      setFiltersOpen(false);
+    });
+    sheetActions.querySelector('.filter-sheet-apply').addEventListener('click', function () {
+      setFiltersOpen(false);
+    });
+    sheetActions.querySelector('.filter-sheet-clear').addEventListener('click', function () {
+      clearFilters();
+    });
+    backdrop.addEventListener('click', function () { setFiltersOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && wrap.classList.contains('show-filters')) setFiltersOpen(false);
+    });
+    wrap.addEventListener('scroll', function () {
+      if (!isMobileView() || hint.hidden) return;
+      var atEnd = wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 2;
+      hint.classList.toggle('is-hidden', atEnd);
+    }, { passive: true });
     els.mobileSortKey.addEventListener('change', function () {
       sortKey = this.value;
       sortDir = 'asc';
@@ -2081,16 +2139,17 @@
       render();
     });
     if (mobileQuery) {
-      if (mobileQuery.addEventListener) {
-        mobileQuery.addEventListener('change', function () {
-          if (isMobileView() !== lastMobileView) render();
-        });
-      } else if (mobileQuery.addListener) {
-        mobileQuery.addListener(function () {
-          if (isMobileView() !== lastMobileView) render();
-        });
-      }
+      var onMobileChange = function () {
+        if (isMobileView() === lastMobileView) return;
+        if (!isMobileView() && wrap.classList.contains('show-filters')) setFiltersOpen(false);
+        render();
+      };
+      if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onMobileChange);
+      else if (mobileQuery.addListener) mobileQuery.addListener(onMobileChange);
     }
+    window.addEventListener('resize', function () {
+      if (!isMobileView() && wrap.classList.contains('show-filters')) setFiltersOpen(false);
+    });
   }
 
   function wireViewer() {
