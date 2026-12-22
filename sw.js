@@ -1,10 +1,11 @@
 /* GeoMatch service worker.
    Saves the app shell, all four data files, logos, fonts and the PDF viewer
-   on install so the tables work without a connection.
+   on install so the tables work without a connection. Datasheets (PDFs) are
+   downloaded on request with the button below the table.
    Bump CORE_CACHE when the precache list changes. */
 'use strict';
 
-var CORE_CACHE = 'geomatch-core-2026-12-22-4';
+var CORE_CACHE = 'geomatch-core-2026-12-22-5';
 var PDF_CACHE = 'geomatch-pdfs-v1';
 
 var CORE_PATHS = [
@@ -36,6 +37,7 @@ var CORE_PATHS = [
   'data/grids.json',
   'data/woven.json',
   'data/nonwoven.json',
+  'offline-pdfs.json',
   'logos/ace.png',
   'logos/acf.png',
   'logos/ads.png',
@@ -202,6 +204,175 @@ async function saveCore(port) {
   return state;
 }
 
+var pdfManifestCache = null;
+
+async function getPdfManifest() {
+  if (pdfManifestCache) return pdfManifestCache;
+  var cache = await caches.open(CORE_CACHE);
+  var url = pathUrl('offline-pdfs.json');
+  var res = await cache.match(url);
+  if (!res) {
+    try {
+      var fetched = await fetch(url);
+      if (fetched && fetched.status === 200) {
+        res = fetched;
+        await cache.put(url, fetched.clone());
+      }
+    } catch (err) { /* handled below */ }
+  }
+  if (!res || !res.ok) return { count: 0, bytes: 0, files: [] };
+  var data = await res.json();
+  if (!Array.isArray(data.files)) data.files = [];
+  var totalBytes = 0;
+  for (var i = 0; i < data.files.length; i++) {
+    var item = data.files[i];
+    if (!item || !item.path) continue;
+    if (typeof item.bytes !== 'number') item.bytes = 0;
+    totalBytes += item.bytes;
+  }
+  pdfManifestCache = {
+    count: data.files.length,
+    bytes: typeof data.bytes === 'number' ? data.bytes : totalBytes,
+    files: data.files
+  };
+  return pdfManifestCache;
+}
+
+async function pdfStatus() {
+  var manifest = await getPdfManifest();
+  var cache = await caches.open(PDF_CACHE);
+  var keys = await cache.keys();
+  var have = Object.create(null);
+  for (var i = 0; i < keys.length; i++) have[keyFor(keys[i].url)] = true;
+  var cached = 0;
+  var cachedBytes = 0;
+  for (var j = 0; j < manifest.files.length; j++) {
+    var item = manifest.files[j];
+    if (!item || !item.path) continue;
+    if (have[keyFor(pathUrl(item.path))]) {
+      cached++;
+      cachedBytes += item.bytes || 0;
+    }
+  }
+  var total = manifest.files.length;
+  return {
+    count: total,
+    cached: cached,
+    missing: total - cached,
+    bytes: manifest.bytes || 0,
+    cachedBytes: cachedBytes,
+    complete: total > 0 && cached === total
+  };
+}
+
+// Download every datasheet in offline-pdfs.json that is not saved yet.
+async function saveAllPdfs(port) {
+  var manifest = await getPdfManifest();
+  var files = manifest.files;
+  var total = files.length;
+  if (!total) {
+    var empty = { ok: false, complete: false, saved: 0, total: 0, failed: 0, bytesSaved: 0, bytesTotal: 0 };
+    report(port, {
+      type: 'PDF_DONE', ok: false, complete: false, saved: 0, total: 0,
+      failed: 0, bytesSaved: 0, bytesTotal: 0
+    });
+    return empty;
+  }
+
+  var cache = await caches.open(PDF_CACHE);
+  var cacheKeys = await cache.keys();
+  var have = Object.create(null);
+  for (var i = 0; i < cacheKeys.length; i++) have[keyFor(cacheKeys[i].url)] = true;
+
+  var cached = 0;
+  var cachedBytes = 0;
+  var totalBytes = 0;
+  var pending = [];
+  for (var j = 0; j < files.length; j++) {
+    var file = files[j];
+    if (!file || !file.path) continue;
+    var size = file.bytes || 0;
+    totalBytes += size;
+    if (have[keyFor(pathUrl(file.path))]) {
+      cached++;
+      cachedBytes += size;
+    } else {
+      pending.push(file);
+    }
+  }
+
+  var failed = 0;
+  var next = 0;
+  var consecutiveFailures = 0;
+  var stopped = false;
+  var lastReport = 0;
+
+  function sendProgress(force) {
+    var now = Date.now();
+    if (!force && now - lastReport < 250) return;
+    lastReport = now;
+    report(port, {
+      type: 'PDF_PROGRESS',
+      saved: cached,
+      total: total,
+      failed: failed,
+      bytesSaved: cachedBytes,
+      bytesTotal: totalBytes
+    });
+  }
+
+  sendProgress(true);
+  var workers = Math.min(4, pending.length);
+
+  async function worker() {
+    while (!stopped) {
+      var index = next++;
+      if (index >= pending.length) return;
+      var item = pending[index];
+      var url = pathUrl(item.path);
+      try {
+        var res = await fetch(url);
+        if (!res || res.status !== 200) throw new Error('HTTP ' + (res ? res.status : '?'));
+        await cache.put(keyFor(url), res);
+        cached++;
+        cachedBytes += item.bytes || 0;
+        consecutiveFailures = 0;
+      } catch (err) {
+        failed++;
+        consecutiveFailures++;
+        if (consecutiveFailures >= 5) stopped = true;
+      }
+      sendProgress(false);
+    }
+  }
+
+  var pool = [];
+  for (var w = 0; w < workers; w++) pool.push(worker());
+  await Promise.all(pool);
+
+  var complete = cached === total;
+  var state = {
+    ok: failed === 0 && complete,
+    complete: complete,
+    saved: cached,
+    total: total,
+    failed: failed,
+    bytesSaved: cachedBytes,
+    bytesTotal: totalBytes
+  };
+  report(port, {
+    type: 'PDF_DONE',
+    ok: state.ok,
+    complete: state.complete,
+    saved: state.saved,
+    total: state.total,
+    failed: state.failed,
+    bytesSaved: state.bytesSaved,
+    bytesTotal: state.bytesTotal
+  });
+  return state;
+}
+
 self.addEventListener('install', function (event) {
   event.waitUntil(saveCore(null).then(function () {
     return self.skipWaiting();
@@ -324,13 +495,21 @@ self.addEventListener('message', function (event) {
   var data = event.data || {};
   var port = event.ports && event.ports[0];
   if (data.type === 'CHECK_CACHE') {
-    event.waitUntil(coreStatus().then(function (state) {
+    event.waitUntil(Promise.all([coreStatus(), pdfStatus()]).then(function (results) {
+      var core = results[0];
+      var pdf = results[1];
       report(port, {
         type: 'OFFLINE_STATUS',
-        complete: state.complete,
-        cached: state.cached,
-        total: state.total,
-        missing: state.missing
+        complete: core.complete,
+        cached: core.cached,
+        total: core.total,
+        missing: core.missing,
+        coreComplete: core.complete,
+        pdfComplete: pdf.complete,
+        pdfCached: pdf.cached,
+        pdfTotal: pdf.count,
+        pdfBytes: pdf.bytes,
+        pdfCachedBytes: pdf.cachedBytes
       });
     }).catch(function () {
       report(port, {
@@ -338,7 +517,13 @@ self.addEventListener('message', function (event) {
         complete: false,
         cached: 0,
         total: CORE_PATHS.length,
-        missing: []
+        missing: [],
+        coreComplete: false,
+        pdfComplete: false,
+        pdfCached: 0,
+        pdfTotal: 0,
+        pdfBytes: 0,
+        pdfCachedBytes: 0
       });
     }));
   } else if (data.type === 'CACHE_CORE') {
@@ -350,6 +535,19 @@ self.addEventListener('message', function (event) {
         cached: 0,
         total: CORE_PATHS.length,
         failed: []
+      });
+    }));
+  } else if (data.type === 'CACHE_PDFS') {
+    event.waitUntil(saveAllPdfs(port).catch(function () {
+      report(port, {
+        type: 'PDF_DONE',
+        ok: false,
+        complete: false,
+        saved: 0,
+        total: 0,
+        failed: 0,
+        bytesSaved: 0,
+        bytesTotal: 0
       });
     }));
   }

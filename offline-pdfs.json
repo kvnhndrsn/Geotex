@@ -1,0 +1,5646 @@
+{
+  "count": 1410,
+  "bytes": 176814968,
+  "files": [
+    {
+      "path": "astm/D4491.pdf",
+      "bytes": 192375
+    },
+    {
+      "path": "astm/D4533.pdf",
+      "bytes": 429069
+    },
+    {
+      "path": "astm/D4632.pdf",
+      "bytes": 82900
+    },
+    {
+      "path": "astm/D4751.pdf",
+      "bytes": 173896
+    },
+    {
+      "path": "astm/D5261.pdf",
+      "bytes": 95320
+    },
+    {
+      "path": "astm/D6241.pdf",
+      "bytes": 601430
+    },
+    {
+      "path": "astm/D6637.pdf",
+      "bytes": 330471
+    },
+    {
+      "path": "datasheets/acf/acf-fb.pdf",
+      "bytes": 215760
+    },
+    {
+      "path": "datasheets/acf/acf-hsp2.pdf",
+      "bytes": 191887
+    },
+    {
+      "path": "datasheets/acf/acf-hsp2n.pdf",
+      "bytes": 214770
+    },
+    {
+      "path": "datasheets/acf/acf-hsp3.pdf",
+      "bytes": 188891
+    },
+    {
+      "path": "datasheets/acf/acf-hsp4.pdf",
+      "bytes": 198039
+    },
+    {
+      "path": "datasheets/acf/acf-hsp4n.pdf",
+      "bytes": 197777
+    },
+    {
+      "path": "datasheets/acf/acf-ls100.pdf",
+      "bytes": 204971
+    },
+    {
+      "path": "datasheets/acf/acf-ls100n.pdf",
+      "bytes": 206861
+    },
+    {
+      "path": "datasheets/acf/acf-ls125.pdf",
+      "bytes": 207008
+    },
+    {
+      "path": "datasheets/acf/acf-ls125n.pdf",
+      "bytes": 208362
+    },
+    {
+      "path": "datasheets/acf/acf-ls140.pdf",
+      "bytes": 178787
+    },
+    {
+      "path": "datasheets/acf/acf-ls140n.pdf",
+      "bytes": 188914
+    },
+    {
+      "path": "datasheets/acf/acf-m100.pdf",
+      "bytes": 199754
+    },
+    {
+      "path": "datasheets/acf/acf-m100n.pdf",
+      "bytes": 194343
+    },
+    {
+      "path": "datasheets/acf/acf-m200.pdf",
+      "bytes": 194069
+    },
+    {
+      "path": "datasheets/acf/acf-m200n.pdf",
+      "bytes": 200773
+    },
+    {
+      "path": "datasheets/acf/acf-m400.pdf",
+      "bytes": 193339
+    },
+    {
+      "path": "datasheets/acf/acf-m400n.pdf",
+      "bytes": 189705
+    },
+    {
+      "path": "datasheets/acf/acf-n031.pdf",
+      "bytes": 221655
+    },
+    {
+      "path": "datasheets/acf/acf-n031n.pdf",
+      "bytes": 208852
+    },
+    {
+      "path": "datasheets/acf/acf-n035.pdf",
+      "bytes": 201992
+    },
+    {
+      "path": "datasheets/acf/acf-n035n.pdf",
+      "bytes": 214217
+    },
+    {
+      "path": "datasheets/acf/acf-n040.pdf",
+      "bytes": 194515
+    },
+    {
+      "path": "datasheets/acf/acf-n045.pdf",
+      "bytes": 201837
+    },
+    {
+      "path": "datasheets/acf/acf-n045n.pdf",
+      "bytes": 214465
+    },
+    {
+      "path": "datasheets/acf/acf-n050.pdf",
+      "bytes": 194989
+    },
+    {
+      "path": "datasheets/acf/acf-n060.pdf",
+      "bytes": 200572
+    },
+    {
+      "path": "datasheets/acf/acf-n060n.pdf",
+      "bytes": 208367
+    },
+    {
+      "path": "datasheets/acf/acf-n070.pdf",
+      "bytes": 202345
+    },
+    {
+      "path": "datasheets/acf/acf-n070n.pdf",
+      "bytes": 207260
+    },
+    {
+      "path": "datasheets/acf/acf-n080.pdf",
+      "bytes": 194760
+    },
+    {
+      "path": "datasheets/acf/acf-n080n.pdf",
+      "bytes": 207667
+    },
+    {
+      "path": "datasheets/acf/acf-n100.pdf",
+      "bytes": 195393
+    },
+    {
+      "path": "datasheets/acf/acf-n100n.pdf",
+      "bytes": 201020
+    },
+    {
+      "path": "datasheets/acf/acf-n120.pdf",
+      "bytes": 195705
+    },
+    {
+      "path": "datasheets/acf/acf-n120n.pdf",
+      "bytes": 207653
+    },
+    {
+      "path": "datasheets/acf/acf-n160.pdf",
+      "bytes": 196770
+    },
+    {
+      "path": "datasheets/acf/acf-s200.pdf",
+      "bytes": 189652
+    },
+    {
+      "path": "datasheets/acf/acf-s200n.pdf",
+      "bytes": 190945
+    },
+    {
+      "path": "datasheets/acf/acf-s250.pdf",
+      "bytes": 200371
+    },
+    {
+      "path": "datasheets/acf/acf-s250n.pdf",
+      "bytes": 201040
+    },
+    {
+      "path": "datasheets/acf/acf-s270.pdf",
+      "bytes": 190691
+    },
+    {
+      "path": "datasheets/acf/acf-s300.pdf",
+      "bytes": 195302
+    },
+    {
+      "path": "datasheets/acf/acf-s300n.pdf",
+      "bytes": 200402
+    },
+    {
+      "path": "datasheets/acf/acf-s350.pdf",
+      "bytes": 192921
+    },
+    {
+      "path": "datasheets/acf/acf-t060.pdf",
+      "bytes": 193033
+    },
+    {
+      "path": "datasheets/acf/acf-t080.pdf",
+      "bytes": 194411
+    },
+    {
+      "path": "datasheets/acf/acf-t100.pdf",
+      "bytes": 188346
+    },
+    {
+      "path": "datasheets/acf/acf-t120.pdf",
+      "bytes": 190307
+    },
+    {
+      "path": "datasheets/acf/acf-t160.pdf",
+      "bytes": 192840
+    },
+    {
+      "path": "datasheets/acf/acf-t200.pdf",
+      "bytes": 192675
+    },
+    {
+      "path": "datasheets/acf/acf-t240.pdf",
+      "bytes": 194196
+    },
+    {
+      "path": "datasheets/acf/acf-t280.pdf",
+      "bytes": 194871
+    },
+    {
+      "path": "datasheets/acf/acf-t320.pdf",
+      "bytes": 193138
+    },
+    {
+      "path": "datasheets/ads/02x2hfts.pdf",
+      "bytes": 51078
+    },
+    {
+      "path": "datasheets/ads/0311t.pdf",
+      "bytes": 51232
+    },
+    {
+      "path": "datasheets/ads/0351t.pdf",
+      "bytes": 51400
+    },
+    {
+      "path": "datasheets/ads/0351to.pdf",
+      "bytes": 58297
+    },
+    {
+      "path": "datasheets/ads/0401t.pdf",
+      "bytes": 51112
+    },
+    {
+      "path": "datasheets/ads/0451t.pdf",
+      "bytes": 51230
+    },
+    {
+      "path": "datasheets/ads/0501t.pdf",
+      "bytes": 51032
+    },
+    {
+      "path": "datasheets/ads/0601t.pdf",
+      "bytes": 51335
+    },
+    {
+      "path": "datasheets/ads/0601to.pdf",
+      "bytes": 57203
+    },
+    {
+      "path": "datasheets/ads/0651.pdf",
+      "bytes": 55551
+    },
+    {
+      "path": "datasheets/ads/0701t.pdf",
+      "bytes": 55109
+    },
+    {
+      "path": "datasheets/ads/0801t.pdf",
+      "bytes": 51055
+    },
+    {
+      "path": "datasheets/ads/0801to.pdf",
+      "bytes": 51434
+    },
+    {
+      "path": "datasheets/ads/0861.pdf",
+      "bytes": 55598
+    },
+    {
+      "path": "datasheets/ads/1001t.pdf",
+      "bytes": 58970
+    },
+    {
+      "path": "datasheets/ads/104f.pdf",
+      "bytes": 50632
+    },
+    {
+      "path": "datasheets/ads/1071.pdf",
+      "bytes": 55224
+    },
+    {
+      "path": "datasheets/ads/111f.pdf",
+      "bytes": 50365
+    },
+    {
+      "path": "datasheets/ads/1201t.pdf",
+      "bytes": 50674
+    },
+    {
+      "path": "datasheets/ads/1291.pdf",
+      "bytes": 55466
+    },
+    {
+      "path": "datasheets/ads/1601t-road-separator-black.pdf",
+      "bytes": 63241
+    },
+    {
+      "path": "datasheets/ads/1601t-road-separator-white.pdf",
+      "bytes": 63279
+    },
+    {
+      "path": "datasheets/ads/1601t.pdf",
+      "bytes": 58940
+    },
+    {
+      "path": "datasheets/ads/1701.pdf",
+      "bytes": 55424
+    },
+    {
+      "path": "datasheets/ads/200w.pdf",
+      "bytes": 43155
+    },
+    {
+      "path": "datasheets/ads/2300w.pdf",
+      "bytes": 51587
+    },
+    {
+      "path": "datasheets/ads/2403w.pdf",
+      "bytes": 50279
+    },
+    {
+      "path": "datasheets/ads/2500.pdf",
+      "bytes": 50857
+    },
+    {
+      "path": "datasheets/ads/250w.pdf",
+      "bytes": 43225
+    },
+    {
+      "path": "datasheets/ads/26-27-septic.pdf",
+      "bytes": 28313
+    },
+    {
+      "path": "datasheets/ads/270hp.pdf",
+      "bytes": 54790
+    },
+    {
+      "path": "datasheets/ads/28-29-septic.pdf",
+      "bytes": 28516
+    },
+    {
+      "path": "datasheets/ads/300hsts.pdf",
+      "bytes": 59641
+    },
+    {
+      "path": "datasheets/ads/3151t.pdf",
+      "bytes": 49159
+    },
+    {
+      "path": "datasheets/ads/315w.pdf",
+      "bytes": 43231
+    },
+    {
+      "path": "datasheets/ads/3201t.pdf",
+      "bytes": 49228
+    },
+    {
+      "path": "datasheets/ads/3301t.pdf",
+      "bytes": 49182
+    },
+    {
+      "path": "datasheets/ads/3401t.pdf",
+      "bytes": 49594
+    },
+    {
+      "path": "datasheets/ads/3601t.pdf",
+      "bytes": 49806
+    },
+    {
+      "path": "datasheets/ads/370hp.pdf",
+      "bytes": 55339
+    },
+    {
+      "path": "datasheets/ads/400hsts.pdf",
+      "bytes": 59571
+    },
+    {
+      "path": "datasheets/ads/4597.pdf",
+      "bytes": 46490
+    },
+    {
+      "path": "datasheets/ads/4598.pdf",
+      "bytes": 46827
+    },
+    {
+      "path": "datasheets/ads/4599.pdf",
+      "bytes": 46697
+    },
+    {
+      "path": "datasheets/ads/570hp.pdf",
+      "bytes": 56088
+    },
+    {
+      "path": "datasheets/ads/600hsts.pdf",
+      "bytes": 59653
+    },
+    {
+      "path": "datasheets/ads/ads-plus-us.pdf",
+      "bytes": 58888
+    },
+    {
+      "path": "datasheets/ads/ads-plus.pdf",
+      "bytes": 58092
+    },
+    {
+      "path": "datasheets/ads/fw500.pdf",
+      "bytes": 50633
+    },
+    {
+      "path": "datasheets/ads/legacy/02x2h-2012.pdf",
+      "bytes": 70813
+    },
+    {
+      "path": "datasheets/ads/legacy/0311t-2012.pdf",
+      "bytes": 64288
+    },
+    {
+      "path": "datasheets/ads/legacy/0351t-2012.pdf",
+      "bytes": 64507
+    },
+    {
+      "path": "datasheets/ads/legacy/03x3h-2012.pdf",
+      "bytes": 70762
+    },
+    {
+      "path": "datasheets/ads/legacy/0401t-2012.pdf",
+      "bytes": 64383
+    },
+    {
+      "path": "datasheets/ads/legacy/0451t-2012.pdf",
+      "bytes": 64513
+    },
+    {
+      "path": "datasheets/ads/legacy/04x4h-2012.pdf",
+      "bytes": 70687
+    },
+    {
+      "path": "datasheets/ads/legacy/0601t-2012.pdf",
+      "bytes": 64268
+    },
+    {
+      "path": "datasheets/ads/legacy/0651-2012.pdf",
+      "bytes": 64654
+    },
+    {
+      "path": "datasheets/ads/legacy/0701t-2012.pdf",
+      "bytes": 64225
+    },
+    {
+      "path": "datasheets/ads/legacy/0801t-2012.pdf",
+      "bytes": 64428
+    },
+    {
+      "path": "datasheets/ads/legacy/0861-2012.pdf",
+      "bytes": 64715
+    },
+    {
+      "path": "datasheets/ads/legacy/1001t-2012.pdf",
+      "bytes": 64003
+    },
+    {
+      "path": "datasheets/ads/legacy/104f-2012.pdf",
+      "bytes": 71489
+    },
+    {
+      "path": "datasheets/ads/legacy/1071-2012.pdf",
+      "bytes": 63915
+    },
+    {
+      "path": "datasheets/ads/legacy/111f-2013.pdf",
+      "bytes": 69398
+    },
+    {
+      "path": "datasheets/ads/legacy/117f-2012.pdf",
+      "bytes": 77634
+    },
+    {
+      "path": "datasheets/ads/legacy/1201t-2012.pdf",
+      "bytes": 64347
+    },
+    {
+      "path": "datasheets/ads/legacy/1291-2012.pdf",
+      "bytes": 64567
+    },
+    {
+      "path": "datasheets/ads/legacy/135w-2012.pdf",
+      "bytes": 70203
+    },
+    {
+      "path": "datasheets/ads/legacy/1601t-2012.pdf",
+      "bytes": 64180
+    },
+    {
+      "path": "datasheets/ads/legacy/1701-2012.pdf",
+      "bytes": 64198
+    },
+    {
+      "path": "datasheets/ads/legacy/200w-2012.pdf",
+      "bytes": 70028
+    },
+    {
+      "path": "datasheets/ads/legacy/250w-2012.pdf",
+      "bytes": 70352
+    },
+    {
+      "path": "datasheets/ads/legacy/315w-2012.pdf",
+      "bytes": 70246
+    },
+    {
+      "path": "datasheets/ads/legacy/3301w-2012.pdf",
+      "bytes": 60131
+    },
+    {
+      "path": "datasheets/ads/legacy/3302w-2012.pdf",
+      "bytes": 63876
+    },
+    {
+      "path": "datasheets/ads/legacy/4598-2012.pdf",
+      "bytes": 64272
+    },
+    {
+      "path": "datasheets/ads/legacy/4599-2012.pdf",
+      "bytes": 63964
+    },
+    {
+      "path": "datasheets/ads/silt-1215.pdf",
+      "bytes": 29013
+    },
+    {
+      "path": "datasheets/ads/silt-1855.pdf",
+      "bytes": 29097
+    },
+    {
+      "path": "datasheets/ads/silt-3301we.pdf",
+      "bytes": 29688
+    },
+    {
+      "path": "datasheets/ads/silt-3302we.pdf",
+      "bytes": 37582
+    },
+    {
+      "path": "datasheets/ads/silt-3302wp.pdf",
+      "bytes": 30057
+    },
+    {
+      "path": "datasheets/ads/silt-77sf.pdf",
+      "bytes": 29846
+    },
+    {
+      "path": "datasheets/agru/agrutex-civil-2018.pdf",
+      "bytes": 156359
+    },
+    {
+      "path": "datasheets/agru/agrutex-environmental-2018.pdf",
+      "bytes": 156593
+    },
+    {
+      "path": "datasheets/agru/agrutex-ultraheavy-2018.pdf",
+      "bytes": 155897
+    },
+    {
+      "path": "datasheets/armtec/armtec-nonwoven-2020.pdf",
+      "bytes": 26912
+    },
+    {
+      "path": "datasheets/armtec/armtec-woven-2020.pdf",
+      "bytes": 25495
+    },
+    {
+      "path": "datasheets/armtec/legacy/armtec-geosynthetics-2006.pdf",
+      "bytes": 1544509
+    },
+    {
+      "path": "datasheets/armtec/legacy/armtec-geotextiles-2005.pdf",
+      "bytes": 713951
+    },
+    {
+      "path": "datasheets/armtec/legacy/armtec-prefabricated-silt-fence.pdf",
+      "bytes": 1883687
+    },
+    {
+      "path": "datasheets/bontexgeo/bontec-h-protec-1200.pdf",
+      "bytes": 115027
+    },
+    {
+      "path": "datasheets/bontexgeo/bontec-h-protec-1500.pdf",
+      "bytes": 113166
+    },
+    {
+      "path": "datasheets/bontexgeo/bontec-nw-ts-2023.pdf",
+      "bytes": 457787
+    },
+    {
+      "path": "datasheets/bontexgeo/bontec-protec-300.pdf",
+      "bytes": 112902
+    },
+    {
+      "path": "datasheets/bontexgeo/bontec-protec-500.pdf",
+      "bytes": 114507
+    },
+    {
+      "path": "datasheets/bontexgeo/bontec-protec-800.pdf",
+      "bytes": 114676
+    },
+    {
+      "path": "datasheets/bontexgeo/bontec-ts-4.pdf",
+      "bytes": 104999
+    },
+    {
+      "path": "datasheets/bw/nonwoven-geotextile.pdf",
+      "bytes": 81654
+    },
+    {
+      "path": "datasheets/bw/woven-geotextile.pdf",
+      "bytes": 93451
+    },
+    {
+      "path": "datasheets/carthage/fx-1000hse.pdf",
+      "bytes": 180303
+    },
+    {
+      "path": "datasheets/carthage/fx-100hs-c.pdf",
+      "bytes": 139022
+    },
+    {
+      "path": "datasheets/carthage/fx-100hs.pdf",
+      "bytes": 139593
+    },
+    {
+      "path": "datasheets/carthage/fx-100hse.pdf",
+      "bytes": 102133
+    },
+    {
+      "path": "datasheets/carthage/fx-100pet.pdf",
+      "bytes": 135993
+    },
+    {
+      "path": "datasheets/carthage/fx-105hs.pdf",
+      "bytes": 135859
+    },
+    {
+      "path": "datasheets/carthage/fx-10hd.pdf",
+      "bytes": 104428
+    },
+    {
+      "path": "datasheets/carthage/fx-1200hse.pdf",
+      "bytes": 180292
+    },
+    {
+      "path": "datasheets/carthage/fx-120hs.pdf",
+      "bytes": 135903
+    },
+    {
+      "path": "datasheets/carthage/fx-120hse.pdf",
+      "bytes": 189137
+    },
+    {
+      "path": "datasheets/carthage/fx-12hd.pdf",
+      "bytes": 104888
+    },
+    {
+      "path": "datasheets/carthage/fx-15.pdf",
+      "bytes": 100942
+    },
+    {
+      "path": "datasheets/carthage/fx-150pet.pdf",
+      "bytes": 135960
+    },
+    {
+      "path": "datasheets/carthage/fx-1600hse.pdf",
+      "bytes": 180325
+    },
+    {
+      "path": "datasheets/carthage/fx-160hs.pdf",
+      "bytes": 136040
+    },
+    {
+      "path": "datasheets/carthage/fx-160hse.pdf",
+      "bytes": 102667
+    },
+    {
+      "path": "datasheets/carthage/fx-2000hse.pdf",
+      "bytes": 179493
+    },
+    {
+      "path": "datasheets/carthage/fx-200pet.pdf",
+      "bytes": 136048
+    },
+    {
+      "path": "datasheets/carthage/fx-22.pdf",
+      "bytes": 118678
+    },
+    {
+      "path": "datasheets/carthage/fx-220mf.pdf",
+      "bytes": 108230
+    },
+    {
+      "path": "datasheets/carthage/fx-2400hse.pdf",
+      "bytes": 179518
+    },
+    {
+      "path": "datasheets/carthage/fx-270mf.pdf",
+      "bytes": 107183
+    },
+    {
+      "path": "datasheets/carthage/fx-2800hse.pdf",
+      "bytes": 182629
+    },
+    {
+      "path": "datasheets/carthage/fx-30.pdf",
+      "bytes": 100670
+    },
+    {
+      "path": "datasheets/carthage/fx-300mf.pdf",
+      "bytes": 112566
+    },
+    {
+      "path": "datasheets/carthage/fx-300pet.pdf",
+      "bytes": 136088
+    },
+    {
+      "path": "datasheets/carthage/fx-30hs.pdf",
+      "bytes": 135995
+    },
+    {
+      "path": "datasheets/carthage/fx-3200hse.pdf",
+      "bytes": 184459
+    },
+    {
+      "path": "datasheets/carthage/fx-35hs-orange.pdf",
+      "bytes": 159892
+    },
+    {
+      "path": "datasheets/carthage/fx-35hs.pdf",
+      "bytes": 146802
+    },
+    {
+      "path": "datasheets/carthage/fx-370mf.pdf",
+      "bytes": 140459
+    },
+    {
+      "path": "datasheets/carthage/fx-375mf.pdf",
+      "bytes": 160944
+    },
+    {
+      "path": "datasheets/carthage/fx-38ao.pdf",
+      "bytes": 146980
+    },
+    {
+      "path": "datasheets/carthage/fx-3mf.pdf",
+      "bytes": 100676
+    },
+    {
+      "path": "datasheets/carthage/fx-40hs-c.pdf",
+      "bytes": 136233
+    },
+    {
+      "path": "datasheets/carthage/fx-40hs.pdf",
+      "bytes": 135880
+    },
+    {
+      "path": "datasheets/carthage/fx-40hse.pdf",
+      "bytes": 102045
+    },
+    {
+      "path": "datasheets/carthage/fx-42ao.pdf",
+      "bytes": 158375
+    },
+    {
+      "path": "datasheets/carthage/fx-45hs.pdf",
+      "bytes": 151676
+    },
+    {
+      "path": "datasheets/carthage/fx-46ao.pdf",
+      "bytes": 147758
+    },
+    {
+      "path": "datasheets/carthage/fx-4hd.pdf",
+      "bytes": 113790
+    },
+    {
+      "path": "datasheets/carthage/fx-55.pdf",
+      "bytes": 137984
+    },
+    {
+      "path": "datasheets/carthage/fx-570mf.pdf",
+      "bytes": 160857
+    },
+    {
+      "path": "datasheets/carthage/fx-6.pdf",
+      "bytes": 148706
+    },
+    {
+      "path": "datasheets/carthage/fx-60.pdf",
+      "bytes": 117417
+    },
+    {
+      "path": "datasheets/carthage/fx-600hse.pdf",
+      "bytes": 180316
+    },
+    {
+      "path": "datasheets/carthage/fx-60ao.pdf",
+      "bytes": 147804
+    },
+    {
+      "path": "datasheets/carthage/fx-60hs-orange.pdf",
+      "bytes": 151685
+    },
+    {
+      "path": "datasheets/carthage/fx-60hs.pdf",
+      "bytes": 150430
+    },
+    {
+      "path": "datasheets/carthage/fx-60hse.pdf",
+      "bytes": 102120
+    },
+    {
+      "path": "datasheets/carthage/fx-66.pdf",
+      "bytes": 118449
+    },
+    {
+      "path": "datasheets/carthage/fx-665mf.pdf",
+      "bytes": 161861
+    },
+    {
+      "path": "datasheets/carthage/fx-70hs.pdf",
+      "bytes": 138932
+    },
+    {
+      "path": "datasheets/carthage/fx-770mf.pdf",
+      "bytes": 139986
+    },
+    {
+      "path": "datasheets/carthage/fx-800hse.pdf",
+      "bytes": 161871
+    },
+    {
+      "path": "datasheets/carthage/fx-80hs-c.pdf",
+      "bytes": 136181
+    },
+    {
+      "path": "datasheets/carthage/fx-80hs-orange.pdf",
+      "bytes": 149839
+    },
+    {
+      "path": "datasheets/carthage/fx-80hs.pdf",
+      "bytes": 150134
+    },
+    {
+      "path": "datasheets/carthage/fx-80hse.pdf",
+      "bytes": 102073
+    },
+    {
+      "path": "datasheets/composites/huesker/basetrac-duo-c-pet-20-b15.pdf",
+      "bytes": 29356
+    },
+    {
+      "path": "datasheets/composites/huesker/basetrac-duo-c-pet-30-b15.pdf",
+      "bytes": 29356
+    },
+    {
+      "path": "datasheets/composites/huesker/basetrac-duo-c-pet-40-35-b15.pdf",
+      "bytes": 29766
+    },
+    {
+      "path": "datasheets/composites/huesker/basetrac-duo-c-pet-40-b15.pdf",
+      "bytes": 29355
+    },
+    {
+      "path": "datasheets/composites/huesker/basetrac-duo-c-pet-65-30-b15.pdf",
+      "bytes": 29773
+    },
+    {
+      "path": "datasheets/composites/huesker/basetrac-duo-c-pp-30-b15.pdf",
+      "bytes": 39071
+    },
+    {
+      "path": "datasheets/composites/huesker/basetrac-duo-c-pp-40-b15.pdf",
+      "bytes": 39141
+    },
+    {
+      "path": "datasheets/composites/huesker/basetrac-duo-pet-30-b15.pdf",
+      "bytes": 29546
+    },
+    {
+      "path": "datasheets/composites/huesker/basetrac-duo-pet-50-b15.pdf",
+      "bytes": 29548
+    },
+    {
+      "path": "datasheets/composites/huesker/basetrac-duo-pet-75-b15.pdf",
+      "bytes": 29552
+    },
+    {
+      "path": "datasheets/composites/huesker/hatelit-bl-50.pdf",
+      "bytes": 58275
+    },
+    {
+      "path": "datasheets/composites/huesker/hatelit-c-40-17-eco.pdf",
+      "bytes": 147695
+    },
+    {
+      "path": "datasheets/composites/huesker/hatelit-c-40-17.pdf",
+      "bytes": 149324
+    },
+    {
+      "path": "datasheets/composites/huesker/hatelit-g-100.pdf",
+      "bytes": 148818
+    },
+    {
+      "path": "datasheets/composites/huesker/hatelit-g-50.pdf",
+      "bytes": 148668
+    },
+    {
+      "path": "datasheets/composites/huesker/hatelit-xp-50.pdf",
+      "bytes": 145841
+    },
+    {
+      "path": "datasheets/composites/layfield/quikgrid-biaxial-2024.pdf",
+      "bytes": 97238
+    },
+    {
+      "path": "datasheets/composites/layfield/quikgrid-flex-2026.pdf",
+      "bytes": 111717
+    },
+    {
+      "path": "datasheets/composites/maccaferri/macgrid-cg-40.pdf",
+      "bytes": 175620
+    },
+    {
+      "path": "datasheets/composites/naue/combigrid-q1.pdf",
+      "bytes": 76090
+    },
+    {
+      "path": "datasheets/composites/naue/combigrid-q6.pdf",
+      "bytes": 148540
+    },
+    {
+      "path": "datasheets/composites/naue/naue-combigrid-60-60-q6-r-156-c.pdf",
+      "bytes": 40334
+    },
+    {
+      "path": "datasheets/composites/naue/naue-combigrid-80-80-q1-grk-4-c.pdf",
+      "bytes": 39474
+    },
+    {
+      "path": "datasheets/composites/naue/naue-combigrid-80-80-q6-r-156-c.pdf",
+      "bytes": 41467
+    },
+    {
+      "path": "datasheets/composites/solmax/mirafi-h2ri-2026.pdf",
+      "bytes": 58079
+    },
+    {
+      "path": "datasheets/composites/solmax/miragrid-pec-biaxial-2023.pdf",
+      "bytes": 45964
+    },
+    {
+      "path": "datasheets/composites/solmax/miragrid-pec-uniaxial-2023.pdf",
+      "bytes": 46186
+    },
+    {
+      "path": "datasheets/composites/tenax/gt-202.pdf",
+      "bytes": 210977
+    },
+    {
+      "path": "datasheets/composites/tenax/gt-220.pdf",
+      "bytes": 154843
+    },
+    {
+      "path": "datasheets/composites/tenax/gt-302.pdf",
+      "bytes": 154942
+    },
+    {
+      "path": "datasheets/composites/tenax/gt-330.pdf",
+      "bytes": 209508
+    },
+    {
+      "path": "datasheets/composites/tenax/gt-370.pdf",
+      "bytes": 155157
+    },
+    {
+      "path": "datasheets/composites/tenax/gt-440.pdf",
+      "bytes": 206505
+    },
+    {
+      "path": "datasheets/composites/tenax/gt-hm-2.pdf",
+      "bytes": 117600
+    },
+    {
+      "path": "datasheets/composites/tenax/gt-hm-3.pdf",
+      "bytes": 117718
+    },
+    {
+      "path": "datasheets/composites/tenax/gt-hm-4.pdf",
+      "bytes": 112438
+    },
+    {
+      "path": "datasheets/composites/tensar/filtergrid-fg90.pdf",
+      "bytes": 78373
+    },
+    {
+      "path": "datasheets/composites/tensar/filtergrid-hx165.pdf",
+      "bytes": 101078
+    },
+    {
+      "path": "datasheets/composites/tensar/filtergrid-hx55.pdf",
+      "bytes": 100894
+    },
+    {
+      "path": "datasheets/composites/tensar/filtergrid-nx650.pdf",
+      "bytes": 97986
+    },
+    {
+      "path": "datasheets/composites/tensar/filtergrid-nx750.pdf",
+      "bytes": 97988
+    },
+    {
+      "path": "datasheets/composites/tensar/filtergrid-nx850.pdf",
+      "bytes": 97988
+    },
+    {
+      "path": "datasheets/composites/tensar/filtergrid-nxl.pdf",
+      "bytes": 83723
+    },
+    {
+      "path": "datasheets/composites/terrafix/tgc3030-4.pdf",
+      "bytes": 140626
+    },
+    {
+      "path": "datasheets/composites/terrafix/tgc3030-6.pdf",
+      "bytes": 169732
+    },
+    {
+      "path": "datasheets/composites/terrafix/tgc3030.pdf",
+      "bytes": 166693
+    },
+    {
+      "path": "datasheets/composites/terrafix/tgc4040-4.pdf",
+      "bytes": 132386
+    },
+    {
+      "path": "datasheets/composites/terrafix/tgc4040-6.pdf",
+      "bytes": 118504
+    },
+    {
+      "path": "datasheets/composites/terrafix/tgc4040.pdf",
+      "bytes": 132321
+    },
+    {
+      "path": "datasheets/composites/texel/geo9.pdf",
+      "bytes": 24767
+    },
+    {
+      "path": "datasheets/composites/titan/gladiator-grid-550c-plus.pdf",
+      "bytes": 109230
+    },
+    {
+      "path": "datasheets/composites/titan/gladiator-grid-550c.pdf",
+      "bytes": 108507
+    },
+    {
+      "path": "datasheets/composites/titan/swamp-grid-20.pdf",
+      "bytes": 65868
+    },
+    {
+      "path": "datasheets/composites/titan/swamp-grid-30.pdf",
+      "bytes": 66037
+    },
+    {
+      "path": "datasheets/composites/titan/swamp-grid-40.pdf",
+      "bytes": 66040
+    },
+    {
+      "path": "datasheets/composites/titan/wickgrid.pdf",
+      "bytes": 170492
+    },
+    {
+      "path": "datasheets/dewitt/dewitt-dng105.pdf",
+      "bytes": 711483
+    },
+    {
+      "path": "datasheets/dewitt/dewitt-dng120.pdf",
+      "bytes": 711199
+    },
+    {
+      "path": "datasheets/dewitt/dewitt-dng205.pdf",
+      "bytes": 712513
+    },
+    {
+      "path": "datasheets/dewitt/dewitt-dwg200.pdf",
+      "bytes": 704541
+    },
+    {
+      "path": "datasheets/dewitt/dewitt-dwg315.pdf",
+      "bytes": 700445
+    },
+    {
+      "path": "datasheets/dewitt/dewitt-ff-6oz.pdf",
+      "bytes": 705092
+    },
+    {
+      "path": "datasheets/don-low/lotrak-100.pdf",
+      "bytes": 48034
+    },
+    {
+      "path": "datasheets/don-low/lotrak-140.pdf",
+      "bytes": 60884
+    },
+    {
+      "path": "datasheets/don-low/lotrak-160.pdf",
+      "bytes": 60934
+    },
+    {
+      "path": "datasheets/don-low/lotrak-20-20s.pdf",
+      "bytes": 50075
+    },
+    {
+      "path": "datasheets/don-low/lotrak-200.pdf",
+      "bytes": 57085
+    },
+    {
+      "path": "datasheets/don-low/lotrak-2300.pdf",
+      "bytes": 56844
+    },
+    {
+      "path": "datasheets/don-low/lotrak-2800.pdf",
+      "bytes": 57063
+    },
+    {
+      "path": "datasheets/don-low/lotrak-30-30l.pdf",
+      "bytes": 50368
+    },
+    {
+      "path": "datasheets/don-low/lotrak-30-30s.pdf",
+      "bytes": 50315
+    },
+    {
+      "path": "datasheets/don-low/lotrak-300.pdf",
+      "bytes": 49411
+    },
+    {
+      "path": "datasheets/don-low/lotrak-40-40s.pdf",
+      "bytes": 50228
+    },
+    {
+      "path": "datasheets/don-low/lotrak-50r.pdf",
+      "bytes": 54116
+    },
+    {
+      "path": "datasheets/don-low/lotrak-70r.pdf",
+      "bytes": 54790
+    },
+    {
+      "path": "datasheets/don-low/lotrak-80.pdf",
+      "bytes": 57096
+    },
+    {
+      "path": "datasheets/don-low/lotrak-alarm-15.pdf",
+      "bytes": 100900
+    },
+    {
+      "path": "datasheets/don-low/lotrak-base.pdf",
+      "bytes": 57316
+    },
+    {
+      "path": "datasheets/don-low/lotrak-silt-fence.pdf",
+      "bytes": 155442
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/aec-premier-coconut-fibrenet-pds.pdf",
+      "bytes": 106193
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/aec-premier-coconut-pds.pdf",
+      "bytes": 97084
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/aec-premier-straw-coconut-fibrenet-pds.pdf",
+      "bytes": 118323
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/aec-premier-straw-coconut-pds.pdf",
+      "bytes": 97409
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/aec-premier-straw-dn-fibrenet-pds.pdf",
+      "bytes": 107378
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/aec-premier-straw-dn-pds.pdf",
+      "bytes": 97535
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/aec-premier-straw-highway-rolls-dn-pds.pdf",
+      "bytes": 99798
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/aec-premier-straw-highway-rolls-sn-pds.pdf",
+      "bytes": 99431
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/aec-premier-straw-sn-fibrenet-pds.pdf",
+      "bytes": 107657
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/aec-premier-straw-sn-pds.pdf",
+      "bytes": 97304
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-enforcer-pds.pdf",
+      "bytes": 98145
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-high-velocity-fibrenet-pds.pdf",
+      "bytes": 100023
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-high-velocity-pds.pdf",
+      "bytes": 99697
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-i-cl-pds.pdf",
+      "bytes": 98193
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-i-fibrenet-pds.pdf",
+      "bytes": 108346
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-i-pds.pdf",
+      "bytes": 98001
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-ii-98-pds.pdf",
+      "bytes": 98744
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-ii-cl-pds.pdf",
+      "bytes": 98328
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-ii-fibrenet-pds.pdf",
+      "bytes": 108340
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-ii-pds.pdf",
+      "bytes": 97958
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-iii-fibrenet-pds.pdf",
+      "bytes": 100093
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-iii-pds.pdf",
+      "bytes": 97913
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-netfree-pds.pdf",
+      "bytes": 97497
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-roadrunner-dn-pds.pdf",
+      "bytes": 100384
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-roadrunner-sn-pds.pdf",
+      "bytes": 100233
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-silttrap-dn-pds.pdf",
+      "bytes": 100600
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/curlex-silttrap-sn-pds.pdf",
+      "bytes": 100534
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/recyclex-trm-pds.pdf",
+      "bytes": 101541
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/recyclex-trm-v-pds.pdf",
+      "bytes": 100300
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/trinet-coconut-trm-pds.pdf",
+      "bytes": 99333
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/trinet-curlex-trm-pds.pdf",
+      "bytes": 101170
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/trinet-recyclex-trm-pds.pdf",
+      "bytes": 105731
+    },
+    {
+      "path": "datasheets/ecb/american-excelsior/trinet-straw-coconut-trm-pds.pdf",
+      "bytes": 100598
+    },
+    {
+      "path": "datasheets/ecb/bmp-supplies/current/ECB-BMP-BDNAE-Biodegradable-Jute-Double-Net-Aspen-Excelsior.pdf",
+      "bytes": 106075
+    },
+    {
+      "path": "datasheets/ecb/bmp-supplies/current/ECB-BMP-BDNC-Biodegradable-Jute-Double-Net-Coconut.pdf",
+      "bytes": 105495
+    },
+    {
+      "path": "datasheets/ecb/bmp-supplies/current/ECB-BMP-BDNS-Biodegradable-Jute-Double-Net-Straw.pdf",
+      "bytes": 98984
+    },
+    {
+      "path": "datasheets/ecb/bmp-supplies/current/ECB-BMP-BDNSC-Biodegradable-Jute-Double-Net-Straw-Coconut.pdf",
+      "bytes": 105547
+    },
+    {
+      "path": "datasheets/ecb/bmp-supplies/current/ECB-BMP-BSNAE-Biodegradable-Jute-Single-Net-Aspen-Excelsior.pdf",
+      "bytes": 105245
+    },
+    {
+      "path": "datasheets/ecb/bmp-supplies/current/ECB-BMP-SDNAE-Plastic-Double-Net-Aspen-Excelsior.pdf",
+      "bytes": 103576
+    },
+    {
+      "path": "datasheets/ecb/bmp-supplies/current/ECB-BMP-SDNC-Plastic-Double-Net-Coconut.pdf",
+      "bytes": 108409
+    },
+    {
+      "path": "datasheets/ecb/bmp-supplies/current/ECB-BMP-SDNS-Plastic-Double-Net-Straw.pdf",
+      "bytes": 105316
+    },
+    {
+      "path": "datasheets/ecb/bmp-supplies/current/ECB-BMP-SDNSC-Plastic-Double-Net-Straw-Coconut.pdf",
+      "bytes": 105369
+    },
+    {
+      "path": "datasheets/ecb/bmp-supplies/current/ECB-BMP-SSNAE-Plastic-Single-Net-Aspen-Excelsior.pdf",
+      "bytes": 102521
+    },
+    {
+      "path": "datasheets/ecb/bmp-supplies/current/TRM-BMP-TRMP-100pct-Polypropylene.pdf",
+      "bytes": 82862
+    },
+    {
+      "path": "datasheets/ecb/bmp-supplies/current/TRM-BMP-TRMPC-67pct-Polypropylene-33pct-Coconut.pdf",
+      "bytes": 79009
+    },
+    {
+      "path": "datasheets/ecb/bmp-supplies/current/TRM-BMP-TRMPS-67pct-Polypropylene-33pct-Straw.pdf",
+      "bytes": 78246
+    },
+    {
+      "path": "datasheets/ecb/east-coast-erosion-control/current/Product-Material-Spec-MKB-ECC-3-TRM.pdf",
+      "bytes": 149678
+    },
+    {
+      "path": "datasheets/ecb/east-coast-erosion-control/current/Product-Material-Spec-MKB-ECP-3-TRM.pdf",
+      "bytes": 698586
+    },
+    {
+      "path": "datasheets/ecb/east-coast-erosion-control/current/Product-Material-Spec-MKB-ECSC-3-TRM.pdf",
+      "bytes": 154504
+    },
+    {
+      "path": "datasheets/ecb/ecb-verdyol/current/C32-BD-spec-Rev0324.pdf",
+      "bytes": 87947
+    },
+    {
+      "path": "datasheets/ecb/ecb-verdyol/current/C32-spec-Rev0324.pdf",
+      "bytes": 87603
+    },
+    {
+      "path": "datasheets/ecb/ecb-verdyol/current/P42-TRM-spec-Rev0421.pdf",
+      "bytes": 98832
+    },
+    {
+      "path": "datasheets/ecb/ecb-verdyol/current/PC42-TRM-spec-Rev0421.pdf",
+      "bytes": 109165
+    },
+    {
+      "path": "datasheets/ecb/ecb-verdyol/current/PS42-TRM-spec-Rev0421.pdf",
+      "bytes": 110055
+    },
+    {
+      "path": "datasheets/ecb/ecb-verdyol/current/S31-BD-spec-Rev0324.pdf",
+      "bytes": 88074
+    },
+    {
+      "path": "datasheets/ecb/ecb-verdyol/current/S31-UVD-spec-Rev0324.pdf",
+      "bytes": 98512
+    },
+    {
+      "path": "datasheets/ecb/ecb-verdyol/current/S31-spec-Rev0324.pdf",
+      "bytes": 98570
+    },
+    {
+      "path": "datasheets/ecb/ecb-verdyol/current/S32-BD-spec-Rev0324.pdf",
+      "bytes": 88740
+    },
+    {
+      "path": "datasheets/ecb/ecb-verdyol/current/S32-UVD-spec-Rev0324.pdf",
+      "bytes": 98911
+    },
+    {
+      "path": "datasheets/ecb/ecb-verdyol/current/S32-spec-Rev0324.pdf",
+      "bytes": 98678
+    },
+    {
+      "path": "datasheets/ecb/ecb-verdyol/current/SC32-BD-spec-Rev0324.pdf",
+      "bytes": 88090
+    },
+    {
+      "path": "datasheets/ecb/ecb-verdyol/current/SC32-spec-Rev0324.pdf",
+      "bytes": 99190
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/C4000BDMaterialSpec.pdf",
+      "bytes": 419109
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/C4000MaterialSpec.pdf",
+      "bytes": 135286
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/E1000BDMaterialSpec.pdf",
+      "bytes": 240668
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/E1000MaterialSpec.pdf",
+      "bytes": 240394
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/E2000BDMaterialSpec.pdf",
+      "bytes": 241475
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/E2000MaterialSpec.pdf",
+      "bytes": 241308
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/P5000MaterialSpec.pdf",
+      "bytes": 127357
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/S1000BDMaterialSpec.pdf",
+      "bytes": 176199
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/S1000DMaterialSpec.pdf",
+      "bytes": 135877
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/S1000MaterialSpec.pdf",
+      "bytes": 135742
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/S2000BDMaterialSpec.pdf",
+      "bytes": 177307
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/S2000DMaterialSpec.pdf",
+      "bytes": 136151
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/S2000MaterialSpec.pdf",
+      "bytes": 135982
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/SC3000BDMaterialSpec.pdf",
+      "bytes": 136144
+    },
+    {
+      "path": "datasheets/ecb/enviroscape-ecm/current/SC3000MaterialSpec.pdf",
+      "bytes": 136708
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETPP-10-TRM.pdf",
+      "bytes": 605584
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETPP-8-TRM.pdf",
+      "bytes": 604253
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETRS-1-BN.pdf",
+      "bytes": 609903
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETRS-1-RD.pdf",
+      "bytes": 609939
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETRS-1.pdf",
+      "bytes": 609240
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETRS-2-BN.pdf",
+      "bytes": 608375
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETRS-2-RD.pdf",
+      "bytes": 609882
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETRS-2-Spec-Data-Sheet.pdf",
+      "bytes": 113382
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETTT-C-Coconut-TRM.pdf",
+      "bytes": 605864
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETTT-PP-Polypropylene-TRM.pdf",
+      "bytes": 606416
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETTT-SC-Straw-Coconut-TRM.pdf",
+      "bytes": 607170
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETX-1-Excelsior-Blanket-zsl8.pdf",
+      "bytes": 576205
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETX-2-BN-Excelsior-Blanket-Biodegradable-wnxm.pdf",
+      "bytes": 580335
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETX-2-Excelsior-Blanket-945l.pdf",
+      "bytes": 584429
+    },
+    {
+      "path": "datasheets/ecb/erosion-tech/current/ETX-2-HV.pdf",
+      "bytes": 582482
+    },
+    {
+      "path": "datasheets/ecb/industrial-fabrics/current/GreenSolutions-DC-2-data-sheet.pdf",
+      "bytes": 19465
+    },
+    {
+      "path": "datasheets/ecb/industrial-fabrics/current/GreenSolutions-DNS-2-data-sheet.pdf",
+      "bytes": 24140
+    },
+    {
+      "path": "datasheets/ecb/industrial-fabrics/current/GreenSolutions-DSC-2-data-sheet.pdf",
+      "bytes": 19614
+    },
+    {
+      "path": "datasheets/ecb/industrial-fabrics/current/GreenSolutions-GS-50-TRM-data-sheet.pdf",
+      "bytes": 22006
+    },
+    {
+      "path": "datasheets/ecb/kansas-erosion-products/current/KEP-C100-2026.pdf",
+      "bytes": 49197
+    },
+    {
+      "path": "datasheets/ecb/kansas-erosion-products/current/KEP-C100-Natural-2026.pdf",
+      "bytes": 50397
+    },
+    {
+      "path": "datasheets/ecb/kansas-erosion-products/current/KEP-S1-2026.pdf",
+      "bytes": 48978
+    },
+    {
+      "path": "datasheets/ecb/kansas-erosion-products/current/KEP-S1RD-2026.pdf",
+      "bytes": 48553
+    },
+    {
+      "path": "datasheets/ecb/kansas-erosion-products/current/KEP-S2-2026.pdf",
+      "bytes": 49131
+    },
+    {
+      "path": "datasheets/ecb/kansas-erosion-products/current/KEP-S2-Natural-2026.pdf",
+      "bytes": 49321
+    },
+    {
+      "path": "datasheets/ecb/kansas-erosion-products/current/KEP-S2RD-1-29-26.pdf",
+      "bytes": 48294
+    },
+    {
+      "path": "datasheets/ecb/kansas-erosion-products/current/KEP-SC2-2026.pdf",
+      "bytes": 49529
+    },
+    {
+      "path": "datasheets/ecb/kansas-erosion-products/current/KEP-SC2-Natural-2026.pdf",
+      "bytes": 49409
+    },
+    {
+      "path": "datasheets/ecb/layfield/current/BioNet-Biodegradable-ECB-Technical-Spec.pdf",
+      "bytes": 75932
+    },
+    {
+      "path": "datasheets/ecb/layfield/current/Layfield-TRM-VMax-W3000-TMax-HPTRM-2023.pdf",
+      "bytes": 67411
+    },
+    {
+      "path": "datasheets/ecb/layfield/current/Photodegradable-ECB-Technical-Spec.pdf",
+      "bytes": 94702
+    },
+    {
+      "path": "datasheets/ecb/nedia-enterprises/current/C400BSpecSheet.pdf",
+      "bytes": 113844
+    },
+    {
+      "path": "datasheets/ecb/nedia-enterprises/current/C400SpecSheet.pdf",
+      "bytes": 113619
+    },
+    {
+      "path": "datasheets/ecb/nedia-enterprises/current/CTRM400SCSpecSheet.pdf",
+      "bytes": 113578
+    },
+    {
+      "path": "datasheets/ecb/nedia-enterprises/current/CTRM500CSpecSheet.pdf",
+      "bytes": 72403
+    },
+    {
+      "path": "datasheets/ecb/nedia-enterprises/current/PTRM270.pdf",
+      "bytes": 72083
+    },
+    {
+      "path": "datasheets/ecb/nedia-enterprises/current/PTRM3003D.pdf",
+      "bytes": 74585
+    },
+    {
+      "path": "datasheets/ecb/nedia-enterprises/current/PTRM340.pdf",
+      "bytes": 73616
+    },
+    {
+      "path": "datasheets/ecb/nedia-enterprises/current/PTRM440.pdf",
+      "bytes": 73424
+    },
+    {
+      "path": "datasheets/ecb/nedia-enterprises/current/PTRM640.pdf",
+      "bytes": 73554
+    },
+    {
+      "path": "datasheets/ecb/nedia-enterprises/current/S300BSpecSheet.pdf",
+      "bytes": 71821
+    },
+    {
+      "path": "datasheets/ecb/nedia-enterprises/current/S300SpecSheet.pdf",
+      "bytes": 104979
+    },
+    {
+      "path": "datasheets/ecb/nedia-enterprises/current/S400SpecSheet.pdf",
+      "bytes": 71974
+    },
+    {
+      "path": "datasheets/ecb/nedia-enterprises/current/SC400BSpecSheet.pdf",
+      "bytes": 72729
+    },
+    {
+      "path": "datasheets/ecb/nedia-enterprises/current/SC400SpecSheet.pdf",
+      "bytes": 72690
+    },
+    {
+      "path": "datasheets/ecb/profile-products/futerra-7003-trm-datasheet.pdf",
+      "bytes": 284967
+    },
+    {
+      "path": "datasheets/ecb/profile-products/futerra-environet-csi-specifications.pdf",
+      "bytes": 20545
+    },
+    {
+      "path": "datasheets/ecb/profile-products/futerra-f4-netless-data-specification.pdf",
+      "bytes": 128984
+    },
+    {
+      "path": "datasheets/ecb/profile-products/specs/futerra-7010-trm-specifications.pdf",
+      "bytes": 66681
+    },
+    {
+      "path": "datasheets/ecb/profile-products/specs/futerra-7020-trm-standard-specifications.pdf",
+      "bytes": 66783
+    },
+    {
+      "path": "datasheets/ecb/propex-solmax/current/Landlok-435-PDS-2023.pdf",
+      "bytes": 36422
+    },
+    {
+      "path": "datasheets/ecb/propex-solmax/current/Landlok-450-TDS-2026.pdf",
+      "bytes": 35941
+    },
+    {
+      "path": "datasheets/ecb/propex-solmax/current/Landlok-C2-PDS-2023.pdf",
+      "bytes": 32462
+    },
+    {
+      "path": "datasheets/ecb/propex-solmax/current/Landlok-CS2-PDS-2023.pdf",
+      "bytes": 32983
+    },
+    {
+      "path": "datasheets/ecb/propex-solmax/current/Landlok-S1-PDS-2023.pdf",
+      "bytes": 31296
+    },
+    {
+      "path": "datasheets/ecb/propex-solmax/current/Landlok-S2-PDS-2023.pdf",
+      "bytes": 31130
+    },
+    {
+      "path": "datasheets/ecb/propex-solmax/current/Pyramat-25-TDS-2026.pdf",
+      "bytes": 37523
+    },
+    {
+      "path": "datasheets/ecb/propex-solmax/current/Pyramat-75-TDS-2026.pdf",
+      "bytes": 38412
+    },
+    {
+      "path": "datasheets/ecb/salix/current/SRW-TS-BioNet-C125BN-1.0.pdf",
+      "bytes": 409524
+    },
+    {
+      "path": "datasheets/ecb/salix/current/SRW-TS-CocoBN-1.0.pdf",
+      "bytes": 557159
+    },
+    {
+      "path": "datasheets/ecb/salix/current/SRW-TS-CocoNet800-1.0.pdf",
+      "bytes": 550733
+    },
+    {
+      "path": "datasheets/ecb/salix/current/SRW-TS-VMax-C500-1.0.pdf",
+      "bytes": 294114
+    },
+    {
+      "path": "datasheets/ecb/soleno/current/coir_blanket.pdf",
+      "bytes": 56902
+    },
+    {
+      "path": "datasheets/ecb/soleno/current/fibers_blanket.pdf",
+      "bytes": 56321
+    },
+    {
+      "path": "datasheets/ecb/soleno/current/fibers_double_netting_blanket.pdf",
+      "bytes": 56559
+    },
+    {
+      "path": "datasheets/ecb/soleno/current/fibers_single_netting_blanket.pdf",
+      "bytes": 56584
+    },
+    {
+      "path": "datasheets/ecb/soleno/current/straw_fibers_blanket.pdf",
+      "bytes": 57941
+    },
+    {
+      "path": "datasheets/ecb/terrafix/current/C200-Coconut-Double-Net.pdf",
+      "bytes": 64514
+    },
+    {
+      "path": "datasheets/ecb/terrafix/current/S100-Straw-Single-Net.pdf",
+      "bytes": 49760
+    },
+    {
+      "path": "datasheets/ecb/terrafix/current/S200-Straw-Double-Net.pdf",
+      "bytes": 49787
+    },
+    {
+      "path": "datasheets/ecb/terrafix/current/SC200-Straw-Coconut-Double-Net.pdf",
+      "bytes": 60410
+    },
+    {
+      "path": "datasheets/ecb/terrafix/current/SpecificationSheet-FM200-2025.pdf",
+      "bytes": 62463
+    },
+    {
+      "path": "datasheets/ecb/terrafix/current/Terrafix-C200B_2026.pdf",
+      "bytes": 85462
+    },
+    {
+      "path": "datasheets/ecb/terrafix/current/Terrafix-S100B_2026.pdf",
+      "bytes": 86434
+    },
+    {
+      "path": "datasheets/ecb/terrafix/current/Terrafix-S200B_2026.pdf",
+      "bytes": 87063
+    },
+    {
+      "path": "datasheets/ecb/terrafix/current/Terrafix-SC200B_2026.pdf",
+      "bytes": 88039
+    },
+    {
+      "path": "datasheets/ecb/terrafix/current/Terrafix-W200G_2021.pdf",
+      "bytes": 85796
+    },
+    {
+      "path": "datasheets/ecb/terrafix/current/Terrafix-W300G_2021.pdf",
+      "bytes": 86122
+    },
+    {
+      "path": "datasheets/ecb/terrafix/current/W100-G-Wood-100-Single-Net-Green-Fibre.pdf",
+      "bytes": 34250
+    },
+    {
+      "path": "datasheets/ecb/terrafix/current/W_Netfree-Wood-Netfree.pdf",
+      "bytes": 73465
+    },
+    {
+      "path": "datasheets/ecb/titan-environmental/current/TE-C32-2025.pdf",
+      "bytes": 81663
+    },
+    {
+      "path": "datasheets/ecb/titan-environmental/current/TE-C32-BD.pdf",
+      "bytes": 86442
+    },
+    {
+      "path": "datasheets/ecb/titan-environmental/current/TE-P42-TRM-1.pdf",
+      "bytes": 84117
+    },
+    {
+      "path": "datasheets/ecb/titan-environmental/current/TE-PC42-TRM-2024.pdf",
+      "bytes": 75484
+    },
+    {
+      "path": "datasheets/ecb/titan-environmental/current/TE-PS42-TRM-2024.pdf",
+      "bytes": 75877
+    },
+    {
+      "path": "datasheets/ecb/titan-environmental/current/TE-S31-BD-2023.pdf",
+      "bytes": 49028
+    },
+    {
+      "path": "datasheets/ecb/titan-environmental/current/TE-S31_2025.pdf",
+      "bytes": 81429
+    },
+    {
+      "path": "datasheets/ecb/titan-environmental/current/TE-S32-2025.pdf",
+      "bytes": 81329
+    },
+    {
+      "path": "datasheets/ecb/titan-environmental/current/TE-S32-BD-2023.pdf",
+      "bytes": 49098
+    },
+    {
+      "path": "datasheets/ecb/titan-environmental/current/TE-SC32-2025.pdf",
+      "bytes": 81837
+    },
+    {
+      "path": "datasheets/ecb/titan-environmental/current/TE-SC32-BD-2023.pdf",
+      "bytes": 49150
+    },
+    {
+      "path": "datasheets/ecb/us-erosion-control-products/current/ES-1S+TDS+IECA.pdf",
+      "bytes": 96926
+    },
+    {
+      "path": "datasheets/ecb/us-erosion-control-products/current/ES-1SNN+TDS+IECA.pdf",
+      "bytes": 92443
+    },
+    {
+      "path": "datasheets/ecb/us-erosion-control-products/current/ES-1SRD+TDS+IECA.pdf",
+      "bytes": 92415
+    },
+    {
+      "path": "datasheets/ecb/us-erosion-control-products/current/ES-2C+TDS+IECA.pdf",
+      "bytes": 92824
+    },
+    {
+      "path": "datasheets/ecb/us-erosion-control-products/current/ES-2CNN+TDS+IECA.pdf",
+      "bytes": 93127
+    },
+    {
+      "path": "datasheets/ecb/us-erosion-control-products/current/ES-2S+TDS+IECA.pdf",
+      "bytes": 92903
+    },
+    {
+      "path": "datasheets/ecb/us-erosion-control-products/current/ES-2SC+PL+TDS.pdf",
+      "bytes": 78744
+    },
+    {
+      "path": "datasheets/ecb/us-erosion-control-products/current/ES-2SCNN+PL+TDS.pdf",
+      "bytes": 79140
+    },
+    {
+      "path": "datasheets/ecb/us-erosion-control-products/current/ES-2SNN+TDS+IECA.pdf",
+      "bytes": 93226
+    },
+    {
+      "path": "datasheets/ecb/us-erosion-control-products/current/ES-2SRD+TDS+IECA.pdf",
+      "bytes": 109596
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-MKB-C350-TRM.pdf",
+      "bytes": 124056
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-MKB-Excel-PP5-10-TRM.pdf",
+      "bytes": 123472
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-MKB-Excel-PP5-12-TRM.pdf",
+      "bytes": 123778
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-MKB-Excel-PP5-8-TRM.pdf",
+      "bytes": 123882
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-MKB-PP5-Pro-HPTRM.pdf",
+      "bytes": 126693
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-MKB-PP5-Xtreme-HPTRM.pdf",
+      "bytes": 124902
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-MKB-TMax-3K-HPTRM.pdf",
+      "bytes": 125583
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-MKB-TMax-HPTRM.pdf",
+      "bytes": 123589
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-MKB-VMax-P550-TRM.pdf",
+      "bytes": 116300
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-MKB-VMax-S200-TRM.pdf",
+      "bytes": 123597
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-MKB-VMax-SC250-TRM.pdf",
+      "bytes": 125676
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-C125-Coir-Blanket.pdf",
+      "bytes": 115045
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-C125BN-Coir-Blanket.pdf",
+      "bytes": 113970
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-C700BN-Coir-Blanket.pdf",
+      "bytes": 110752
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-DS150-Straw-Blanket.pdf",
+      "bytes": 116099
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-DS75-Straw-Blanket.pdf",
+      "bytes": 116809
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-ETX-1-BN.pdf",
+      "bytes": 600183
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-ETX-1.pdf",
+      "bytes": 599509
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-ETX-2-BN.pdf",
+      "bytes": 607333
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-ETX-2-HV.pdf",
+      "bytes": 632579
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-ETX-2-HVBN.pdf",
+      "bytes": 607712
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-ETX-2.pdf",
+      "bytes": 632414
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-S150-Straw-Blanket.pdf",
+      "bytes": 117446
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-S150BN-Straw-Blanket.pdf",
+      "bytes": 115298
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-S75-Straw-Blanket.pdf",
+      "bytes": 117708
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-S75BN-Straw-Blanket.pdf",
+      "bytes": 114498
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-SC150-Straw-Coir.pdf",
+      "bytes": 118414
+    },
+    {
+      "path": "datasheets/ecb/western-green/current-mkb/Product-Material-Spec-North-American-Green-SC150BN-Straw-Coir.pdf",
+      "bytes": 115128
+    },
+    {
+      "path": "datasheets/ecb/winfab/current/C2.pdf",
+      "bytes": 170335
+    },
+    {
+      "path": "datasheets/ecb/winfab/current/S1.pdf",
+      "bytes": 168542
+    },
+    {
+      "path": "datasheets/ecb/winfab/current/S1BD.pdf",
+      "bytes": 168271
+    },
+    {
+      "path": "datasheets/ecb/winfab/current/S1RD.pdf",
+      "bytes": 168668
+    },
+    {
+      "path": "datasheets/ecb/winfab/current/S2.pdf",
+      "bytes": 169110
+    },
+    {
+      "path": "datasheets/ecb/winfab/current/S2BD.pdf",
+      "bytes": 168908
+    },
+    {
+      "path": "datasheets/ecb/winfab/current/S2RD.pdf",
+      "bytes": 169193
+    },
+    {
+      "path": "datasheets/ecb/winter-excelsior/current/WinterStraw-Series-Data-Sheet.pdf",
+      "bytes": 299056
+    },
+    {
+      "path": "datasheets/ecb/winter-excelsior/current/Winters-Excelsior-Biodegradable-Straw-Coco.pdf",
+      "bytes": 153958
+    },
+    {
+      "path": "datasheets/ecb/winter-excelsior/current/Winters-Excelsior-Winter-Straw-HV.pdf",
+      "bytes": 121689
+    },
+    {
+      "path": "datasheets/ecb/winter-excelsior/current/Winters-Excelsior-WintersChoice-WEB.pdf",
+      "bytes": 113928
+    },
+    {
+      "path": "datasheets/ecb/winter-excelsior/current/Winters-Excelsior-WintersCoir-WEB.pdf",
+      "bytes": 148827
+    },
+    {
+      "path": "datasheets/edilfloor/geodren-pect-rev003.pdf",
+      "bytes": 189629
+    },
+    {
+      "path": "datasheets/edilfloor/geodren-peit-rev003.pdf",
+      "bytes": 181574
+    },
+    {
+      "path": "datasheets/edilfloor/geodren-ppext-rev004.pdf",
+      "bytes": 185589
+    },
+    {
+      "path": "datasheets/edilfloor/geodren-ppst-rev002.pdf",
+      "bytes": 374901
+    },
+    {
+      "path": "datasheets/edilfloor/geodren-ppt-rev003.pdf",
+      "bytes": 191019
+    },
+    {
+      "path": "datasheets/edilfloor/geodren-wpes-rev001.pdf",
+      "bytes": 184153
+    },
+    {
+      "path": "datasheets/edilfloor/geodren-wpp-rev001.pdf",
+      "bytes": 181506
+    },
+    {
+      "path": "datasheets/fibertex/fibertex-geotextiles-product-overview.pdf",
+      "bytes": 67383
+    },
+    {
+      "path": "datasheets/freudenberg/drenotex-brochure-2010.pdf",
+      "bytes": 530212
+    },
+    {
+      "path": "datasheets/geogrids/ace/acegrid-gg.pdf",
+      "bytes": 571844
+    },
+    {
+      "path": "datasheets/geogrids/armtec/cc1200.pdf",
+      "bytes": 34931
+    },
+    {
+      "path": "datasheets/geogrids/bostd/egrid-premium-uni-axial.pdf",
+      "bytes": 161487
+    },
+    {
+      "path": "datasheets/geogrids/carthage/gbx-11.pdf",
+      "bytes": 243687
+    },
+    {
+      "path": "datasheets/geogrids/carthage/gbx-12.pdf",
+      "bytes": 229114
+    },
+    {
+      "path": "datasheets/geogrids/carthage/gbx-13.pdf",
+      "bytes": 249760
+    },
+    {
+      "path": "datasheets/geogrids/carthage/gbx-15.pdf",
+      "bytes": 229676
+    },
+    {
+      "path": "datasheets/geogrids/carthage/gbx-41.pdf",
+      "bytes": 160684
+    },
+    {
+      "path": "datasheets/geogrids/carthage/sf20.pdf",
+      "bytes": 157530
+    },
+    {
+      "path": "datasheets/geogrids/carthage/sf35.pdf",
+      "bytes": 143955
+    },
+    {
+      "path": "datasheets/geogrids/carthage/sf55.pdf",
+      "bytes": 143752
+    },
+    {
+      "path": "datasheets/geogrids/carthage/sf65.pdf",
+      "bytes": 133280
+    },
+    {
+      "path": "datasheets/geogrids/geopool/ux1150.pdf",
+      "bytes": 177184
+    },
+    {
+      "path": "datasheets/geogrids/geopool/ux1450.pdf",
+      "bytes": 177293
+    },
+    {
+      "path": "datasheets/geogrids/geopool/ux1550.pdf",
+      "bytes": 177282
+    },
+    {
+      "path": "datasheets/geogrids/geopool/ux1650.pdf",
+      "bytes": 177398
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-110.pdf",
+      "bytes": 55394
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-180.pdf",
+      "bytes": 55406
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-190.pdf",
+      "bytes": 55408
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-20b.pdf",
+      "bytes": 55387
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-35.pdf",
+      "bytes": 55350
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-350.pdf",
+      "bytes": 55382
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-55.pdf",
+      "bytes": 55354
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-65.pdf",
+      "bytes": 55354
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-80.pdf",
+      "bytes": 55374
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-90.pdf",
+      "bytes": 55365
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-rx1100.pdf",
+      "bytes": 59869
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-rx1200.pdf",
+      "bytes": 59907
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-rx1300.pdf",
+      "bytes": 59893
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-rx4100.pdf",
+      "bytes": 59862
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-sr18.pdf",
+      "bytes": 55428
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-sx1515.pdf",
+      "bytes": 59881
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-sx2020.pdf",
+      "bytes": 59897
+    },
+    {
+      "path": "datasheets/geogrids/hanes/terragrid-sx3030.pdf",
+      "bytes": 59886
+    },
+    {
+      "path": "datasheets/geogrids/huesker/basetrac-grid-pet-20.pdf",
+      "bytes": 22764
+    },
+    {
+      "path": "datasheets/geogrids/huesker/basetrac-grid-pet-30.pdf",
+      "bytes": 22766
+    },
+    {
+      "path": "datasheets/geogrids/huesker/basetrac-grid-pet-40.pdf",
+      "bytes": 22765
+    },
+    {
+      "path": "datasheets/geogrids/huesker/basetrac-grid-pet-80.pdf",
+      "bytes": 83232
+    },
+    {
+      "path": "datasheets/geogrids/huesker/basetrac-grid-pp-30.pdf",
+      "bytes": 23428
+    },
+    {
+      "path": "datasheets/geogrids/huesker/basetrac-grid-pp-40.pdf",
+      "bytes": 23429
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-110-mdt.pdf",
+      "bytes": 87450
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-110t.pdf",
+      "bytes": 87794
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-150-mdt.pdf",
+      "bytes": 88491
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-150t.pdf",
+      "bytes": 87907
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-200-mdt.pdf",
+      "bytes": 87508
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-200t.pdf",
+      "bytes": 87855
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-35-mdt.pdf",
+      "bytes": 88406
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-35t.pdf",
+      "bytes": 87931
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-3d-120.pdf",
+      "bytes": 82073
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-3d-20.pdf",
+      "bytes": 81559
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-3d-30.pdf",
+      "bytes": 83651
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-3d-60.pdf",
+      "bytes": 83584
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-55-mdt.pdf",
+      "bytes": 88332
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-55t.pdf",
+      "bytes": 87733
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-80-mdt.pdf",
+      "bytes": 88506
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-80t.pdf",
+      "bytes": 86973
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-r300-50mdt.pdf",
+      "bytes": 87437
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-r300-50t.pdf",
+      "bytes": 87860
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-r400-50mdt.pdf",
+      "bytes": 87788
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-r400-50t.pdf",
+      "bytes": 87923
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-r600-50mdt.pdf",
+      "bytes": 87588
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-r600-50t.pdf",
+      "bytes": 88016
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-r800-100mdt.pdf",
+      "bytes": 88275
+    },
+    {
+      "path": "datasheets/geogrids/huesker/fortrac-r800-100t.pdf",
+      "bytes": 87810
+    },
+    {
+      "path": "datasheets/geogrids/industrial-fabrics/baselok-bx1100.pdf",
+      "bytes": 379139
+    },
+    {
+      "path": "datasheets/geogrids/industrial-fabrics/baselok-bx1200.pdf",
+      "bytes": 379387
+    },
+    {
+      "path": "datasheets/geogrids/industrial-fabrics/baselok-bx1515.pdf",
+      "bytes": 70494
+    },
+    {
+      "path": "datasheets/geogrids/industrial-fabrics/baselok-bx2020.pdf",
+      "bytes": 346522
+    },
+    {
+      "path": "datasheets/geogrids/industrial-fabrics/baselok-bx3030.pdf",
+      "bytes": 70822
+    },
+    {
+      "path": "datasheets/geogrids/layfield/lbx-3030-biaxial.pdf",
+      "bytes": 87010
+    },
+    {
+      "path": "datasheets/geogrids/layfield/lbx-series.pdf",
+      "bytes": 96728
+    },
+    {
+      "path": "datasheets/geogrids/layfield/pet-uniaxial-geogrid.pdf",
+      "bytes": 99699
+    },
+    {
+      "path": "datasheets/geogrids/layfield/rx1100.pdf",
+      "bytes": 84784
+    },
+    {
+      "path": "datasheets/geogrids/layfield/rx1200.pdf",
+      "bytes": 83470
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/macgrid-eg-series.pdf",
+      "bytes": 65822
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/macgrid-eg-t.pdf",
+      "bytes": 46445
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/macgrid-wg-cw-series.pdf",
+      "bytes": 752001
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/macgrid-wg-series-2015.pdf",
+      "bytes": 56586
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/macgrid-wg11.pdf",
+      "bytes": 73880
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/paragrid-cmd05.pdf",
+      "bytes": 288201
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/paragrid-hf-series.pdf",
+      "bytes": 230383
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/paragrid-w.pdf",
+      "bytes": 74672
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/paralink-300.pdf",
+      "bytes": 151466
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/paralink-series.pdf",
+      "bytes": 134943
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-biaxial-geogrids.pdf",
+      "bytes": 138577
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sf110.pdf",
+      "bytes": 80450
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sf180.pdf",
+      "bytes": 80874
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sf190.pdf",
+      "bytes": 80814
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sf20.pdf",
+      "bytes": 80746
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sf20b.pdf",
+      "bytes": 81069
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sf35.pdf",
+      "bytes": 80798
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sf350.pdf",
+      "bytes": 80895
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sf35b.pdf",
+      "bytes": 81615
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sf55.pdf",
+      "bytes": 80502
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sf55b.pdf",
+      "bytes": 81344
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sf65.pdf",
+      "bytes": 80299
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sf80.pdf",
+      "bytes": 80786
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sf90.pdf",
+      "bytes": 81073
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sr18-uv.pdf",
+      "bytes": 79757
+    },
+    {
+      "path": "datasheets/geogrids/maccaferri/synteen-sr18.pdf",
+      "bytes": 78677
+    },
+    {
+      "path": "datasheets/geogrids/naue/naue-secugrid-120-40-r6.pdf",
+      "bytes": 34001
+    },
+    {
+      "path": "datasheets/geogrids/naue/naue-secugrid-150-40-r6.pdf",
+      "bytes": 33979
+    },
+    {
+      "path": "datasheets/geogrids/naue/naue-secugrid-200-40-r6.pdf",
+      "bytes": 33944
+    },
+    {
+      "path": "datasheets/geogrids/naue/naue-secugrid-40-20-r6.pdf",
+      "bytes": 33660
+    },
+    {
+      "path": "datasheets/geogrids/naue/naue-secugrid-400-40-r6.pdf",
+      "bytes": 33738
+    },
+    {
+      "path": "datasheets/geogrids/naue/naue-secugrid-500-40-r6.pdf",
+      "bytes": 33643
+    },
+    {
+      "path": "datasheets/geogrids/naue/naue-secugrid-80-20-r6.pdf",
+      "bytes": 34069
+    },
+    {
+      "path": "datasheets/geogrids/naue/naue-secugrid-hs-1000-100-r6.pdf",
+      "bytes": 33676
+    },
+    {
+      "path": "datasheets/geogrids/naue/naue-secugrid-hs-1200-100-r6.pdf",
+      "bytes": 34057
+    },
+    {
+      "path": "datasheets/geogrids/naue/naue-secugrid-hs-500-100-r6-la.pdf",
+      "bytes": 34369
+    },
+    {
+      "path": "datasheets/geogrids/naue/naue-secugrid-hs-600-100-r6-la.pdf",
+      "bytes": 34043
+    },
+    {
+      "path": "datasheets/geogrids/naue/naue-secugrid-hs-800-100-r6.pdf",
+      "bytes": 34020
+    },
+    {
+      "path": "datasheets/geogrids/naue/secugrid-q1.pdf",
+      "bytes": 144302
+    },
+    {
+      "path": "datasheets/geogrids/naue/secugrid-q6-full.pdf",
+      "bytes": 118568
+    },
+    {
+      "path": "datasheets/geogrids/permathene/permathene-uniaxial.pdf",
+      "bytes": 87927
+    },
+    {
+      "path": "datasheets/geogrids/propex/gridpro-bxp11.pdf",
+      "bytes": 56713
+    },
+    {
+      "path": "datasheets/geogrids/propex/gridpro-bxp12.pdf",
+      "bytes": 92066
+    },
+    {
+      "path": "datasheets/geogrids/propex/gridpro-bxp15.pdf",
+      "bytes": 91872
+    },
+    {
+      "path": "datasheets/geogrids/propex/gridpro-bxp20.pdf",
+      "bytes": 91885
+    },
+    {
+      "path": "datasheets/geogrids/propex/gridpro-bxp30.pdf",
+      "bytes": 91743
+    },
+    {
+      "path": "datasheets/geogrids/skaps/bx1100.pdf",
+      "bytes": 118228
+    },
+    {
+      "path": "datasheets/geogrids/skaps/bx1200.pdf",
+      "bytes": 63779
+    },
+    {
+      "path": "datasheets/geogrids/solmax/mirafi-bxg.pdf",
+      "bytes": 213532
+    },
+    {
+      "path": "datasheets/geogrids/solmax/miragrid-10xt.pdf",
+      "bytes": 43640
+    },
+    {
+      "path": "datasheets/geogrids/solmax/miragrid-20xt.pdf",
+      "bytes": 43583
+    },
+    {
+      "path": "datasheets/geogrids/solmax/miragrid-22xt.pdf",
+      "bytes": 43584
+    },
+    {
+      "path": "datasheets/geogrids/solmax/miragrid-24xt.pdf",
+      "bytes": 43597
+    },
+    {
+      "path": "datasheets/geogrids/solmax/miragrid-2xt.pdf",
+      "bytes": 44640
+    },
+    {
+      "path": "datasheets/geogrids/solmax/miragrid-3xt.pdf",
+      "bytes": 43588
+    },
+    {
+      "path": "datasheets/geogrids/solmax/miragrid-5xt.pdf",
+      "bytes": 43592
+    },
+    {
+      "path": "datasheets/geogrids/solmax/miragrid-7xt.pdf",
+      "bytes": 43628
+    },
+    {
+      "path": "datasheets/geogrids/solmax/miragrid-8xt.pdf",
+      "bytes": 43574
+    },
+    {
+      "path": "datasheets/geogrids/solmax/miragrid-gx-biaxial.pdf",
+      "bytes": 47391
+    },
+    {
+      "path": "datasheets/geogrids/srw/series-10.pdf",
+      "bytes": 72895
+    },
+    {
+      "path": "datasheets/geogrids/srw/series-11.pdf",
+      "bytes": 63702
+    },
+    {
+      "path": "datasheets/geogrids/srw/series-3.pdf",
+      "bytes": 94983
+    },
+    {
+      "path": "datasheets/geogrids/srw/series-5.pdf",
+      "bytes": 88963
+    },
+    {
+      "path": "datasheets/geogrids/srw/series-7.pdf",
+      "bytes": 72440
+    },
+    {
+      "path": "datasheets/geogrids/srw/series-8.pdf",
+      "bytes": 73215
+    },
+    {
+      "path": "datasheets/geogrids/srw/series-9.pdf",
+      "bytes": 100934
+    },
+    {
+      "path": "datasheets/geogrids/srw/universal.pdf",
+      "bytes": 71824
+    },
+    {
+      "path": "datasheets/geogrids/strata/sgb-grid.pdf",
+      "bytes": 57764
+    },
+    {
+      "path": "datasheets/geogrids/strata/sgv-40-40.pdf",
+      "bytes": 54165
+    },
+    {
+      "path": "datasheets/geogrids/strata/stratabase-sb10.pdf",
+      "bytes": 45651
+    },
+    {
+      "path": "datasheets/geogrids/strata/stratabase-sb11.pdf",
+      "bytes": 46534
+    },
+    {
+      "path": "datasheets/geogrids/strata/stratabase-sb12.pdf",
+      "bytes": 46219
+    },
+    {
+      "path": "datasheets/geogrids/strata/stratabase-sb30.pdf",
+      "bytes": 46387
+    },
+    {
+      "path": "datasheets/geogrids/strata/stratabase-sb40.pdf",
+      "bytes": 46171
+    },
+    {
+      "path": "datasheets/geogrids/strata/stratagrid-legacy-line.pdf",
+      "bytes": 78685
+    },
+    {
+      "path": "datasheets/geogrids/strata/stratagrid-sgu-series.pdf",
+      "bytes": 155688
+    },
+    {
+      "path": "datasheets/geogrids/syntec/sbx-11.pdf",
+      "bytes": 76179
+    },
+    {
+      "path": "datasheets/geogrids/syntec/sbx-12.pdf",
+      "bytes": 76255
+    },
+    {
+      "path": "datasheets/geogrids/syntec/sbx-13.pdf",
+      "bytes": 76062
+    },
+    {
+      "path": "datasheets/geogrids/syntec/sbx-15.pdf",
+      "bytes": 76025
+    },
+    {
+      "path": "datasheets/geogrids/syntec/sbx-41.pdf",
+      "bytes": 76138
+    },
+    {
+      "path": "datasheets/geogrids/syntec/sbx-42.pdf",
+      "bytes": 76152
+    },
+    {
+      "path": "datasheets/geogrids/ten-cate-nicolon/basxgrid-2003.pdf",
+      "bytes": 460151
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-170.pdf",
+      "bytes": 113908
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-170l.pdf",
+      "bytes": 113939
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-170ll.pdf",
+      "bytes": 113961
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-190.pdf",
+      "bytes": 114722
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-202.pdf",
+      "bytes": 114367
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-220.pdf",
+      "bytes": 141746
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-225.pdf",
+      "bytes": 114931
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-302.pdf",
+      "bytes": 114550
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-330.pdf",
+      "bytes": 114306
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-370.pdf",
+      "bytes": 115702
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-440.pdf",
+      "bytes": 114362
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-hm-2.pdf",
+      "bytes": 50532
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-hm-3.pdf",
+      "bytes": 50660
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-hm-3l.pdf",
+      "bytes": 31748
+    },
+    {
+      "path": "datasheets/geogrids/tenax/lbo-hm-4.pdf",
+      "bytes": 44980
+    },
+    {
+      "path": "datasheets/geogrids/tenax/tt-120.pdf",
+      "bytes": 108987
+    },
+    {
+      "path": "datasheets/geogrids/tenax/tt-150.pdf",
+      "bytes": 107794
+    },
+    {
+      "path": "datasheets/geogrids/tenax/tt-160.pdf",
+      "bytes": 301995
+    },
+    {
+      "path": "datasheets/geogrids/tenax/tt-45.pdf",
+      "bytes": 105830
+    },
+    {
+      "path": "datasheets/geogrids/tenax/tt-60.pdf",
+      "bytes": 109380
+    },
+    {
+      "path": "datasheets/geogrids/tenax/tt-90.pdf",
+      "bytes": 109326
+    },
+    {
+      "path": "datasheets/geogrids/tensar/bx1100.pdf",
+      "bytes": 58363
+    },
+    {
+      "path": "datasheets/geogrids/tensar/bx1120.pdf",
+      "bytes": 63931
+    },
+    {
+      "path": "datasheets/geogrids/tensar/bx1200.pdf",
+      "bytes": 51388
+    },
+    {
+      "path": "datasheets/geogrids/tensar/bx1300.pdf",
+      "bytes": 51455
+    },
+    {
+      "path": "datasheets/geogrids/tensar/bx1500.pdf",
+      "bytes": 51405
+    },
+    {
+      "path": "datasheets/geogrids/tensar/bx3326.pdf",
+      "bytes": 62565
+    },
+    {
+      "path": "datasheets/geogrids/tensar/bxsq100.pdf",
+      "bytes": 62801
+    },
+    {
+      "path": "datasheets/geogrids/tensar/re500-spec-10c.pdf",
+      "bytes": 101968
+    },
+    {
+      "path": "datasheets/geogrids/tensar/sq1515.pdf",
+      "bytes": 44922
+    },
+    {
+      "path": "datasheets/geogrids/tensar/sq2020.pdf",
+      "bytes": 51361
+    },
+    {
+      "path": "datasheets/geogrids/tensar/sq2525.pdf",
+      "bytes": 51377
+    },
+    {
+      "path": "datasheets/geogrids/tensar/sq3030.pdf",
+      "bytes": 51416
+    },
+    {
+      "path": "datasheets/geogrids/tensar/sr-dibt-2004.pdf",
+      "bytes": 60651
+    },
+    {
+      "path": "datasheets/geogrids/tensar/ss.pdf",
+      "bytes": 82684
+    },
+    {
+      "path": "datasheets/geogrids/tensar/ss2.pdf",
+      "bytes": 193858
+    },
+    {
+      "path": "datasheets/geogrids/tensar/tgsg2020.pdf",
+      "bytes": 72018
+    },
+    {
+      "path": "datasheets/geogrids/tensar/tgsg3030.pdf",
+      "bytes": 71961
+    },
+    {
+      "path": "datasheets/geogrids/tensar/tgsg4040.pdf",
+      "bytes": 71220
+    },
+    {
+      "path": "datasheets/geogrids/tensar/triax-tx120.pdf",
+      "bytes": 78045
+    },
+    {
+      "path": "datasheets/geogrids/tensar/triax-tx140.pdf",
+      "bytes": 83730
+    },
+    {
+      "path": "datasheets/geogrids/tensar/triax-tx150.pdf",
+      "bytes": 130680
+    },
+    {
+      "path": "datasheets/geogrids/tensar/triax-tx160.pdf",
+      "bytes": 131476
+    },
+    {
+      "path": "datasheets/geogrids/tensar/triax-tx170.pdf",
+      "bytes": 136084
+    },
+    {
+      "path": "datasheets/geogrids/tensar/triax-tx190l.pdf",
+      "bytes": 139242
+    },
+    {
+      "path": "datasheets/geogrids/tensar/triax-tx8.pdf",
+      "bytes": 73278
+    },
+    {
+      "path": "datasheets/geogrids/tensar/ux-legacy-2012.pdf",
+      "bytes": 531405
+    },
+    {
+      "path": "datasheets/geogrids/tensar/ux1100mse.pdf",
+      "bytes": 59204
+    },
+    {
+      "path": "datasheets/geogrids/tensar/ux1400mse.pdf",
+      "bytes": 59457
+    },
+    {
+      "path": "datasheets/geogrids/tensar/ux1500mse.pdf",
+      "bytes": 59442
+    },
+    {
+      "path": "datasheets/geogrids/tensar/ux1600mse.pdf",
+      "bytes": 59576
+    },
+    {
+      "path": "datasheets/geogrids/tensar/ux1700mse.pdf",
+      "bytes": 59399
+    },
+    {
+      "path": "datasheets/geogrids/tensar/ux1800hs.pdf",
+      "bytes": 155788
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tbx11.pdf",
+      "bytes": 114108
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tbx12.pdf",
+      "bytes": 115772
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tbx1500.pdf",
+      "bytes": 100109
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tbx2000.pdf",
+      "bytes": 97874
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tbx2500.pdf",
+      "bytes": 98332
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tbx3000.pdf",
+      "bytes": 98208
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tgu-100.pdf",
+      "bytes": 77357
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tgu-120.pdf",
+      "bytes": 77590
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tgu-150.pdf",
+      "bytes": 77380
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tgu-180.pdf",
+      "bytes": 77352
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tgu-200.pdf",
+      "bytes": 77604
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tgu-300.pdf",
+      "bytes": 77354
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tgu-40.pdf",
+      "bytes": 77322
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tgu-400.pdf",
+      "bytes": 77363
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tgu-60.pdf",
+      "bytes": 77337
+    },
+    {
+      "path": "datasheets/geogrids/terrafix/tgu-80.pdf",
+      "bytes": 77341
+    },
+    {
+      "path": "datasheets/geogrids/texel/afiter.pdf",
+      "bytes": 162312
+    },
+    {
+      "path": "datasheets/geogrids/texel/bx-s-series.pdf",
+      "bytes": 21143
+    },
+    {
+      "path": "datasheets/geogrids/texel/bx-series.pdf",
+      "bytes": 21737
+    },
+    {
+      "path": "datasheets/geogrids/texel/geoter-f.pdf",
+      "bytes": 1983072
+    },
+    {
+      "path": "datasheets/geogrids/texel/geoter-fn.pdf",
+      "bytes": 1762051
+    },
+    {
+      "path": "datasheets/geogrids/texel/geoter-w.pdf",
+      "bytes": 1042487
+    },
+    {
+      "path": "datasheets/geogrids/texel/notex-c.pdf",
+      "bytes": 1743084
+    },
+    {
+      "path": "datasheets/geogrids/texel/notex-glass.pdf",
+      "bytes": 216726
+    },
+    {
+      "path": "datasheets/geogrids/texel/notex-gx.pdf",
+      "bytes": 1582556
+    },
+    {
+      "path": "datasheets/geogrids/texel/notex-pav.pdf",
+      "bytes": 656954
+    },
+    {
+      "path": "datasheets/geogrids/titan/earth-grid-15.pdf",
+      "bytes": 82564
+    },
+    {
+      "path": "datasheets/geogrids/titan/earth-grid-16.pdf",
+      "bytes": 82835
+    },
+    {
+      "path": "datasheets/geogrids/titan/earth-grid-2.pdf",
+      "bytes": 82059
+    },
+    {
+      "path": "datasheets/geogrids/titan/earth-grid-20.pdf",
+      "bytes": 82831
+    },
+    {
+      "path": "datasheets/geogrids/titan/earth-grid-24.pdf",
+      "bytes": 82867
+    },
+    {
+      "path": "datasheets/geogrids/titan/earth-grid-30.pdf",
+      "bytes": 82849
+    },
+    {
+      "path": "datasheets/geogrids/titan/earth-grid-40.pdf",
+      "bytes": 82802
+    },
+    {
+      "path": "datasheets/geogrids/titan/gladiator-grid-250.pdf",
+      "bytes": 82691
+    },
+    {
+      "path": "datasheets/geogrids/titan/gladiator-grid-350.pdf",
+      "bytes": 82714
+    },
+    {
+      "path": "datasheets/geogrids/titan/gladiator-grid-450.pdf",
+      "bytes": 82703
+    },
+    {
+      "path": "datasheets/geogrids/titan/gladiator-grid-550.pdf",
+      "bytes": 82597
+    },
+    {
+      "path": "datasheets/geogrids/titan/gladiator-grid-550l.pdf",
+      "bytes": 90666
+    },
+    {
+      "path": "datasheets/geogrids/titan/gladiator-grid-650.pdf",
+      "bytes": 82922
+    },
+    {
+      "path": "datasheets/geogrids/titan/mine-shield-grid-rib24.pdf",
+      "bytes": 82540
+    },
+    {
+      "path": "datasheets/geogrids/titan/mine-shield-grid-roof80.pdf",
+      "bytes": 51183
+    },
+    {
+      "path": "datasheets/geogrids/titan/pyramid-grid-100.pdf",
+      "bytes": 53646
+    },
+    {
+      "path": "datasheets/geogrids/titan/pyramid-grid-120.pdf",
+      "bytes": 53734
+    },
+    {
+      "path": "datasheets/geogrids/titan/pyramid-grid-150.pdf",
+      "bytes": 53783
+    },
+    {
+      "path": "datasheets/geogrids/titan/pyramid-grid-200.pdf",
+      "bytes": 53707
+    },
+    {
+      "path": "datasheets/geogrids/titan/pyramid-grid-250.pdf",
+      "bytes": 53991
+    },
+    {
+      "path": "datasheets/geogrids/titan/pyramid-grid-400.pdf",
+      "bytes": 53704
+    },
+    {
+      "path": "datasheets/geogrids/titan/pyramid-grid-50.pdf",
+      "bytes": 53867
+    },
+    {
+      "path": "datasheets/geogrids/titan/pyramid-grid-60.pdf",
+      "bytes": 53894
+    },
+    {
+      "path": "datasheets/geogrids/titan/pyramid-grid-80.pdf",
+      "bytes": 53915
+    },
+    {
+      "path": "datasheets/geogrids/titan/rail-grid-30.pdf",
+      "bytes": 51214
+    },
+    {
+      "path": "datasheets/geogrids/titan/rail-grid-40.pdf",
+      "bytes": 51195
+    },
+    {
+      "path": "datasheets/geogrids/us-fabrics/basegrid-11.pdf",
+      "bytes": 50352
+    },
+    {
+      "path": "datasheets/geogrids/us-fabrics/basegrid-12.pdf",
+      "bytes": 50359
+    },
+    {
+      "path": "datasheets/geogrids/us-fabrics/sgu120.pdf",
+      "bytes": 50599
+    },
+    {
+      "path": "datasheets/geogrids/winfab/wingrid-bx11.pdf",
+      "bytes": 107042
+    },
+    {
+      "path": "datasheets/geogrids/winfab/wingrid-bx12.pdf",
+      "bytes": 107237
+    },
+    {
+      "path": "datasheets/geogrids/winfab/wingrid-ux1800.pdf",
+      "bytes": 99507
+    },
+    {
+      "path": "datasheets/geogrids/winfab/wingrid-ux200.pdf",
+      "bytes": 94322
+    },
+    {
+      "path": "datasheets/geogrids/winfab/wingrid-ux2000.pdf",
+      "bytes": 99306
+    },
+    {
+      "path": "datasheets/geogrids/winfab/wingrid-ux300.pdf",
+      "bytes": 87012
+    },
+    {
+      "path": "datasheets/geogrids/winfab/wingrid-ux3500.pdf",
+      "bytes": 99654
+    },
+    {
+      "path": "datasheets/geogrids/winfab/wingrid-ux500.pdf",
+      "bytes": 94087
+    },
+    {
+      "path": "datasheets/geogrids/winfab/wingrid-ux600.pdf",
+      "bytes": 94168
+    },
+    {
+      "path": "datasheets/geogrids/winfab/wingrid-ux800.pdf",
+      "bytes": 91207
+    },
+    {
+      "path": "datasheets/geogrids/winfab/wingrid-ux900.pdf",
+      "bytes": 97944
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-10.pdf",
+      "bytes": 218686
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-11.pdf",
+      "bytes": 214740
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-12.pdf",
+      "bytes": 244519
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-13.pdf",
+      "bytes": 219036
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-14.pdf",
+      "bytes": 218609
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-15.pdf",
+      "bytes": 245422
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-17.pdf",
+      "bytes": 245856
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-175.pdf",
+      "bytes": 246226
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-18.pdf",
+      "bytes": 238179
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-21.pdf",
+      "bytes": 239246
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-23.pdf",
+      "bytes": 239039
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-25.pdf",
+      "bytes": 239074
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-30.pdf",
+      "bytes": 239155
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-35.pdf",
+      "bytes": 238869
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-40.pdf",
+      "bytes": 237209
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-46.pdf",
+      "bytes": 238903
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-58.pdf",
+      "bytes": 238895
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-69.pdf",
+      "bytes": 239541
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-70.pdf",
+      "bytes": 235623
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-80.pdf",
+      "bytes": 235764
+    },
+    {
+      "path": "datasheets/geotexan/geotesan-nt-85.pdf",
+      "bytes": 234977
+    },
+    {
+      "path": "datasheets/hanes/ep-12.pdf",
+      "bytes": 55664
+    },
+    {
+      "path": "datasheets/hanes/ep-300.pdf",
+      "bytes": 55637
+    },
+    {
+      "path": "datasheets/hanes/ep-404.pdf",
+      "bytes": 55647
+    },
+    {
+      "path": "datasheets/hanes/ep-43.pdf",
+      "bytes": 55660
+    },
+    {
+      "path": "datasheets/hanes/ep-500.pdf",
+      "bytes": 55633
+    },
+    {
+      "path": "datasheets/hanes/ep.pdf",
+      "bytes": 55646
+    },
+    {
+      "path": "datasheets/hanes/ge110.pdf",
+      "bytes": 56527
+    },
+    {
+      "path": "datasheets/hanes/ge112.pdf",
+      "bytes": 56513
+    },
+    {
+      "path": "datasheets/hanes/ge116.pdf",
+      "bytes": 56519
+    },
+    {
+      "path": "datasheets/hanes/gs-180.pdf",
+      "bytes": 55428
+    },
+    {
+      "path": "datasheets/hanes/gs-250.pdf",
+      "bytes": 55436
+    },
+    {
+      "path": "datasheets/hanes/gs-270.pdf",
+      "bytes": 55436
+    },
+    {
+      "path": "datasheets/hanes/gs.pdf",
+      "bytes": 55432
+    },
+    {
+      "path": "datasheets/hanes/hd.pdf",
+      "bytes": 55429
+    },
+    {
+      "path": "datasheets/hanes/hpg-16.pdf",
+      "bytes": 56008
+    },
+    {
+      "path": "datasheets/hanes/hpg-27.pdf",
+      "bytes": 55841
+    },
+    {
+      "path": "datasheets/hanes/hpg-37.pdf",
+      "bytes": 55850
+    },
+    {
+      "path": "datasheets/hanes/hpg-57.pdf",
+      "bytes": 55833
+    },
+    {
+      "path": "datasheets/hanes/hpg-77.pdf",
+      "bytes": 55856
+    },
+    {
+      "path": "datasheets/hanes/hpg-hm28.pdf",
+      "bytes": 60155
+    },
+    {
+      "path": "datasheets/hanes/hpg-hm38.pdf",
+      "bytes": 60192
+    },
+    {
+      "path": "datasheets/hanes/hpg-hm58.pdf",
+      "bytes": 60189
+    },
+    {
+      "path": "datasheets/hanes/n03.pdf",
+      "bytes": 55622
+    },
+    {
+      "path": "datasheets/hanes/n04-5.pdf",
+      "bytes": 55445
+    },
+    {
+      "path": "datasheets/hanes/n04.pdf",
+      "bytes": 55629
+    },
+    {
+      "path": "datasheets/hanes/n04e.pdf",
+      "bytes": 56093
+    },
+    {
+      "path": "datasheets/hanes/n05.pdf",
+      "bytes": 55629
+    },
+    {
+      "path": "datasheets/hanes/n06.pdf",
+      "bytes": 55637
+    },
+    {
+      "path": "datasheets/hanes/n06e.pdf",
+      "bytes": 56115
+    },
+    {
+      "path": "datasheets/hanes/n07.pdf",
+      "bytes": 55621
+    },
+    {
+      "path": "datasheets/hanes/n08.pdf",
+      "bytes": 55648
+    },
+    {
+      "path": "datasheets/hanes/n08e.pdf",
+      "bytes": 56193
+    },
+    {
+      "path": "datasheets/hanes/n10.pdf",
+      "bytes": 55648
+    },
+    {
+      "path": "datasheets/hanes/n10e.pdf",
+      "bytes": 56089
+    },
+    {
+      "path": "datasheets/hanes/n12.pdf",
+      "bytes": 55656
+    },
+    {
+      "path": "datasheets/hanes/n12e.pdf",
+      "bytes": 56199
+    },
+    {
+      "path": "datasheets/hanes/n14e-bond-breaker.pdf",
+      "bytes": 55817
+    },
+    {
+      "path": "datasheets/hanes/n14e.pdf",
+      "bytes": 56161
+    },
+    {
+      "path": "datasheets/hanes/n16-bond-breaker.pdf",
+      "bytes": 55815
+    },
+    {
+      "path": "datasheets/hanes/n16.pdf",
+      "bytes": 55646
+    },
+    {
+      "path": "datasheets/hanes/n16e.pdf",
+      "bytes": 56190
+    },
+    {
+      "path": "datasheets/hanes/ol-hd.pdf",
+      "bytes": 56116
+    },
+    {
+      "path": "datasheets/hanes/ol-i.pdf",
+      "bytes": 56117
+    },
+    {
+      "path": "datasheets/hanes/ol.pdf",
+      "bytes": 56102
+    },
+    {
+      "path": "datasheets/hanes/sd.pdf",
+      "bytes": 55451
+    },
+    {
+      "path": "datasheets/layfield/monofilament-geotextiles-apr2023.pdf",
+      "bytes": 96054
+    },
+    {
+      "path": "datasheets/layfield/nonwoven-environmental-grade-apr2023.pdf",
+      "bytes": 104648
+    },
+    {
+      "path": "datasheets/layfield/nonwoven-geotextiles-apr2023.pdf",
+      "bytes": 92833
+    },
+    {
+      "path": "datasheets/layfield/nonwoven-geotextiles-mar2026.pdf",
+      "bytes": 116122
+    },
+    {
+      "path": "datasheets/layfield/woven-geotextiles-apr2023.pdf",
+      "bytes": 86396
+    },
+    {
+      "path": "datasheets/legacy/amoco/propex-2130-2004.pdf",
+      "bytes": 95707
+    },
+    {
+      "path": "datasheets/legacy/amoco/propex-nonwoven-2004.pdf",
+      "bytes": 83019
+    },
+    {
+      "path": "datasheets/legacy/amoco/propex-woven-2004.pdf",
+      "bytes": 84359
+    },
+    {
+      "path": "datasheets/legacy/belton/beltech-180-2013.pdf",
+      "bytes": 35134
+    },
+    {
+      "path": "datasheets/legacy/belton/beltech-1935-2014.pdf",
+      "bytes": 34372
+    },
+    {
+      "path": "datasheets/legacy/belton/beltech-250-2014.pdf",
+      "bytes": 34918
+    },
+    {
+      "path": "datasheets/legacy/belton/beltech-2x2-hf-2017.pdf",
+      "bytes": 35077
+    },
+    {
+      "path": "datasheets/legacy/belton/beltech-4x2.5-2014.pdf",
+      "bytes": 33867
+    },
+    {
+      "path": "datasheets/legacy/belton/beltech-4x4-2014.pdf",
+      "bytes": 33085
+    },
+    {
+      "path": "datasheets/legacy/belton/beltech-4x4-hf-2017.pdf",
+      "bytes": 34567
+    },
+    {
+      "path": "datasheets/legacy/belton/beltech-4x6-2159-2018.pdf",
+      "bytes": 35152
+    },
+    {
+      "path": "datasheets/legacy/belton/beltech-940-2014.pdf",
+      "bytes": 34055
+    },
+    {
+      "path": "datasheets/legacy/belton/beltech-941-2011.pdf",
+      "bytes": 34334
+    },
+    {
+      "path": "datasheets/legacy/belton/geocoir-900-2011.pdf",
+      "bytes": 31337
+    },
+    {
+      "path": "datasheets/legacy/belton/style-1104-2012.pdf",
+      "bytes": 33336
+    },
+    {
+      "path": "datasheets/legacy/belton/style-1696-2019.pdf",
+      "bytes": 35251
+    },
+    {
+      "path": "datasheets/legacy/belton/style-3884-2016.pdf",
+      "bytes": 33774
+    },
+    {
+      "path": "datasheets/legacy/belton/style-779-2011.pdf",
+      "bytes": 33129
+    },
+    {
+      "path": "datasheets/legacy/belton/style-876-2014.pdf",
+      "bytes": 34785
+    },
+    {
+      "path": "datasheets/legacy/belton/style-884-2016.pdf",
+      "bytes": 33782
+    },
+    {
+      "path": "datasheets/legacy/dalco/dalco-1031.pdf",
+      "bytes": 158275
+    },
+    {
+      "path": "datasheets/legacy/dalco/dalco-1035.pdf",
+      "bytes": 158239
+    },
+    {
+      "path": "datasheets/legacy/dalco/dalco-1040.pdf",
+      "bytes": 157846
+    },
+    {
+      "path": "datasheets/legacy/dalco/dalco-1045.pdf",
+      "bytes": 81899
+    },
+    {
+      "path": "datasheets/legacy/dalco/dalco-1060.pdf",
+      "bytes": 75950
+    },
+    {
+      "path": "datasheets/legacy/dalco/dalco-1070.pdf",
+      "bytes": 158475
+    },
+    {
+      "path": "datasheets/legacy/dalco/dalco-1080.pdf",
+      "bytes": 158419
+    },
+    {
+      "path": "datasheets/legacy/dalco/dalco-1100.pdf",
+      "bytes": 158035
+    },
+    {
+      "path": "datasheets/legacy/dalco/dalco-1101.pdf",
+      "bytes": 61621
+    },
+    {
+      "path": "datasheets/legacy/dalco/dalco-1120.pdf",
+      "bytes": 158044
+    },
+    {
+      "path": "datasheets/legacy/dalco/dalco-1160.pdf",
+      "bytes": 158072
+    },
+    {
+      "path": "datasheets/legacy/fiberweb/minipak-2012.pdf",
+      "bytes": 41886
+    },
+    {
+      "path": "datasheets/legacy/gse/gse-ce-nonwoven-2010.pdf",
+      "bytes": 93183
+    },
+    {
+      "path": "datasheets/legacy/gse/gse-nw-nonwoven-2017.pdf",
+      "bytes": 135506
+    },
+    {
+      "path": "datasheets/legacy/hoechst-celanese/trevira-spunbond-1988.pdf",
+      "bytes": 2045379
+    },
+    {
+      "path": "datasheets/legacy/phillips/supac-1984-excerpt.pdf",
+      "bytes": 126011
+    },
+    {
+      "path": "datasheets/legacy/ten-cate-nicolon/geolon-hp-2003.pdf",
+      "bytes": 131622
+    },
+    {
+      "path": "datasheets/legacy/ten-cate-nicolon/mirafi-x-series-2003.pdf",
+      "bytes": 159617
+    },
+    {
+      "path": "datasheets/maccaferri/mactex-c2.pdf",
+      "bytes": 122369
+    },
+    {
+      "path": "datasheets/maccaferri/mactex-h-series.pdf",
+      "bytes": 110091
+    },
+    {
+      "path": "datasheets/maccaferri/mactex-h5000.pdf",
+      "bytes": 116123
+    },
+    {
+      "path": "datasheets/maccaferri/mactex-ht.pdf",
+      "bytes": 125214
+    },
+    {
+      "path": "datasheets/maccaferri/mactex-mxw13.pdf",
+      "bytes": 22922
+    },
+    {
+      "path": "datasheets/maccaferri/mactex-n-series.pdf",
+      "bytes": 100054
+    },
+    {
+      "path": "datasheets/maccaferri/mactex-w1-022s.pdf",
+      "bytes": 118237
+    },
+    {
+      "path": "datasheets/maccaferri/mactex-w1-025s.pdf",
+      "bytes": 118046
+    },
+    {
+      "path": "datasheets/maccaferri/mactex-w1-045s.pdf",
+      "bytes": 117955
+    },
+    {
+      "path": "datasheets/maccaferri/mactex-w1-065s.pdf",
+      "bytes": 112600
+    },
+    {
+      "path": "datasheets/maccaferri/mactex-w2-10s.pdf",
+      "bytes": 135745
+    },
+    {
+      "path": "datasheets/maccaferri/mactex-w2-15s.pdf",
+      "bytes": 135761
+    },
+    {
+      "path": "datasheets/maccaferri/mactex-w2-series.pdf",
+      "bytes": 1115561
+    },
+    {
+      "path": "datasheets/maccaferri/synteen-sc-high-strength-fabrics.pdf",
+      "bytes": 363076
+    },
+    {
+      "path": "datasheets/maccaferri/synteen-sc14k.pdf",
+      "bytes": 80736
+    },
+    {
+      "path": "datasheets/maccaferri/synteen-sc20k.pdf",
+      "bytes": 80986
+    },
+    {
+      "path": "datasheets/maccaferri/synteen-sc30k.pdf",
+      "bytes": 131137
+    },
+    {
+      "path": "datasheets/maccaferri/synteen-sc41k.pdf",
+      "bytes": 80754
+    },
+    {
+      "path": "datasheets/maccaferri/synteen-sc46k.pdf",
+      "bytes": 80900
+    },
+    {
+      "path": "datasheets/maccaferri/synteen-sc52k.pdf",
+      "bytes": 81076
+    },
+    {
+      "path": "datasheets/maccaferri/synteen-sc62k.pdf",
+      "bytes": 131250
+    },
+    {
+      "path": "datasheets/maccaferri/synteen-sc68k.pdf",
+      "bytes": 81008
+    },
+    {
+      "path": "datasheets/maccaferri/synteen-sc7200.pdf",
+      "bytes": 80792
+    },
+    {
+      "path": "datasheets/maccaferri/synteen-sc9600.pdf",
+      "bytes": 80761
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-1100n.pdf",
+      "bytes": 43229
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-1100nc.pdf",
+      "bytes": 52306
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-1100npa.pdf",
+      "bytes": 43325
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-1120n.pdf",
+      "bytes": 43272
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-1160n.pdf",
+      "bytes": 43396
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-1200npa.pdf",
+      "bytes": 43483
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-140n.pdf",
+      "bytes": 43954
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-140nc.pdf",
+      "bytes": 43339
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-140nl.pdf",
+      "bytes": 43383
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-140nlo.pdf",
+      "bytes": 47286
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-160n.pdf",
+      "bytes": 43560
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-170n.pdf",
+      "bytes": 43345
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-180n.pdf",
+      "bytes": 43822
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-180nc.pdf",
+      "bytes": 51739
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-500x.pdf",
+      "bytes": 86851
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-550x.pdf",
+      "bytes": 38920
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-600x.pdf",
+      "bytes": 37898
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-650x.pdf",
+      "bytes": 40983
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-830x.pdf",
+      "bytes": 41789
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-850x.pdf",
+      "bytes": 42377
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-cr220.pdf",
+      "bytes": 57020
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-cr330.pdf",
+      "bytes": 51591
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-cr440.pdf",
+      "bytes": 51730
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-e1000.pdf",
+      "bytes": 53707
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-e1200.pdf",
+      "bytes": 55800
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-e1600.pdf",
+      "bytes": 53731
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-e800.pdf",
+      "bytes": 53663
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-hp270.pdf",
+      "bytes": 57308
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-hp370.pdf",
+      "bytes": 55644
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-hp570.pdf",
+      "bytes": 55565
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-hp665.pdf",
+      "bytes": 52493
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-hp770.pdf",
+      "bytes": 53631
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-hp770pet.pdf",
+      "bytes": 53012
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-rs280i.pdf",
+      "bytes": 449072
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-rs380i.pdf",
+      "bytes": 134322
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-rs580i.pdf",
+      "bytes": 134331
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-s-series.pdf",
+      "bytes": 47634
+    },
+    {
+      "path": "datasheets/mirafi/mirafi-s2000.pdf",
+      "bytes": 61883
+    },
+    {
+      "path": "datasheets/nilex/nilex-1198.pdf",
+      "bytes": 28550
+    },
+    {
+      "path": "datasheets/nilex/nilex-1199.pdf",
+      "bytes": 28797
+    },
+    {
+      "path": "datasheets/nilex/nilex-2002.pdf",
+      "bytes": 443389
+    },
+    {
+      "path": "datasheets/nilex/nilex-2004.pdf",
+      "bytes": 78456
+    },
+    {
+      "path": "datasheets/nilex/nilex-2006.pdf",
+      "bytes": 49613
+    },
+    {
+      "path": "datasheets/nilex/nilex-2016.pdf",
+      "bytes": 71793
+    },
+    {
+      "path": "datasheets/nilex/nilex-2019.pdf",
+      "bytes": 71727
+    },
+    {
+      "path": "datasheets/nilex/nilex-2044hf.pdf",
+      "bytes": 96545
+    },
+    {
+      "path": "datasheets/nilex/nilex-270hp.pdf",
+      "bytes": 93768
+    },
+    {
+      "path": "datasheets/nilex/nilex-300htm.pdf",
+      "bytes": 80079
+    },
+    {
+      "path": "datasheets/nilex/nilex-370hp.pdf",
+      "bytes": 88429
+    },
+    {
+      "path": "datasheets/nilex/nilex-400htm.pdf",
+      "bytes": 50902
+    },
+    {
+      "path": "datasheets/nilex/nilex-4504.pdf",
+      "bytes": 360081
+    },
+    {
+      "path": "datasheets/nilex/nilex-4506e.pdf",
+      "bytes": 29118
+    },
+    {
+      "path": "datasheets/nilex/nilex-4508e.pdf",
+      "bytes": 42553
+    },
+    {
+      "path": "datasheets/nilex/nilex-4510.pdf",
+      "bytes": 28654
+    },
+    {
+      "path": "datasheets/nilex/nilex-4510e.pdf",
+      "bytes": 30181
+    },
+    {
+      "path": "datasheets/nilex/nilex-4512.pdf",
+      "bytes": 28309
+    },
+    {
+      "path": "datasheets/nilex/nilex-4512e.pdf",
+      "bytes": 41799
+    },
+    {
+      "path": "datasheets/nilex/nilex-4516.pdf",
+      "bytes": 29031
+    },
+    {
+      "path": "datasheets/nilex/nilex-4516e.pdf",
+      "bytes": 30640
+    },
+    {
+      "path": "datasheets/nilex/nilex-4535.pdf",
+      "bytes": 28020
+    },
+    {
+      "path": "datasheets/nilex/nilex-4545.pdf",
+      "bytes": 29796
+    },
+    {
+      "path": "datasheets/nilex/nilex-4546.pdf",
+      "bytes": 28356
+    },
+    {
+      "path": "datasheets/nilex/nilex-4547.pdf",
+      "bytes": 28382
+    },
+    {
+      "path": "datasheets/nilex/nilex-4551.pdf",
+      "bytes": 29494
+    },
+    {
+      "path": "datasheets/nilex/nilex-4552.pdf",
+      "bytes": 29117
+    },
+    {
+      "path": "datasheets/nilex/nilex-4553.pdf",
+      "bytes": 37661
+    },
+    {
+      "path": "datasheets/nilex/nilex-600htm.pdf",
+      "bytes": 50588
+    },
+    {
+      "path": "datasheets/nilex/nilex-770hp.pdf",
+      "bytes": 50832
+    },
+    {
+      "path": "datasheets/nilex/nilex-770htm.pdf",
+      "bytes": 51418
+    },
+    {
+      "path": "datasheets/nilex/nilex-landscape-fabric.pdf",
+      "bytes": 52338
+    },
+    {
+      "path": "datasheets/nilex/nilex-nw100.pdf",
+      "bytes": 49877
+    },
+    {
+      "path": "datasheets/nilex/nilex-nw120.pdf",
+      "bytes": 50201
+    },
+    {
+      "path": "datasheets/nilex/nilex-nw160.pdf",
+      "bytes": 50081
+    },
+    {
+      "path": "datasheets/nilex/nilex-nw30.pdf",
+      "bytes": 49910
+    },
+    {
+      "path": "datasheets/nilex/nilex-nw31.pdf",
+      "bytes": 49809
+    },
+    {
+      "path": "datasheets/nilex/nilex-nw35.pdf",
+      "bytes": 50137
+    },
+    {
+      "path": "datasheets/nilex/nilex-nw40.pdf",
+      "bytes": 50014
+    },
+    {
+      "path": "datasheets/nilex/nilex-nw45.pdf",
+      "bytes": 50086
+    },
+    {
+      "path": "datasheets/nilex/nilex-nw60.pdf",
+      "bytes": 49994
+    },
+    {
+      "path": "datasheets/nilex/nilex-nw70.pdf",
+      "bytes": 49964
+    },
+    {
+      "path": "datasheets/nilex/nilex-nw80.pdf",
+      "bytes": 50183
+    },
+    {
+      "path": "datasheets/nilex/nilex-w200.pdf",
+      "bytes": 49347
+    },
+    {
+      "path": "datasheets/nilex/nilex-w300.pdf",
+      "bytes": 49102
+    },
+    {
+      "path": "datasheets/nonwoven/huesker/basetrac-nonwoven-bs-12-k3.pdf",
+      "bytes": 74259
+    },
+    {
+      "path": "datasheets/nonwoven/huesker/basetrac-nonwoven-bs-15-k3.pdf",
+      "bytes": 74272
+    },
+    {
+      "path": "datasheets/nonwoven/huesker/basetrac-nonwoven-bs-20-k4.pdf",
+      "bytes": 74278
+    },
+    {
+      "path": "datasheets/nonwoven/huesker/basetrac-nonwoven-bs-25-k5.pdf",
+      "bytes": 74204
+    },
+    {
+      "path": "datasheets/nonwoven/huesker/hate-drain-was-7.pdf",
+      "bytes": 55286
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-green-120g1-grk-5.pdf",
+      "bytes": 34230
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-green-30g1-grk-2.pdf",
+      "bytes": 34253
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-green-40g1-grk-3.pdf",
+      "bytes": 34178
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-green-60g1-grk-4.pdf",
+      "bytes": 34147
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-green-90g1-grk-5.pdf",
+      "bytes": 34194
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-h-501.pdf",
+      "bytes": 35376
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-h-751.pdf",
+      "bytes": 35392
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-hb-501.pdf",
+      "bytes": 35884
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-hb-751.pdf",
+      "bytes": 36381
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-ht-3.pdf",
+      "bytes": 33881
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-ht-5.pdf",
+      "bytes": 33854
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-ht-6.pdf",
+      "bytes": 33858
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-ht-7.pdf",
+      "bytes": 33804
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-mr-181-c.pdf",
+      "bytes": 35035
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-mr-181.pdf",
+      "bytes": 34864
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-mr-231-c.pdf",
+      "bytes": 35183
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-mr-231.pdf",
+      "bytes": 35035
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-mr-281-c.pdf",
+      "bytes": 35241
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-mr-281.pdf",
+      "bytes": 35062
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-mr-401-c.pdf",
+      "bytes": 35066
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-mr-401.pdf",
+      "bytes": 34885
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-r-1201.pdf",
+      "bytes": 33305
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-r-2001.pdf",
+      "bytes": 33298
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-r-401-c.pdf",
+      "bytes": 34512
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-r-401.pdf",
+      "bytes": 34423
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-r-501.pdf",
+      "bytes": 33896
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-r-601.pdf",
+      "bytes": 34325
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-r-801.pdf",
+      "bytes": 34509
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-soft-rock-grand-rs-1201-a.pdf",
+      "bytes": 38504
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-soft-rock-grand-rs-1601.pdf",
+      "bytes": 38722
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-soft-rock-r-601.pdf",
+      "bytes": 37363
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-soft-rock-rs-1201.pdf",
+      "bytes": 37808
+    },
+    {
+      "path": "datasheets/nonwoven/naue/naue-secutex-soft-rock-rs-801-a.pdf",
+      "bytes": 37913
+    },
+    {
+      "path": "datasheets/nonwoven/texel/compostex.pdf",
+      "bytes": 19296
+    },
+    {
+      "path": "datasheets/nonwoven/texel/geopure.pdf",
+      "bytes": 19267
+    },
+    {
+      "path": "datasheets/nonwoven/texel/serie-76-900.pdf",
+      "bytes": 30596
+    },
+    {
+      "path": "datasheets/nonwoven/texel/serie-c.pdf",
+      "bytes": 28189
+    },
+    {
+      "path": "datasheets/nonwoven/texel/serie-e.pdf",
+      "bytes": 33897
+    },
+    {
+      "path": "datasheets/nonwoven/texel/serie-f-filtex.pdf",
+      "bytes": 27983
+    },
+    {
+      "path": "datasheets/polyfelt/polyfelt-ts.pdf",
+      "bytes": 44444
+    },
+    {
+      "path": "datasheets/propex/geotex-1001.pdf",
+      "bytes": 65851
+    },
+    {
+      "path": "datasheets/propex/geotex-102f.pdf",
+      "bytes": 66264
+    },
+    {
+      "path": "datasheets/propex/geotex-104f.pdf",
+      "bytes": 91771
+    },
+    {
+      "path": "datasheets/propex/geotex-1071.pdf",
+      "bytes": 66358
+    },
+    {
+      "path": "datasheets/propex/geotex-1101.pdf",
+      "bytes": 47358
+    },
+    {
+      "path": "datasheets/propex/geotex-111f.pdf",
+      "bytes": 66247
+    },
+    {
+      "path": "datasheets/propex/geotex-117f.pdf",
+      "bytes": 66138
+    },
+    {
+      "path": "datasheets/propex/geotex-1201.pdf",
+      "bytes": 65868
+    },
+    {
+      "path": "datasheets/propex/geotex-1291.pdf",
+      "bytes": 64138
+    },
+    {
+      "path": "datasheets/propex/geotex-135st.pdf",
+      "bytes": 66348
+    },
+    {
+      "path": "datasheets/propex/geotex-1601.pdf",
+      "bytes": 65072
+    },
+    {
+      "path": "datasheets/propex/geotex-1701.pdf",
+      "bytes": 66248
+    },
+    {
+      "path": "datasheets/propex/geotex-200st.pdf",
+      "bytes": 82150
+    },
+    {
+      "path": "datasheets/propex/geotex-2130.pdf",
+      "bytes": 65974
+    },
+    {
+      "path": "datasheets/propex/geotex-250st.pdf",
+      "bytes": 93499
+    },
+    {
+      "path": "datasheets/propex/geotex-2x2hf.pdf",
+      "bytes": 84816
+    },
+    {
+      "path": "datasheets/propex/geotex-311.pdf",
+      "bytes": 83462
+    },
+    {
+      "path": "datasheets/propex/geotex-315st.pdf",
+      "bytes": 93628
+    },
+    {
+      "path": "datasheets/propex/geotex-351.pdf",
+      "bytes": 96917
+    },
+    {
+      "path": "datasheets/propex/geotex-3x3hf.pdf",
+      "bytes": 65545
+    },
+    {
+      "path": "datasheets/propex/geotex-3x3uf.pdf",
+      "bytes": 60230
+    },
+    {
+      "path": "datasheets/propex/geotex-401.pdf",
+      "bytes": 96861
+    },
+    {
+      "path": "datasheets/propex/geotex-451.pdf",
+      "bytes": 66303
+    },
+    {
+      "path": "datasheets/propex/geotex-4x4hf.pdf",
+      "bytes": 65582
+    },
+    {
+      "path": "datasheets/propex/geotex-4x6.pdf",
+      "bytes": 255437
+    },
+    {
+      "path": "datasheets/propex/geotex-501.pdf",
+      "bytes": 65928
+    },
+    {
+      "path": "datasheets/propex/geotex-601.pdf",
+      "bytes": 92866
+    },
+    {
+      "path": "datasheets/propex/geotex-651.pdf",
+      "bytes": 66222
+    },
+    {
+      "path": "datasheets/propex/geotex-701.pdf",
+      "bytes": 65955
+    },
+    {
+      "path": "datasheets/propex/geotex-801.pdf",
+      "bytes": 103570
+    },
+    {
+      "path": "datasheets/propex/geotex-861.pdf",
+      "bytes": 67892
+    },
+    {
+      "path": "datasheets/propex/petromat-4597.pdf",
+      "bytes": 71822
+    },
+    {
+      "path": "datasheets/propex/petromat-4598.pdf",
+      "bytes": 79630
+    },
+    {
+      "path": "datasheets/propex/petromat-4599.pdf",
+      "bytes": 69310
+    },
+    {
+      "path": "datasheets/propex/reflectex-1341.pdf",
+      "bytes": 71478
+    },
+    {
+      "path": "datasheets/propex/reflectex-1541.pdf",
+      "bytes": 72124
+    },
+    {
+      "path": "datasheets/skaps/gc-130.pdf",
+      "bytes": 169993
+    },
+    {
+      "path": "datasheets/skaps/gc-140.pdf",
+      "bytes": 162719
+    },
+    {
+      "path": "datasheets/skaps/gc-150.pdf",
+      "bytes": 170362
+    },
+    {
+      "path": "datasheets/skaps/gc-160.pdf",
+      "bytes": 169793
+    },
+    {
+      "path": "datasheets/skaps/ge-110.pdf",
+      "bytes": 151233
+    },
+    {
+      "path": "datasheets/skaps/ge-112.pdf",
+      "bytes": 110051
+    },
+    {
+      "path": "datasheets/skaps/ge-114.pdf",
+      "bytes": 151442
+    },
+    {
+      "path": "datasheets/skaps/ge-116.pdf",
+      "bytes": 151509
+    },
+    {
+      "path": "datasheets/skaps/ge-140.pdf",
+      "bytes": 151118
+    },
+    {
+      "path": "datasheets/skaps/ge-160.pdf",
+      "bytes": 151438
+    },
+    {
+      "path": "datasheets/skaps/ge-170.pdf",
+      "bytes": 150478
+    },
+    {
+      "path": "datasheets/skaps/ge-180.pdf",
+      "bytes": 151311
+    },
+    {
+      "path": "datasheets/skaps/ge-200.pdf",
+      "bytes": 87711
+    },
+    {
+      "path": "datasheets/skaps/ge-240.pdf",
+      "bytes": 127595
+    },
+    {
+      "path": "datasheets/skaps/ge-280.pdf",
+      "bytes": 127420
+    },
+    {
+      "path": "datasheets/skaps/ge-320.pdf",
+      "bytes": 127399
+    },
+    {
+      "path": "datasheets/skaps/gt-110.pdf",
+      "bytes": 156965
+    },
+    {
+      "path": "datasheets/skaps/gt-112.pdf",
+      "bytes": 155765
+    },
+    {
+      "path": "datasheets/skaps/gt-116.pdf",
+      "bytes": 156195
+    },
+    {
+      "path": "datasheets/skaps/gt-131.pdf",
+      "bytes": 155142
+    },
+    {
+      "path": "datasheets/skaps/gt-135.pdf",
+      "bytes": 154113
+    },
+    {
+      "path": "datasheets/skaps/gt-140.pdf",
+      "bytes": 158381
+    },
+    {
+      "path": "datasheets/skaps/gt-142.pdf",
+      "bytes": 157821
+    },
+    {
+      "path": "datasheets/skaps/gt-150.pdf",
+      "bytes": 157071
+    },
+    {
+      "path": "datasheets/skaps/gt-160.pdf",
+      "bytes": 156991
+    },
+    {
+      "path": "datasheets/skaps/gt-170.pdf",
+      "bytes": 157090
+    },
+    {
+      "path": "datasheets/skaps/gt-180.pdf",
+      "bytes": 160598
+    },
+    {
+      "path": "datasheets/skaps/ht300.pdf",
+      "bytes": 144333
+    },
+    {
+      "path": "datasheets/skaps/ht400.pdf",
+      "bytes": 150323
+    },
+    {
+      "path": "datasheets/skaps/ht500.pdf",
+      "bytes": 143199
+    },
+    {
+      "path": "datasheets/skaps/m-220.pdf",
+      "bytes": 141422
+    },
+    {
+      "path": "datasheets/skaps/m330.pdf",
+      "bytes": 108803
+    },
+    {
+      "path": "datasheets/skaps/m404.pdf",
+      "bytes": 178289
+    },
+    {
+      "path": "datasheets/skaps/m440.pdf",
+      "bytes": 185984
+    },
+    {
+      "path": "datasheets/skaps/m706.pdf",
+      "bytes": 165263
+    },
+    {
+      "path": "datasheets/skaps/sw-200.pdf",
+      "bytes": 156215
+    },
+    {
+      "path": "datasheets/skaps/sw-315.pdf",
+      "bytes": 145688
+    },
+    {
+      "path": "datasheets/skaps/w100.pdf",
+      "bytes": 151300
+    },
+    {
+      "path": "datasheets/skaps/w180.pdf",
+      "bytes": 148594
+    },
+    {
+      "path": "datasheets/skaps/w250.pdf",
+      "bytes": 152054
+    },
+    {
+      "path": "datasheets/skaps/w270.pdf",
+      "bytes": 155700
+    },
+    {
+      "path": "datasheets/skaps/w5050f.pdf",
+      "bytes": 169270
+    },
+    {
+      "path": "datasheets/skaps/w7070f.pdf",
+      "bytes": 169528
+    },
+    {
+      "path": "datasheets/soleno/2002w.pdf",
+      "bytes": 33513
+    },
+    {
+      "path": "datasheets/soleno/2004w.pdf",
+      "bytes": 33547
+    },
+    {
+      "path": "datasheets/soleno/2006w.pdf",
+      "bytes": 33996
+    },
+    {
+      "path": "datasheets/soleno/bx-2000.pdf",
+      "bytes": 31581
+    },
+    {
+      "path": "datasheets/soleno/bx-3000.pdf",
+      "bytes": 31624
+    },
+    {
+      "path": "datasheets/soleno/epurtex.pdf",
+      "bytes": 54839
+    },
+    {
+      "path": "datasheets/soleno/hibertex.pdf",
+      "bytes": 54198
+    },
+    {
+      "path": "datasheets/soleno/routex-ii.pdf",
+      "bytes": 57881
+    },
+    {
+      "path": "datasheets/soleno/routex-iv.pdf",
+      "bytes": 54573
+    },
+    {
+      "path": "datasheets/soleno/sbx11.pdf",
+      "bytes": 39804
+    },
+    {
+      "path": "datasheets/soleno/sbx12.pdf",
+      "bytes": 39773
+    },
+    {
+      "path": "datasheets/soleno/tx-110.pdf",
+      "bytes": 60619
+    },
+    {
+      "path": "datasheets/soleno/tx-1600.pdf",
+      "bytes": 57108
+    },
+    {
+      "path": "datasheets/soleno/tx-170.pdf",
+      "bytes": 60783
+    },
+    {
+      "path": "datasheets/soleno/tx-200.pdf",
+      "bytes": 61931
+    },
+    {
+      "path": "datasheets/soleno/tx-2000.pdf",
+      "bytes": 94397
+    },
+    {
+      "path": "datasheets/soleno/tx-200b.pdf",
+      "bytes": 38490
+    },
+    {
+      "path": "datasheets/soleno/tx-300.pdf",
+      "bytes": 56753
+    },
+    {
+      "path": "datasheets/soleno/tx-400.pdf",
+      "bytes": 54697
+    },
+    {
+      "path": "datasheets/soleno/tx-70.pdf",
+      "bytes": 59713
+    },
+    {
+      "path": "datasheets/soleno/tx-80.pdf",
+      "bytes": 53767
+    },
+    {
+      "path": "datasheets/soleno/tx-800.pdf",
+      "bytes": 57486
+    },
+    {
+      "path": "datasheets/soleno/tx-90.pdf",
+      "bytes": 61246
+    },
+    {
+      "path": "datasheets/soleno/tx-f.pdf",
+      "bytes": 54111
+    },
+    {
+      "path": "datasheets/soleno/tx-r.pdf",
+      "bytes": 58124
+    },
+    {
+      "path": "datasheets/strata/stratatex-st110.pdf",
+      "bytes": 56226
+    },
+    {
+      "path": "datasheets/strata/stratatex-st131.pdf",
+      "bytes": 70531
+    },
+    {
+      "path": "datasheets/strata/stratatex-st140.pdf",
+      "bytes": 57366
+    },
+    {
+      "path": "datasheets/strata/stratatex-st142.pdf",
+      "bytes": 84276
+    },
+    {
+      "path": "datasheets/strata/stratatex-st160.pdf",
+      "bytes": 57414
+    },
+    {
+      "path": "datasheets/strata/stratatex-st170.pdf",
+      "bytes": 57361
+    },
+    {
+      "path": "datasheets/strata/stratatex-st180.pdf",
+      "bytes": 57470
+    },
+    {
+      "path": "datasheets/strata/stratatex-sw200.pdf",
+      "bytes": 60109
+    },
+    {
+      "path": "datasheets/strata/stratatex-sw300.pdf",
+      "bytes": 60246
+    },
+    {
+      "path": "datasheets/strata/stratatex-sw315.pdf",
+      "bytes": 53339
+    },
+    {
+      "path": "datasheets/tencate/bidim-s.pdf",
+      "bytes": 81941
+    },
+    {
+      "path": "datasheets/tencate/geolon-pet-2015.pdf",
+      "bytes": 142819
+    },
+    {
+      "path": "datasheets/tencate/geolon-pp-2015.pdf",
+      "bytes": 91399
+    },
+    {
+      "path": "datasheets/tencate/polyfelt-f.pdf",
+      "bytes": 82189
+    },
+    {
+      "path": "datasheets/tencate/polyfelt-p.pdf",
+      "bytes": 44742
+    },
+    {
+      "path": "datasheets/tencate/polyfelt-ts.pdf",
+      "bytes": 139585
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-1200e.pdf",
+      "bytes": 91216
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-1200r.pdf",
+      "bytes": 85002
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-1600e.pdf",
+      "bytes": 89467
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-200r.pdf",
+      "bytes": 84617
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-200w.pdf",
+      "bytes": 87793
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-2400e.pdf",
+      "bytes": 91168
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-2415.pdf",
+      "bytes": 88075
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-270r.pdf",
+      "bytes": 84757
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-360r.pdf",
+      "bytes": 86034
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-400w.pdf",
+      "bytes": 91317
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-420r.pdf",
+      "bytes": 85368
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-4300e.pdf",
+      "bytes": 90612
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-6000e.pdf",
+      "bytes": 89793
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-600r.pdf",
+      "bytes": 94730
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-800e.pdf",
+      "bytes": 98152
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-800r.pdf",
+      "bytes": 94286
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-b609.pdf",
+      "bytes": 76620
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-orange-warning-barrier.pdf",
+      "bytes": 119040
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-thm3800.pdf",
+      "bytes": 86565
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-thm5800.pdf",
+      "bytes": 104882
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-thp2700.pdf",
+      "bytes": 69734
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-thp3700.pdf",
+      "bytes": 64370
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-thp5700.pdf",
+      "bytes": 120296
+    },
+    {
+      "path": "datasheets/terrafix/terrafix-thp7700.pdf",
+      "bytes": 57510
+    },
+    {
+      "path": "datasheets/terram/pds029-robust-geotextiles.pdf",
+      "bytes": 271679
+    },
+    {
+      "path": "datasheets/terram/pds033-standard-geotextiles.pdf",
+      "bytes": 281544
+    },
+    {
+      "path": "datasheets/terram/terram-pond-liner-protection.pdf",
+      "bytes": 264844
+    },
+    {
+      "path": "datasheets/thrace-linq/1000ex.pdf",
+      "bytes": 137464
+    },
+    {
+      "path": "datasheets/thrace-linq/1200ex.pdf",
+      "bytes": 137463
+    },
+    {
+      "path": "datasheets/thrace-linq/120ex.pdf",
+      "bytes": 136934
+    },
+    {
+      "path": "datasheets/thrace-linq/125ex.pdf",
+      "bytes": 123445
+    },
+    {
+      "path": "datasheets/thrace-linq/130ex.pdf",
+      "bytes": 136928
+    },
+    {
+      "path": "datasheets/thrace-linq/140ex.pdf",
+      "bytes": 136978
+    },
+    {
+      "path": "datasheets/thrace-linq/145ex.pdf",
+      "bytes": 125765
+    },
+    {
+      "path": "datasheets/thrace-linq/150ex.pdf",
+      "bytes": 136986
+    },
+    {
+      "path": "datasheets/thrace-linq/1600ex.pdf",
+      "bytes": 137463
+    },
+    {
+      "path": "datasheets/thrace-linq/160ex.pdf",
+      "bytes": 136946
+    },
+    {
+      "path": "datasheets/thrace-linq/180ex.pdf",
+      "bytes": 136984
+    },
+    {
+      "path": "datasheets/thrace-linq/2000ex.pdf",
+      "bytes": 135973
+    },
+    {
+      "path": "datasheets/thrace-linq/225ex.pdf",
+      "bytes": 136594
+    },
+    {
+      "path": "datasheets/thrace-linq/2400ex.pdf",
+      "bytes": 135963
+    },
+    {
+      "path": "datasheets/thrace-linq/245ex.pdf",
+      "bytes": 136580
+    },
+    {
+      "path": "datasheets/thrace-linq/250ex.pdf",
+      "bytes": 136932
+    },
+    {
+      "path": "datasheets/thrace-linq/275ex.pdf",
+      "bytes": 57713
+    },
+    {
+      "path": "datasheets/thrace-linq/2800ex.pdf",
+      "bytes": 135963
+    },
+    {
+      "path": "datasheets/thrace-linq/3200ex.pdf",
+      "bytes": 135977
+    },
+    {
+      "path": "datasheets/thrace-linq/350ex.pdf",
+      "bytes": 136940
+    },
+    {
+      "path": "datasheets/thrace-linq/400ex.pdf",
+      "bytes": 137511
+    },
+    {
+      "path": "datasheets/thrace-linq/600ex.pdf",
+      "bytes": 137467
+    },
+    {
+      "path": "datasheets/thrace-linq/800ex.pdf",
+      "bytes": 137462
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-100.pdf",
+      "bytes": 137462
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-200.pdf",
+      "bytes": 136714
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-200s.pdf",
+      "bytes": 136491
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-250.pdf",
+      "bytes": 152843
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-270.pdf",
+      "bytes": 137456
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-300.pdf",
+      "bytes": 153317
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-320.pdf",
+      "bytes": 49408
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-350.pdf",
+      "bytes": 136413
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-370.pdf",
+      "bytes": 49293
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-375n.pdf",
+      "bytes": 123490
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-400.pdf",
+      "bytes": 136413
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-400e.pdf",
+      "bytes": 66503
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-400eo.pdf",
+      "bytes": 136449
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-404.pdf",
+      "bytes": 43093
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-4x6.pdf",
+      "bytes": 136687
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-500.pdf",
+      "bytes": 151643
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-570.pdf",
+      "bytes": 49356
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-700.pdf",
+      "bytes": 136415
+    },
+    {
+      "path": "datasheets/thrace-linq/gtf-770.pdf",
+      "bytes": 125026
+    },
+    {
+      "path": "datasheets/titan/te-10.pdf",
+      "bytes": 56535
+    },
+    {
+      "path": "datasheets/titan/te-12.pdf",
+      "bytes": 56538
+    },
+    {
+      "path": "datasheets/titan/te-16.pdf",
+      "bytes": 65521
+    },
+    {
+      "path": "datasheets/titan/te-270hp.pdf",
+      "bytes": 63899
+    },
+    {
+      "path": "datasheets/titan/te-3-1.pdf",
+      "bytes": 56730
+    },
+    {
+      "path": "datasheets/titan/te-3-5.pdf",
+      "bytes": 57074
+    },
+    {
+      "path": "datasheets/titan/te-370hp.pdf",
+      "bytes": 63932
+    },
+    {
+      "path": "datasheets/titan/te-4-5.pdf",
+      "bytes": 56770
+    },
+    {
+      "path": "datasheets/titan/te-4.pdf",
+      "bytes": 56343
+    },
+    {
+      "path": "datasheets/titan/te-570hp.pdf",
+      "bytes": 57287
+    },
+    {
+      "path": "datasheets/titan/te-6.pdf",
+      "bytes": 48905
+    },
+    {
+      "path": "datasheets/titan/te-7.pdf",
+      "bytes": 56649
+    },
+    {
+      "path": "datasheets/titan/te-8.pdf",
+      "bytes": 86885
+    },
+    {
+      "path": "datasheets/titan/te-e10.pdf",
+      "bytes": 57595
+    },
+    {
+      "path": "datasheets/titan/te-e12.pdf",
+      "bytes": 94066
+    },
+    {
+      "path": "datasheets/titan/te-e14.pdf",
+      "bytes": 57830
+    },
+    {
+      "path": "datasheets/titan/te-e16.pdf",
+      "bytes": 58016
+    },
+    {
+      "path": "datasheets/titan/te-e6.pdf",
+      "bytes": 49557
+    },
+    {
+      "path": "datasheets/titan/te-e7.pdf",
+      "bytes": 49297
+    },
+    {
+      "path": "datasheets/titan/te-e8.pdf",
+      "bytes": 52490
+    },
+    {
+      "path": "datasheets/titan/te-m145.pdf",
+      "bytes": 55666
+    },
+    {
+      "path": "datasheets/titan/te-m18.pdf",
+      "bytes": 55707
+    },
+    {
+      "path": "datasheets/titan/te-m60.pdf",
+      "bytes": 55370
+    },
+    {
+      "path": "datasheets/titan/te-w200.pdf",
+      "bytes": 79024
+    },
+    {
+      "path": "datasheets/titan/te-w250.pdf",
+      "bytes": 79302
+    },
+    {
+      "path": "datasheets/titan/te-w270.pdf",
+      "bytes": 83494
+    },
+    {
+      "path": "datasheets/titan/te-w315.pdf",
+      "bytes": 79045
+    },
+    {
+      "path": "datasheets/typar/typar-3100t.pdf",
+      "bytes": 23532
+    },
+    {
+      "path": "datasheets/typar/typar-classic-geotextiles.pdf",
+      "bytes": 22792
+    },
+    {
+      "path": "datasheets/typar/typar-sf-tds.pdf",
+      "bytes": 125838
+    },
+    {
+      "path": "datasheets/us-fabrics/us-100nw.pdf",
+      "bytes": 108433
+    },
+    {
+      "path": "datasheets/us-fabrics/us-105nwe.pdf",
+      "bytes": 104250
+    },
+    {
+      "path": "datasheets/us-fabrics/us-120nw.pdf",
+      "bytes": 114754
+    },
+    {
+      "path": "datasheets/us-fabrics/us-135nw.pdf",
+      "bytes": 105418
+    },
+    {
+      "path": "datasheets/us-fabrics/us-1540.pdf",
+      "bytes": 56466
+    },
+    {
+      "path": "datasheets/us-fabrics/us-160nw.pdf",
+      "bytes": 115669
+    },
+    {
+      "path": "datasheets/us-fabrics/us-165nwe.pdf",
+      "bytes": 106950
+    },
+    {
+      "path": "datasheets/us-fabrics/us-180nw.pdf",
+      "bytes": 113603
+    },
+    {
+      "path": "datasheets/us-fabrics/us-200.pdf",
+      "bytes": 54826
+    },
+    {
+      "path": "datasheets/us-fabrics/us-200nwe.pdf",
+      "bytes": 104380
+    },
+    {
+      "path": "datasheets/us-fabrics/us-2020.pdf",
+      "bytes": 55687
+    },
+    {
+      "path": "datasheets/us-fabrics/us-205nw.pdf",
+      "bytes": 115489
+    },
+    {
+      "path": "datasheets/us-fabrics/us-225nwe.pdf",
+      "bytes": 104404
+    },
+    {
+      "path": "datasheets/us-fabrics/us-230.pdf",
+      "bytes": 57353
+    },
+    {
+      "path": "datasheets/us-fabrics/us-230c.pdf",
+      "bytes": 67011
+    },
+    {
+      "path": "datasheets/us-fabrics/us-2400.pdf",
+      "bytes": 53571
+    },
+    {
+      "path": "datasheets/us-fabrics/us-250.pdf",
+      "bytes": 54859
+    },
+    {
+      "path": "datasheets/us-fabrics/us-2500.pdf",
+      "bytes": 53365
+    },
+    {
+      "path": "datasheets/us-fabrics/us-250nw.pdf",
+      "bytes": 110791
+    },
+    {
+      "path": "datasheets/us-fabrics/us-270.pdf",
+      "bytes": 52938
+    },
+    {
+      "path": "datasheets/us-fabrics/us-2700.pdf",
+      "bytes": 50662
+    },
+    {
+      "path": "datasheets/us-fabrics/us-270nwe.pdf",
+      "bytes": 104857
+    },
+    {
+      "path": "datasheets/us-fabrics/us-2800.pdf",
+      "bytes": 47710
+    },
+    {
+      "path": "datasheets/us-fabrics/us-300nw.pdf",
+      "bytes": 110804
+    },
+    {
+      "path": "datasheets/us-fabrics/us-315.pdf",
+      "bytes": 55188
+    },
+    {
+      "path": "datasheets/us-fabrics/us-330nwe.pdf",
+      "bytes": 104632
+    },
+    {
+      "path": "datasheets/us-fabrics/us-350.pdf",
+      "bytes": 53627
+    },
+    {
+      "path": "datasheets/us-fabrics/us-3600.pdf",
+      "bytes": 55466
+    },
+    {
+      "path": "datasheets/us-fabrics/us-380nw.pdf",
+      "bytes": 110806
+    },
+    {
+      "path": "datasheets/us-fabrics/us-390nwe.pdf",
+      "bytes": 104094
+    },
+    {
+      "path": "datasheets/us-fabrics/us-425nwe.pdf",
+      "bytes": 104263
+    },
+    {
+      "path": "datasheets/us-fabrics/us-450nwe.pdf",
+      "bytes": 102831
+    },
+    {
+      "path": "datasheets/us-fabrics/us-4800.pdf",
+      "bytes": 47863
+    },
+    {
+      "path": "datasheets/us-fabrics/us-500nwe.pdf",
+      "bytes": 102736
+    },
+    {
+      "path": "datasheets/us-fabrics/us-5280.pdf",
+      "bytes": 49149
+    },
+    {
+      "path": "datasheets/us-fabrics/us-550nwe.pdf",
+      "bytes": 102941
+    },
+    {
+      "path": "datasheets/us-fabrics/us-600nwe.pdf",
+      "bytes": 102893
+    },
+    {
+      "path": "datasheets/us-fabrics/us-640.pdf",
+      "bytes": 55951
+    },
+    {
+      "path": "datasheets/us-fabrics/us-670.pdf",
+      "bytes": 57929
+    },
+    {
+      "path": "datasheets/us-fabrics/us-7200.pdf",
+      "bytes": 53803
+    },
+    {
+      "path": "datasheets/us-fabrics/us-80nw.pdf",
+      "bytes": 108405
+    },
+    {
+      "path": "datasheets/us-fabrics/us-830.pdf",
+      "bytes": 56180
+    },
+    {
+      "path": "datasheets/us-fabrics/us-840.pdf",
+      "bytes": 56170
+    },
+    {
+      "path": "datasheets/us-fabrics/us-90nw.pdf",
+      "bytes": 108419
+    },
+    {
+      "path": "datasheets/us-fabrics/us-ht300.pdf",
+      "bytes": 43520
+    },
+    {
+      "path": "datasheets/us-fabrics/us-ht400.pdf",
+      "bytes": 43525
+    },
+    {
+      "path": "datasheets/us-fabrics/us-ht500.pdf",
+      "bytes": 43113
+    },
+    {
+      "path": "datasheets/wavin/nonwoven.pdf",
+      "bytes": 624191
+    },
+    {
+      "path": "datasheets/wavin/woven-hf.pdf",
+      "bytes": 1311186
+    },
+    {
+      "path": "datasheets/wavin/woven.pdf",
+      "bytes": 1676095
+    },
+    {
+      "path": "datasheets/winfab/1000n.pdf",
+      "bytes": 152633
+    },
+    {
+      "path": "datasheets/winfab/1000ne.pdf",
+      "bytes": 158241
+    },
+    {
+      "path": "datasheets/winfab/1200n.pdf",
+      "bytes": 148762
+    },
+    {
+      "path": "datasheets/winfab/1200ne-pa.pdf",
+      "bytes": 154214
+    },
+    {
+      "path": "datasheets/winfab/1200ne.pdf",
+      "bytes": 158527
+    },
+    {
+      "path": "datasheets/winfab/1510.pdf",
+      "bytes": 182075
+    },
+    {
+      "path": "datasheets/winfab/1520.pdf",
+      "bytes": 119149
+    },
+    {
+      "path": "datasheets/winfab/1550.pdf",
+      "bytes": 111346
+    },
+    {
+      "path": "datasheets/winfab/1600n.pdf",
+      "bytes": 153000
+    },
+    {
+      "path": "datasheets/winfab/1600ne.pdf",
+      "bytes": 158702
+    },
+    {
+      "path": "datasheets/winfab/200w.pdf",
+      "bytes": 170382
+    },
+    {
+      "path": "datasheets/winfab/2105ff.pdf",
+      "bytes": 153401
+    },
+    {
+      "path": "datasheets/winfab/2117.pdf",
+      "bytes": 153625
+    },
+    {
+      "path": "datasheets/winfab/2196.pdf",
+      "bytes": 154573
+    },
+    {
+      "path": "datasheets/winfab/2197.pdf",
+      "bytes": 154516
+    },
+    {
+      "path": "datasheets/winfab/2198.pdf",
+      "bytes": 154284
+    },
+    {
+      "path": "datasheets/winfab/2199.pdf",
+      "bytes": 154115
+    },
+    {
+      "path": "datasheets/winfab/2300.pdf",
+      "bytes": 154200
+    },
+    {
+      "path": "datasheets/winfab/2403.pdf",
+      "bytes": 154272
+    },
+    {
+      "path": "datasheets/winfab/2404.pdf",
+      "bytes": 154031
+    },
+    {
+      "path": "datasheets/winfab/2495.pdf",
+      "bytes": 154629
+    },
+    {
+      "path": "datasheets/winfab/2500.pdf",
+      "bytes": 161859
+    },
+    {
+      "path": "datasheets/winfab/2505.pdf",
+      "bytes": 162136
+    },
+    {
+      "path": "datasheets/winfab/250w.pdf",
+      "bytes": 249566
+    },
+    {
+      "path": "datasheets/winfab/2700hp.pdf",
+      "bytes": 86854
+    },
+    {
+      "path": "datasheets/winfab/270hp.pdf",
+      "bytes": 165959
+    },
+    {
+      "path": "datasheets/winfab/270w.pdf",
+      "bytes": 143999
+    },
+    {
+      "path": "datasheets/winfab/2x2hf.pdf",
+      "bytes": 162875
+    },
+    {
+      "path": "datasheets/winfab/300htm.pdf",
+      "bytes": 93667
+    },
+    {
+      "path": "datasheets/winfab/300np.pdf",
+      "bytes": 153667
+    },
+    {
+      "path": "datasheets/winfab/310n.pdf",
+      "bytes": 204484
+    },
+    {
+      "path": "datasheets/winfab/3150.pdf",
+      "bytes": 149714
+    },
+    {
+      "path": "datasheets/winfab/315w.pdf",
+      "bytes": 144181
+    },
+    {
+      "path": "datasheets/winfab/3300hp.pdf",
+      "bytes": 85927
+    },
+    {
+      "path": "datasheets/winfab/350n.pdf",
+      "bytes": 153096
+    },
+    {
+      "path": "datasheets/winfab/350w.pdf",
+      "bytes": 144083
+    },
+    {
+      "path": "datasheets/winfab/370hp.pdf",
+      "bytes": 163090
+    },
+    {
+      "path": "datasheets/winfab/3x3hf.pdf",
+      "bytes": 163039
+    },
+    {
+      "path": "datasheets/winfab/400htm.pdf",
+      "bytes": 94899
+    },
+    {
+      "path": "datasheets/winfab/400n.pdf",
+      "bytes": 152861
+    },
+    {
+      "path": "datasheets/winfab/400np.pdf",
+      "bytes": 153616
+    },
+    {
+      "path": "datasheets/winfab/450n.pdf",
+      "bytes": 153062
+    },
+    {
+      "path": "datasheets/winfab/465.pdf",
+      "bytes": 161980
+    },
+    {
+      "path": "datasheets/winfab/4800hp.pdf",
+      "bytes": 85897
+    },
+    {
+      "path": "datasheets/winfab/4872t.pdf",
+      "bytes": 164901
+    },
+    {
+      "path": "datasheets/winfab/4x4.pdf",
+      "bytes": 162708
+    },
+    {
+      "path": "datasheets/winfab/4x6.pdf",
+      "bytes": 192464
+    },
+    {
+      "path": "datasheets/winfab/500n.pdf",
+      "bytes": 152772
+    },
+    {
+      "path": "datasheets/winfab/570hp.pdf",
+      "bytes": 234217
+    },
+    {
+      "path": "datasheets/winfab/600hp.pdf",
+      "bytes": 188196
+    },
+    {
+      "path": "datasheets/winfab/600htm.pdf",
+      "bytes": 158862
+    },
+    {
+      "path": "datasheets/winfab/600n.pdf",
+      "bytes": 152860
+    },
+    {
+      "path": "datasheets/winfab/600ne.pdf",
+      "bytes": 158573
+    },
+    {
+      "path": "datasheets/winfab/6x6.pdf",
+      "bytes": 161876
+    },
+    {
+      "path": "datasheets/winfab/6x9.pdf",
+      "bytes": 162527
+    },
+    {
+      "path": "datasheets/winfab/700n.pdf",
+      "bytes": 152667
+    },
+    {
+      "path": "datasheets/winfab/700ne.pdf",
+      "bytes": 158367
+    },
+    {
+      "path": "datasheets/winfab/770hp.pdf",
+      "bytes": 162138
+    },
+    {
+      "path": "datasheets/winfab/800n.pdf",
+      "bytes": 152846
+    },
+    {
+      "path": "datasheets/winfab/800ne.pdf",
+      "bytes": 158548
+    },
+    {
+      "path": "datasheets/woven/huesker/basetrac-woven-pp-100.pdf",
+      "bytes": 101352
+    },
+    {
+      "path": "datasheets/woven/huesker/basetrac-woven-pp-30.pdf",
+      "bytes": 70071
+    },
+    {
+      "path": "datasheets/woven/huesker/basetrac-woven-pp-40.pdf",
+      "bytes": 70108
+    },
+    {
+      "path": "datasheets/woven/huesker/basetrac-woven-pp-50.pdf",
+      "bytes": 136291
+    },
+    {
+      "path": "datasheets/woven/huesker/basetrac-woven-pp-60.pdf",
+      "bytes": 101954
+    },
+    {
+      "path": "datasheets/woven/huesker/basetrac-woven-pp-80.pdf",
+      "bytes": 102051
+    },
+    {
+      "path": "datasheets/woven/huesker/stabilenka-1000-100.pdf",
+      "bytes": 137333
+    },
+    {
+      "path": "datasheets/woven/huesker/stabilenka-120-120.pdf",
+      "bytes": 24622
+    },
+    {
+      "path": "datasheets/woven/huesker/stabilenka-150-45.pdf",
+      "bytes": 115070
+    },
+    {
+      "path": "datasheets/woven/huesker/stabilenka-200-45.pdf",
+      "bytes": 115569
+    },
+    {
+      "path": "datasheets/woven/huesker/stabilenka-300-45.pdf",
+      "bytes": 110836
+    },
+    {
+      "path": "datasheets/woven/huesker/stabilenka-400-50.pdf",
+      "bytes": 115273
+    },
+    {
+      "path": "datasheets/woven/huesker/stabilenka-600-50.pdf",
+      "bytes": 110404
+    },
+    {
+      "path": "datasheets/woven/huesker/stabilenka-800-100.pdf",
+      "bytes": 87806
+    },
+    {
+      "path": "datasheets/woven/texel/sx-reinforcement-1.pdf",
+      "bytes": 26672
+    },
+    {
+      "path": "datasheets/woven/texel/sx-reinforcement-2h.pdf",
+      "bytes": 29283
+    },
+    {
+      "path": "datasheets/woven/texel/sx-reinforcement-2u.pdf",
+      "bytes": 31637
+    }
+  ]
+}

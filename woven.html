@@ -22,7 +22,7 @@
       }
     } catch (err) {}
   </script>
-  <link rel="stylesheet" href="style.css?v=91">
+  <link rel="stylesheet" href="style.css?v=92">
 </head>
 <body class="page-finder cat-woven">
   <a class="skip" href="#main">Skip to content</a>
@@ -87,9 +87,15 @@
   </main>
 
   <div class="offline-bar wrap">
-    <span class="offline-label">Offline use</span>
-    <button type="button" class="offline-btn" id="offline-btn">Download for offline</button>
-    <span class="offline-status" id="offline-status" role="status" aria-live="polite"></span>
+    <div class="offline-head">
+      <span class="offline-label">Offline use</span>
+      <span class="offline-status" id="offline-status" role="status" aria-live="polite">Tables, logos and viewer are saved automatically.</span>
+    </div>
+    <p class="offline-warning" id="offline-warning">Download all 1,410 datasheets for offline use. This adds about 169 MB. Use Wi-Fi and keep the app open.</p>
+    <div class="offline-actions">
+      <button type="button" class="offline-btn" id="offline-btn">Download all datasheets</button>
+      <span class="offline-progress" id="offline-pdf-status" role="status" aria-live="polite"></span>
+    </div>
   </div>
 
   <dialog class="viewer" id="viewer" aria-label="Datasheet viewer">
@@ -115,6 +121,6 @@
   </footer>
 
   <script src="app.js?v=122"></script>
-  <script src="pwa.js?v=2"></script>
+  <script src="pwa.js?v=3"></script>
 </body>
 </html>

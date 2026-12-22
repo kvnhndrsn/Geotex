@@ -1,28 +1,49 @@
-/* GeoMatch offline support: registers the service worker and wires the
-   "Download for offline" button below the table. */
+/* GeoMatch offline support: registers the service worker, checks that the
+   app shell is saved, and wires the "Download all datasheets" button. */
 (function () {
   'use strict';
 
   var btn = document.getElementById('offline-btn');
-  var statusEl = document.getElementById('offline-status');
-  if (!btn && !statusEl) return;
+  var coreEl = document.getElementById('offline-status');
+  var warningEl = document.getElementById('offline-warning');
+  var pdfEl = document.getElementById('offline-pdf-status');
+  if (!btn && !coreEl) return;
 
   if (!('serviceWorker' in navigator) || !('caches' in window) || !window.isSecureContext) {
     if (btn) btn.hidden = true;
-    if (statusEl) statusEl.textContent = 'Offline saving is not available in this browser.';
+    if (coreEl) coreEl.textContent = 'Offline saving is not available in this browser.';
     return;
   }
 
-  function setStatus(text) {
-    if (statusEl) statusEl.textContent = text || '';
+  function setCore(text) {
+    if (coreEl) coreEl.textContent = text || '';
   }
 
-  function setReady(ready) {
+  function setPdfStatus(text) {
+    if (pdfEl) pdfEl.textContent = text || '';
+  }
+
+  function setWarning(text) {
+    if (warningEl) warningEl.textContent = text || '';
+  }
+
+  function fmtCount(value) {
+    return Number(value || 0).toLocaleString('en-US');
+  }
+
+  function fmtMB(bytes) {
+    var mb = (bytes || 0) / 1048576;
+    if (mb >= 10) return String(Math.round(mb));
+    if (mb >= 1) return mb.toFixed(1);
+    return String(Math.round((bytes || 0) / 1024)) + ' KB';
+  }
+
+  function setButton(label, disabled, ready) {
     if (!btn) return;
     btn.hidden = false;
-    btn.disabled = false;
+    btn.disabled = !!disabled;
     btn.classList.toggle('is-ready', !!ready);
-    btn.textContent = 'Download for offline';
+    btn.textContent = label;
   }
 
   // Send a message to the active service worker and collect its replies.
@@ -33,7 +54,7 @@
       channel.port1.onmessage = function (e) {
         var msg = e.data || {};
         if (onMessage) onMessage(msg);
-        if (!settled && (msg.type === 'OFFLINE_STATUS' || msg.type === 'OFFLINE_DONE')) {
+        if (!settled && (msg.type === 'OFFLINE_STATUS' || msg.type === 'OFFLINE_DONE' || msg.type === 'PDF_DONE')) {
           settled = true;
           resolve(msg);
         }
@@ -51,19 +72,49 @@
 
   function applyState(state) {
     if (!state) return;
-    if (state.complete) {
-      setReady(true);
-      setStatus('Saved for offline — all tables are ready.');
+
+    if (state.pdfTotal > 0) {
+      if (state.pdfComplete) {
+        setWarning('All ' + fmtCount(state.pdfTotal) + ' datasheets are saved for offline use.');
+      } else {
+        setWarning('Download all ' + fmtCount(state.pdfTotal) + ' datasheets for offline use. This adds about ' +
+          fmtMB(state.pdfBytes) + ' MB. Use Wi-Fi and keep the app open.');
+      }
+    }
+
+    if (state.pdfComplete) {
+      setButton('All datasheets saved', true, true);
+      setPdfStatus('');
     } else {
-      setReady(false);
-      setStatus('Saves all tables, logos and viewer for use without internet.');
+      setButton('Download all datasheets', false, false);
+      if (state.pdfCached > 0) {
+        setPdfStatus(fmtCount(state.pdfCached) + ' of ' + fmtCount(state.pdfTotal) + ' PDFs already saved.');
+      } else {
+        setPdfStatus('');
+      }
+    }
+
+    if (state.coreComplete) {
+      setCore('Tables, logos and viewer are saved automatically.');
+    } else if (navigator.onLine === false) {
+      setCore('Connect once to finish saving tables, logos and viewer.');
+    } else {
+      setCore('Saving tables, logos and viewer…');
     }
   }
 
   function check() {
-    return sendWorker('CHECK_CACHE').then(applyState).catch(function () {
+    return sendWorker('CHECK_CACHE').then(function (state) {
+      if (!state.coreComplete && navigator.onLine !== false) {
+        setCore('Saving tables, logos and viewer…');
+        return sendWorker('CACHE_CORE').then(function () {
+          return sendWorker('CHECK_CACHE');
+        });
+      }
+      return state;
+    }).then(applyState).catch(function () {
       if (btn) btn.hidden = true;
-      setStatus('Offline saving is not available right now.');
+      setCore('Offline saving is not available right now.');
     });
   }
 
@@ -73,33 +124,41 @@
       if (btn.disabled) return;
 
       if (navigator.onLine === false) {
-        setStatus('You are offline. Connect once to save the tables.');
-        sendWorker('CHECK_CACHE').then(function (state) {
-          if (state.complete) applyState(state);
-        }).catch(function () {});
+        setPdfStatus('You are offline. Connect to Wi-Fi to download datasheets.');
         return;
       }
 
+      if (navigator.storage && navigator.storage.persist) {
+        try { navigator.storage.persist().catch(function () {}); } catch (err) {}
+      }
+
       btn.disabled = true;
-      btn.textContent = 'Saving…';
-      setStatus('Saving tables…');
-      sendWorker('CACHE_CORE', function (msg) {
-        if (msg.type === 'OFFLINE_PROGRESS') {
-          setStatus('Saving tables… ' + msg.done + ' / ' + msg.total);
+      btn.classList.remove('is-ready');
+      btn.textContent = 'Saving PDFs…';
+      setPdfStatus('Starting datasheet download…');
+
+      sendWorker('CACHE_PDFS', function (msg) {
+        if (msg.type === 'PDF_PROGRESS') {
+          btn.textContent = 'Saving PDFs…';
+          setPdfStatus('Saved ' + fmtCount(msg.saved) + ' of ' + fmtCount(msg.total) +
+            ' PDFs — ' + fmtMB(msg.bytesSaved) + ' of ' + fmtMB(msg.bytesTotal) + ' MB' +
+            (msg.failed ? ' (' + fmtCount(msg.failed) + ' failed)' : ''));
         }
       }).then(function (res) {
-        if (res.ok) {
-          setReady(true);
-          setStatus('Saved for offline — all tables are ready.');
+        if (res.ok && res.complete) {
+          setButton('All datasheets saved', true, true);
+          setWarning('All ' + fmtCount(res.total) + ' datasheets are saved for offline use.');
+          setPdfStatus('All datasheets are saved for offline use.');
         } else {
-          btn.disabled = false;
-          btn.textContent = 'Retry download';
-          setStatus('Some files could not be saved. Check your connection and try again.');
+          setButton(res.saved > 0 ? 'Continue downloading datasheets' : 'Retry download', false, false);
+          var text = 'Saved ' + fmtCount(res.saved) + ' of ' + fmtCount(res.total) + ' PDFs.';
+          if (res.failed > 0) text += ' Some files failed.';
+          text += ' Connect to Wi-Fi and try again.';
+          setPdfStatus(text);
         }
       }).catch(function () {
-        btn.disabled = false;
-        btn.textContent = 'Download for offline';
-        setStatus('Could not start the offline save. Reload the page and try again.');
+        setButton('Download all datasheets', false, false);
+        setPdfStatus('Could not start the download. Reload the page and try again.');
       });
     });
   }
@@ -115,7 +174,7 @@
       .then(function () { return check(); })
       .catch(function () {
         if (btn) btn.hidden = true;
-        setStatus('Offline saving is not available right now.');
+        setCore('Offline saving is not available right now.');
       });
   }
 
