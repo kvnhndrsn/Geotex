@@ -1,0 +1,59 @@
+{
+  "id": "./",
+  "name": "GeoMatch — Geosynthetics Finder",
+  "short_name": "GeoMatch",
+  "description": "Find and compare woven geotextiles, non-woven geotextiles, geogrids, composites and erosion control blankets.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4efe5",
+  "theme_color": "#b0452a",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Woven geotextiles",
+      "short_name": "Woven",
+      "url": "./woven.html",
+      "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]
+    },
+    {
+      "name": "Non-woven geotextiles",
+      "short_name": "Non-woven",
+      "url": "./nonwoven.html",
+      "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]
+    },
+    {
+      "name": "Geogrids and composites",
+      "short_name": "Geogrids",
+      "url": "./geogrids.html",
+      "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]
+    },
+    {
+      "name": "Erosion control blankets",
+      "short_name": "ECBs",
+      "url": "./ecb.html",
+      "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]
+    }
+  ]
+}

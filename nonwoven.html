@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b0452a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GeoMatch">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <title>Non-woven geotextiles — GeoMatch</title>
   <meta name="description" content="One big table of non-woven geotextiles.">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -15,7 +22,7 @@
       }
     } catch (err) {}
   </script>
-  <link rel="stylesheet" href="style.css?v=87">
+  <link rel="stylesheet" href="style.css?v=88">
 </head>
 <body class="page-finder cat-nonwoven">
   <a class="skip" href="#main">Skip to content</a>
@@ -99,8 +106,13 @@
   <div class="tip" id="tip" hidden></div>
   <footer class="disclaimer wrap">
     <p>Data is for educational and archival purposes only.</p>
+    <div class="offline-save">
+      <button type="button" class="offline-btn" id="offline-btn" hidden>Download for offline</button>
+      <span class="offline-status" id="offline-status" role="status" aria-live="polite"></span>
+    </div>
   </footer>
 
-  <script src="app.js?v=121"></script>
+  <script src="app.js?v=122"></script>
+  <script src="pwa.js?v=1"></script>
 </body>
 </html>

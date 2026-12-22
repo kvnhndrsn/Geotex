@@ -1718,7 +1718,8 @@
       })
       .catch(function () {
         if (token !== viewerToken) return;
-        viewerMsg('Could not show the PDF here.', url);
+        var offline = navigator.onLine === false;
+        viewerMsg(offline ? 'This datasheet is not saved for offline use.' : 'Could not show the PDF here.', url);
       });
   }
 
