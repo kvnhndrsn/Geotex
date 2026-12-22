@@ -1447,9 +1447,10 @@ body.viewer-open { overflow: hidden; }
   }
   .finder { padding-block: 0 1.4rem; }
   .finder-top { padding-bottom: .15rem; }
-  .matrix-bar { padding-block: .1rem .16rem; }
-  .matrix-bar .count { line-height: 1.15; }
-  .matrix-bar .count strong { line-height: 1.05; }
+  .matrix-bar { padding-block: .08rem .12rem; }
+  .matrix-bar .count { font-size: .64rem; line-height: 1.15; }
+  .matrix-bar .count strong { font-size: .8rem; line-height: 1.05; }
+  .matrix-bar .count .count-label { margin-left: .2rem; }
   .pseudo-title { font-size: 1.4rem; }
 
   .sparse-note { display: none; }
