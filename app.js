@@ -114,6 +114,7 @@
   var wheelAccum = 0;
   var wheelLockUntil = 0;
   var panDrag = null;
+  var pinch = null;
 
   var products = [];
   var cols = [];   // column defs with an .input reference, in display order
@@ -286,6 +287,76 @@
     'Kansas Erosion Products': 'logos/kansas-erosion.png?v=2',
     'US Erosion Control Products': 'logos/us-erosion.png?v=3',
     'Winter Excelsior Company': 'logos/winter-excelsior.png?v=2'
+  };
+
+  // Short labels for the focused maker column on phones.
+  var MAKER_NICKS = {
+    'ACE Geosynthetics': 'ACE',
+    'ACF Environmental': 'ACF',
+    'Advanced Drainage Systems, Inc.': 'ADS',
+    'AGRU America, Inc.': 'AGRU',
+    'Amanco Wavin': 'Amanco',
+    'American Excelsior Company': 'AmExcelsior',
+    'Amoco Fabrics and Fibers Company': 'Amoco',
+    'Armtec': 'Armtec',
+    'Belton Industries': 'Belton',
+    'BMP Supplies': 'BMP',
+    'BontexGeo': 'BontexGeo',
+    'BOSTD Geosynthetics': 'BOSTD',
+    'BW Geotextiles': 'BW Geo',
+    'Carthage Mills': 'C.Mills',
+    'Dalco Nonwovens, LLC': 'Dalco',
+    'DeWitt': 'DeWitt',
+    'Don & Low': 'Don & Low',
+    'DuPont': 'DuPont',
+    'ECBVerdyol': 'ECBVerdyol',
+    'Edilfloor': 'Edilfloor',
+    'Enviroscape ECM': 'Enviroscape',
+    'Erosion Tech': 'ErosionTech',
+    'Fibertex Nonwovens': 'Fibertex',
+    'Fiberweb Geosynthetics': 'Fiberweb',
+    'Freudenberg Politex': 'Freudenberg',
+    'GeoPool': 'GeoPool',
+    'Geotexan S.A.': 'Geotexan',
+    'GSE Environmental': 'GSE',
+    'Hanes Geo Components': 'Hanes Geo',
+    'Hoechst Celanese': 'Hoechst',
+    'HUESKER Synthetic GmbH': 'Huesker',
+    'Industrial Fabrics, Inc.': 'Ind.Fabrics',
+    'Kansas Erosion Products': 'Kansas ECP',
+    'Layfield Group Ltd.': 'Layfield',
+    'Maccaferri': 'Maccaferri',
+    'Mirafi': 'Mirafi',
+    'MKB Company': 'MKB',
+    'Naue GmbH & Co. KG': 'Naue',
+    'Nedia Enterprises': 'Nedia',
+    'Nilex Inc.': 'Nilex',
+    'Permathene': 'Permathene',
+    'Phillips Fibers': 'Phillips',
+    'Polyfelt': 'Polyfelt',
+    'Profile Products LLC': 'Profile',
+    'Propex Operating Company, LLC': 'Propex',
+    'Salix River & Wetland Services Ltd.': 'Salix',
+    'SKAPS Industries': 'Skaps',
+    'Soleno Textile': 'Soleno',
+    'Solmax': 'Solmax',
+    'SRW Products': 'SRW',
+    'Strata': 'Strata',
+    'Syntec': 'Syntec',
+    'Ten Cate Nicolon': 'Nicolon',
+    'Tenax': 'Tenax',
+    'TenCate Geosynthetics': 'TenCate',
+    'Tensar International Corporation': 'Tensar',
+    'Terrafix Geosynthetics Inc.': 'Terrafix',
+    'Terram': 'Terram',
+    'Texel Technical Materials Inc.': 'Texel',
+    'Thrace-LINQ': 'Thrace-LINQ',
+    'Titan Environmental Containment': 'Titan',
+    'Typar': 'Typar',
+    'US Erosion Control Products': 'US Erosion',
+    'US Fabrics': 'US Fabrics',
+    'WINFAB Industrial Fabrics': 'Winfab',
+    'Winter Excelsior Company': 'Winter Exc.'
   };
 
   function esc(text) {
@@ -961,8 +1032,10 @@
       var mark = logo
         ? '<img class="maker-logo" src="' + esc(logo) + '" alt="" loading="lazy" decoding="async">'
         : '';
+      var nick = MAKER_NICKS[product.manufacturer] || product.manufacturer;
       maker = '<td class="maker"><span class="maker-inner">' + mark +
-              '<span>' + esc(product.manufacturer) + '</span></span></td>';
+              '<span class="maker-full">' + esc(product.manufacturer) + '</span>' +
+              '<span class="maker-nick">' + esc(nick) + '</span></span></td>';
     } else {
       maker = '<td class="maker na">—</td>';
     }
@@ -1860,6 +1933,82 @@
     stepZoom(dir, { x: e.clientX, y: e.clientY });
   }
 
+  function touchDistance(touches) {
+    var dx = touches[0].clientX - touches[1].clientX;
+    var dy = touches[0].clientY - touches[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function touchMidpoint(touches) {
+    return {
+      x: (touches[0].clientX + touches[1].clientX) / 2,
+      y: (touches[0].clientY + touches[1].clientY) / 2
+    };
+  }
+
+  function touchesInViewerBody(e) {
+    if (!els.viewerBody) return false;
+    if (e.target && els.viewerBody.contains(e.target)) return true;
+    for (var i = 0; i < e.touches.length; i++) {
+      var node = document.elementFromPoint(e.touches[i].clientX, e.touches[i].clientY);
+      if (node && els.viewerBody.contains(node)) return true;
+    }
+    return false;
+  }
+
+  function endViewerPinch() {
+    if (!pinch) return;
+    pinch = null;
+    if (els.viewerBody) els.viewerBody.classList.remove('is-pinching');
+  }
+
+  // Pinch on the PDF only changes the PDF zoom. Block the browser page zoom
+  // so the page stays normal after the viewer closes.
+  function onViewerTouchStart(e) {
+    if (!els.viewer || !els.viewer.open || e.touches.length !== 2) return;
+    if (e.cancelable) e.preventDefault();
+    if (!pdfDoc || !els.viewerPages || els.viewerPages.hidden || !touchesInViewerBody(e)) {
+      endViewerPinch();
+      return;
+    }
+    var startDist = Math.max(1, touchDistance(e.touches));
+    var mid = touchMidpoint(e.touches);
+    pinch = {
+      startDist: startDist,
+      startZoom: viewerZoom,
+      lastDist: startDist,
+      lastMid: mid,
+      anchor: mid
+    };
+    if (els.viewerBody) els.viewerBody.classList.add('is-pinching');
+  }
+
+  function onViewerTouchMove(e) {
+    if (!els.viewer || !els.viewer.open || e.touches.length < 2) return;
+    if (e.cancelable) e.preventDefault();
+    if (!pinch) return;
+    pinch.lastDist = touchDistance(e.touches);
+    pinch.lastMid = touchMidpoint(e.touches);
+  }
+
+  function onViewerTouchEnd(e) {
+    if (e.touches && e.touches.length >= 2) return;
+    if (!pinch) return;
+    if (e.cancelable) e.preventDefault();
+    var p = pinch;
+    var target = p.startZoom * ((p.lastDist || p.startDist) / p.startDist);
+    var min = ZOOM_STEPS[0];
+    var max = ZOOM_STEPS[ZOOM_STEPS.length - 1];
+    target = Math.max(min, Math.min(max, target));
+    var best = 0;
+    for (var i = 1; i < ZOOM_STEPS.length; i++) {
+      if (Math.abs(ZOOM_STEPS[i] - target) < Math.abs(ZOOM_STEPS[best] - target)) best = i;
+    }
+    var anchor = p.lastMid || p.anchor;
+    endViewerPinch();
+    if (ZOOM_STEPS[best] !== viewerZoom) setZoom(best, anchor);
+  }
+
   function viewerSheetUrls(link) {
     var urls = [];
     var primary = link.getAttribute('href');
@@ -1912,6 +2061,7 @@
   function showViewerPdf(url) {
     viewerToken++;
     var token = viewerToken;
+    endViewerPinch();
     stopPdf();
     viewerZoom = 1;
     pdfBaseW = 0;
@@ -2005,6 +2155,7 @@
   function resetViewer() {
     if (els.viewer && els.viewer.open) return;
     viewerToken++;
+    endViewerPinch();
     stopPdf();
     viewerZoom = 1;
     pdfBaseW = 0;
@@ -2167,6 +2318,10 @@
     if (els.zoomFit) els.zoomFit.addEventListener('click', function () { setZoom(0); });
     if (els.viewerBody) els.viewerBody.addEventListener('wheel', onViewerWheel, { passive: false });
     if (els.viewerBody) els.viewerBody.addEventListener('scroll', updateViewerPageCount, { passive: true });
+    els.viewer.addEventListener('touchstart', onViewerTouchStart, { passive: false });
+    els.viewer.addEventListener('touchmove', onViewerTouchMove, { passive: false });
+    els.viewer.addEventListener('touchend', onViewerTouchEnd, { passive: false });
+    els.viewer.addEventListener('touchcancel', onViewerTouchEnd, { passive: false });
     if (els.viewerBody) {
       els.viewerBody.addEventListener('pointerdown', function (e) {
         if (!pdfDoc || !e.target.closest || !e.target.closest('.viewer-pages')) return;

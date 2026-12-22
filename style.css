@@ -1053,6 +1053,7 @@ html[data-theme="dark"] .maker-option .maker-logo {
   align-items: center;
   gap: .4rem;
 }
+.maker-nick { display: none; }
 
 .maker-logo {
   display: block;
@@ -1133,11 +1134,13 @@ body.viewer-open { overflow: hidden; }
   background: transparent;
   color: var(--ink);
   overflow: hidden;
+  touch-action: pan-x pan-y;
 }
 .viewer::backdrop {
   background: rgba(28, 26, 22, .72);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
+  touch-action: pan-x pan-y;
 }
 .viewer[open] {
   display: flex;
@@ -1289,6 +1292,8 @@ body.viewer-open { overflow: hidden; }
   overflow: auto;
   padding: 0;
   background: transparent;
+  touch-action: pan-x pan-y;
+  overscroll-behavior: contain;
 }
 .viewer-body.is-frame {
   padding: 0;
@@ -1298,7 +1303,8 @@ body.viewer-open { overflow: hidden; }
 .viewer-body:focus { outline: none; }
 .viewer-body:focus-visible { outline: 2px solid rgba(255, 255, 255, .85); outline-offset: -2px; }
 .viewer-body.is-zoomed { cursor: grab; }
-.viewer-body.is-panning { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.viewer-body.is-panning,
+.viewer-body.is-pinching { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 
 .viewer-pages {
   display: block;
@@ -1547,7 +1553,7 @@ body.viewer-open { overflow: hidden; }
   .matrix-scroll-hint.is-hidden { visibility: hidden; display: inline-block; }
   .matrix-scroll-hint[hidden] { display: none; }
 
-  /* Phone view uses a compact table with a logo-only maker column.
+  /* Phone view uses a compact table with a logo and short maker name.
      The Filters button opens the filter row in a bottom sheet. */
   .matrix-wrap,
   .matrix-wrap.is-scroll { overflow-y: hidden; }
@@ -1562,10 +1568,11 @@ body.viewer-open { overflow: hidden; }
   .matrix thead tr:first-child th:first-child { width: 32px; padding-left: .28rem; padding-right: .12rem; font-size: 0; }
   .matrix thead tr:first-child th:first-child .th-count { display: none; }
   .matrix tbody td { padding: .38rem .24rem; font-size: .8rem; }
-  .matrix td.maker { width: 32px; padding-left: .28rem; padding-right: .12rem; }
-  .matrix td.maker .maker-inner { gap: 0; }
-  .matrix td.maker .maker-inner > span { display: none; }
-  .matrix td.maker .maker-logo { width: 20px; height: 20px; }
+  .matrix td.maker { width: auto; padding-left: .28rem; padding-right: .2rem; font-size: .68rem; }
+  .matrix td.maker .maker-inner { gap: .22rem; }
+  .matrix td.maker .maker-full { display: none; }
+  .matrix td.maker .maker-nick { display: inline; }
+  .matrix td.maker .maker-logo { width: 18px; height: 18px; }
   .matrix td.prod { min-width: 112px; max-width: 138px; }
   .matrix tbody tr.row-placeholder td { height: 42px; }
   .clear { min-height: 40px; padding: .45rem .9rem; }
