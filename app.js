@@ -108,6 +108,7 @@
   var drawId = 0;
   var pdfDoc = null;
   var pdfjsLib = null;
+  var pdfRenderTasks = [];
   var ZOOM_STEPS = [1, 1.25, 1.5, 2, 2.5, 3];
   var viewerZoom = 1;
   var pdfBaseW = 0;
@@ -1775,8 +1776,30 @@
     return pdfjsLib;
   }
 
+  function cancelPdfRenders() {
+    var tasks = pdfRenderTasks;
+    pdfRenderTasks = [];
+    for (var i = 0; i < tasks.length; i++) {
+      try { tasks[i].cancel(); } catch (err) { /* ignore */ }
+    }
+  }
+
+  function trackPdfRender(task) {
+    pdfRenderTasks.push(task);
+    function done() {
+      var i = pdfRenderTasks.indexOf(task);
+      if (i > -1) pdfRenderTasks.splice(i, 1);
+    }
+    return task.promise.then(done, function (err) {
+      done();
+      if (err && err.name === 'RenderingCancelledException') return;
+      throw err;
+    });
+  }
+
   function stopPdf() {
     drawId++;
+    cancelPdfRenders();
     if (pdfDoc) {
       try { pdfDoc.destroy(); } catch (err) { /* ignore */ }
       pdfDoc = null;
@@ -1821,13 +1844,22 @@
   }
 
   // Draw the pages at the current zoom. Page width is set in CSS pixels;
-  // the canvas bitmap is drawn larger so zoomed pages stay sharp.
+  // the canvas bitmap is drawn larger so zoomed pages stay sharp. On a zoom
+  // change the old pages stretch to the new width at once, then each page
+  // swaps to a sharp canvas when it is ready.
   function drawPdf(doc, token) {
     var id = ++drawId;
+    cancelPdfRenders();
     var pageCssW = Math.max(180, Math.floor(pdfBaseW * viewerZoom));
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var renderW = pageCssW * dpr;
-    els.viewerPages.innerHTML = '';
+    var oldPages = els.viewerPages.querySelectorAll('canvas.viewer-page');
+    var keepOld = oldPages.length > 0;
+    if (keepOld) {
+      for (var p = 0; p < oldPages.length; p++) oldPages[p].style.width = pageCssW + 'px';
+    } else {
+      els.viewerPages.innerHTML = '';
+    }
 
     function next(n) {
       if (n > doc.numPages || token !== viewerToken || id !== drawId) return Promise.resolve();
@@ -1842,12 +1874,14 @@
         canvas.style.width = pageCssW + 'px';
         canvas.style.height = 'auto';
         canvas.setAttribute('aria-label', 'Page ' + n + ' of ' + doc.numPages);
-        els.viewerPages.appendChild(canvas);
-        return page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise
-          .then(function () {
-            if (token !== viewerToken || id !== drawId) return;
-            return next(n + 1);
-          });
+        var old = keepOld ? els.viewerPages.querySelectorAll('canvas.viewer-page')[n - 1] : null;
+        if (!old) els.viewerPages.appendChild(canvas);
+        var task = page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport });
+        return trackPdfRender(task).then(function () {
+          if (token !== viewerToken || id !== drawId) return;
+          if (old && old.parentNode) old.parentNode.replaceChild(canvas, old);
+          return next(n + 1);
+        });
       });
     }
     return next(1).then(function () {
@@ -1898,12 +1932,10 @@
     var fy = body.scrollHeight > 0 ? (body.scrollTop + offsetY) / body.scrollHeight : 0.5;
     viewerZoom = ZOOM_STEPS[index];
     applyZoomButtons();
-    drawPdf(pdfDoc, token).then(function () {
-      if (token !== viewerToken) return;
-      body.scrollLeft = Math.max(0, fx * body.scrollWidth - offsetX);
-      body.scrollTop = Math.max(0, fy * body.scrollHeight - offsetY);
-      updateViewerPageCount();
-    });
+    drawPdf(pdfDoc, token).catch(function () { /* ignore */ });
+    body.scrollLeft = Math.max(0, fx * body.scrollWidth - offsetX);
+    body.scrollTop = Math.max(0, fy * body.scrollHeight - offsetY);
+    updateViewerPageCount();
   }
 
   function stepZoom(delta, anchor) {
@@ -1959,7 +1991,28 @@
   function endViewerPinch() {
     if (!pinch) return;
     pinch = null;
+    if (els.viewerPages) {
+      els.viewerPages.style.transform = '';
+      els.viewerPages.style.transformOrigin = '';
+    }
     if (els.viewerBody) els.viewerBody.classList.remove('is-pinching');
+    applyZoomButtons();
+  }
+
+  // Show the pinch scale at once with a transform. The sharp redraw runs on
+  // release, so the PDF follows the fingers without waiting.
+  function previewPinch(p) {
+    if (!els.viewerPages) return;
+    var min = ZOOM_STEPS[0];
+    var max = ZOOM_STEPS[ZOOM_STEPS.length - 1];
+    var target = p.startZoom * ((p.lastDist || p.startDist) / p.startDist);
+    target = Math.max(min, Math.min(max, target));
+    var ratio = target / p.startZoom;
+    var dx = p.lastMid.x - p.startMid.x;
+    var dy = p.lastMid.y - p.startMid.y;
+    els.viewerPages.style.transformOrigin = p.originX + 'px ' + p.originY + 'px';
+    els.viewerPages.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + ratio.toFixed(4) + ')';
+    if (els.zoomLevel) els.zoomLevel.textContent = Math.round(target * 100) + '%';
   }
 
   // Pinch on the PDF only changes the PDF zoom. Block the browser page zoom
@@ -1971,14 +2024,18 @@
       endViewerPinch();
       return;
     }
+    if (pinch) endViewerPinch();
     var startDist = Math.max(1, touchDistance(e.touches));
     var mid = touchMidpoint(e.touches);
+    var pagesRect = els.viewerPages.getBoundingClientRect();
     pinch = {
       startDist: startDist,
       startZoom: viewerZoom,
       lastDist: startDist,
+      startMid: mid,
       lastMid: mid,
-      anchor: mid
+      originX: mid.x - pagesRect.left,
+      originY: mid.y - pagesRect.top
     };
     if (els.viewerBody) els.viewerBody.classList.add('is-pinching');
   }
@@ -1989,6 +2046,7 @@
     if (!pinch) return;
     pinch.lastDist = touchDistance(e.touches);
     pinch.lastMid = touchMidpoint(e.touches);
+    previewPinch(pinch);
   }
 
   function onViewerTouchEnd(e) {
@@ -2004,7 +2062,7 @@
     for (var i = 1; i < ZOOM_STEPS.length; i++) {
       if (Math.abs(ZOOM_STEPS[i] - target) < Math.abs(ZOOM_STEPS[best] - target)) best = i;
     }
-    var anchor = p.lastMid || p.anchor;
+    var anchor = p.lastMid;
     endViewerPinch();
     if (ZOOM_STEPS[best] !== viewerZoom) setZoom(best, anchor);
   }
