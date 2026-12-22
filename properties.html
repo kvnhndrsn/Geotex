@@ -22,7 +22,7 @@
       }
     } catch (err) {}
   </script>
-  <link rel="stylesheet" href="style.css?v=88">
+  <link rel="stylesheet" href="style.css?v=91">
 </head>
 <body class="page-finder page-props">
   <a class="skip" href="#main">Skip to content</a>
@@ -329,6 +329,12 @@
     </section>
   </main>
 
+  <div class="offline-bar wrap">
+    <span class="offline-label">Offline use</span>
+    <button type="button" class="offline-btn" id="offline-btn">Download for offline</button>
+    <span class="offline-status" id="offline-status" role="status" aria-live="polite"></span>
+  </div>
+
   <dialog class="viewer" id="viewer" aria-label="Standard viewer">
     <div class="viewer-tools" id="viewer-tools" role="group" aria-label="Zoom" hidden>
       <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button>
@@ -348,13 +354,9 @@
 
   <footer class="disclaimer wrap">
     <p>Data is for educational and archival purposes only.</p>
-    <div class="offline-save">
-      <button type="button" class="offline-btn" id="offline-btn" hidden>Download for offline</button>
-      <span class="offline-status" id="offline-status" role="status" aria-live="polite"></span>
-    </div>
   </footer>
 
   <script src="app.js?v=122"></script>
-  <script src="pwa.js?v=1"></script>
+  <script src="pwa.js?v=2"></script>
 </body>
 </html>

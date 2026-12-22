@@ -4,7 +4,7 @@
    Bump CORE_CACHE when the precache list changes. */
 'use strict';
 
-var CORE_CACHE = 'geomatch-core-2026-12-22';
+var CORE_CACHE = 'geomatch-core-2026-12-22-4';
 var PDF_CACHE = 'geomatch-pdfs-v1';
 
 var CORE_PATHS = [

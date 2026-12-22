@@ -1,5 +1,5 @@
 /* GeoMatch offline support: registers the service worker and wires the
-   "Download for offline" button in the footer. */
+   "Download for offline" button below the table. */
 (function () {
   'use strict';
 
@@ -20,9 +20,9 @@
   function setReady(ready) {
     if (!btn) return;
     btn.hidden = false;
-    btn.disabled = !!ready;
+    btn.disabled = false;
     btn.classList.toggle('is-ready', !!ready);
-    btn.textContent = ready ? 'Saved for offline' : 'Download for offline';
+    btn.textContent = 'Download for offline';
   }
 
   // Send a message to the active service worker and collect its replies.
@@ -53,10 +53,10 @@
     if (!state) return;
     if (state.complete) {
       setReady(true);
-      setStatus('All tables are saved for offline use.');
+      setStatus('Saved for offline — all tables are ready.');
     } else {
       setReady(false);
-      setStatus('Saves all tables for offline use.');
+      setStatus('Saves all tables, logos and viewer for use without internet.');
     }
   }
 
@@ -90,7 +90,7 @@
       }).then(function (res) {
         if (res.ok) {
           setReady(true);
-          setStatus('All tables are saved for offline use.');
+          setStatus('Saved for offline — all tables are ready.');
         } else {
           btn.disabled = false;
           btn.textContent = 'Retry download';
