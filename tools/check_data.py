@@ -9,10 +9,11 @@ Checks:
   1. Duplicate product IDs across all data files.
   2. Missing datasheet PDF files.
   3. Properties page anchors, column descriptions and ASTM links.
-  4. Null or absent spec values, counted per field.
-  5. Stored numbers that cannot be found in the linked PDF.
+  4. Offline PDF manifest matches product data, PDF sizes and fingerprints.
+  5. Null or absent spec values, counted per field.
+  6. Stored numbers that cannot be found in the linked PDF.
 
-Exit status is 1 when a hard error is found (checks 1, 2 or 3).
+Exit status is 1 when a hard error is found (checks 1, 2, 3 or 4).
 
 The PDF number check extracts text with pdftotext, accepts common unit
 conversions (metric/imperial, N vs kN, mm vs microns, etc.), and only says
@@ -30,6 +31,8 @@ import sys
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+from build_offline_pdfs import build_manifest
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -301,8 +304,44 @@ def main():
               (len(blocks), len(refs), linked_total))
     print()
 
-    # 4. Missing values.
-    print('4. Missing values')
+    # 4. Offline PDF manifest.
+    print('4. Offline PDF manifest')
+    manifest_path = ROOT / 'offline-pdfs.json'
+    try:
+        existing = json.loads(manifest_path.read_text(encoding='utf-8'))
+    except Exception as exc:
+        print('   FAIL: cannot read offline-pdfs.json (%s).' % exc)
+        print('   Run: python3 tools/build_offline_pdfs.py')
+        hard_fail = True
+    else:
+        try:
+            expected = build_manifest()
+        except SystemExit as exc:
+            print('   FAIL: ' + str(exc))
+            hard_fail = True
+        else:
+            if existing == expected:
+                print('   OK: %d PDFs, sizes and fingerprints match the product data and files.'
+                      % expected['count'])
+            else:
+                old = {f.get('path'): f for f in existing.get('files', []) if isinstance(f, dict)}
+                new = {f['path']: f for f in expected['files']}
+                added = sorted(set(new) - set(old))
+                removed = sorted(set(old) - set(new))
+                changed = sorted(p for p in set(old) & set(new) if old[p] != new[p])
+                print('   FAIL: offline-pdfs.json is out of sync with the product data and PDFs.')
+                if added:
+                    print('   - %d new PDFs: %s' % (len(added), short_list(added, 5)))
+                if removed:
+                    print('   - %d removed PDFs: %s' % (len(removed), short_list(removed, 5)))
+                if changed:
+                    print('   - %d changed PDFs: %s' % (len(changed), short_list(changed, 5)))
+                print('   Run: python3 tools/build_offline_pdfs.py')
+                hard_fail = True
+    print()
+
+    # 5. Missing values.
+    print('5. Missing values')
     complete_rows = 0
     total_rows = 0
     for fname, rows in datasets:
@@ -342,8 +381,8 @@ def main():
           % (complete_rows, total_rows))
     print()
 
-    # 5. Numbers not found in linked PDFs.
-    print('5. Numbers not found in linked PDFs')
+    # 6. Numbers not found in linked PDFs.
+    print('6. Numbers not found in linked PDFs')
     if not shutil.which('pdftotext'):
         print('   SKIPPED: pdftotext is not installed.')
         print()

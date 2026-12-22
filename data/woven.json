@@ -7991,7 +7991,7 @@
         "uv_hours": null,
         "trapezoid_tear": null
       },
-      "viewer_url": "datasheets/legacy/phillips/supac-1984-excerpt.pdf",
+      "viewer_url": "datasheets/legacy/phillips/supac-1984-woven.pdf",
       "source_date": "1984 (TTI Report 414-1F)"
     },
     {
@@ -8018,7 +8018,7 @@
         "uv_hours": null,
         "trapezoid_tear": null
       },
-      "viewer_url": "datasheets/legacy/phillips/supac-1984-excerpt.pdf",
+      "viewer_url": "datasheets/legacy/phillips/supac-1984-woven.pdf",
       "source_date": "1984 (TTI Report 414-1F)"
     },
     {
@@ -8045,7 +8045,7 @@
         "uv_hours": null,
         "trapezoid_tear": null
       },
-      "viewer_url": "datasheets/legacy/phillips/supac-1984-excerpt.pdf",
+      "viewer_url": "datasheets/legacy/phillips/supac-1984-woven.pdf",
       "source_date": "1984 (TTI Report 414-1F)"
     },
     {
@@ -8932,7 +8932,7 @@
       },
       "viewer_url": "datasheets/armtec/armtec-woven-2020.pdf",
       "source_date": "August 2020",
-      "legacy_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006.pdf"
+      "legacy_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006-armtec-series.pdf"
     },
     {
       "id": "armtec-845",
@@ -8960,7 +8960,7 @@
       },
       "viewer_url": "datasheets/armtec/armtec-woven-2020.pdf",
       "source_date": "August 2020",
-      "legacy_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006.pdf"
+      "legacy_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006-armtec-series.pdf"
     },
     {
       "id": "armtec-855",
@@ -8988,7 +8988,7 @@
       },
       "viewer_url": "datasheets/armtec/armtec-woven-2020.pdf",
       "source_date": "August 2020",
-      "legacy_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006.pdf"
+      "legacy_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006-armtec-series.pdf"
     },
     {
       "id": "armtec-825",
@@ -9042,7 +9042,7 @@
         "trapezoid_tear_md": 310,
         "trapezoid_tear_cd": 220
       },
-      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006.pdf",
+      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006-armtec-series.pdf",
       "source_date": "2006"
     },
     {
@@ -9070,7 +9070,7 @@
         "trapezoid_tear_md": 510,
         "trapezoid_tear_cd": 330
       },
-      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006.pdf",
+      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006-woven.pdf",
       "source_date": "2006"
     },
     {
@@ -9098,7 +9098,7 @@
         "trapezoid_tear_md": 670,
         "trapezoid_tear_cd": 730
       },
-      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006.pdf",
+      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006-woven.pdf",
       "source_date": "2006"
     },
     {
@@ -9126,7 +9126,7 @@
         "trapezoid_tear_md": 450,
         "trapezoid_tear_cd": 270
       },
-      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006.pdf",
+      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006-woven.pdf",
       "source_date": "2006"
     },
     {
@@ -9154,7 +9154,7 @@
         "trapezoid_tear_md": 800,
         "trapezoid_tear_cd": 490
       },
-      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006.pdf",
+      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006-woven.pdf",
       "source_date": "2006"
     },
     {
@@ -9182,7 +9182,7 @@
         "trapezoid_tear_md": 800,
         "trapezoid_tear_cd": 800
       },
-      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006.pdf",
+      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006-woven.pdf",
       "source_date": "2006"
     },
     {
@@ -9210,7 +9210,7 @@
         "trapezoid_tear_md": 1110,
         "trapezoid_tear_cd": 1330
       },
-      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006.pdf",
+      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006-woven.pdf",
       "source_date": "2006"
     },
     {
@@ -9237,7 +9237,7 @@
         "uv_hours": null,
         "trapezoid_tear": null
       },
-      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006.pdf",
+      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006-woven.pdf",
       "source_date": "2006"
     },
     {
@@ -9264,7 +9264,7 @@
         "uv_hours": null,
         "trapezoid_tear": null
       },
-      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006.pdf",
+      "viewer_url": "datasheets/armtec/legacy/armtec-geosynthetics-2006-woven.pdf",
       "source_date": "2006"
     },
     {
@@ -10397,7 +10397,7 @@
         "uv_percent": null,
         "uv_hours": null
       },
-      "viewer_url": "datasheets/maccaferri/synteen-sc-high-strength-fabrics.pdf",
+      "viewer_url": "datasheets/maccaferri/synteen-sc14k-14k.pdf",
       "source_date": "23 January 2025"
     },
     {
@@ -10430,7 +10430,7 @@
         "uv_percent": null,
         "uv_hours": null
       },
-      "viewer_url": "datasheets/maccaferri/synteen-sc-high-strength-fabrics.pdf",
+      "viewer_url": "datasheets/maccaferri/synteen-sc7200-7200.pdf",
       "source_date": "23 January 2025"
     },
     {
@@ -10463,7 +10463,7 @@
         "uv_percent": null,
         "uv_hours": null
       },
-      "viewer_url": "datasheets/maccaferri/synteen-sc-high-strength-fabrics.pdf",
+      "viewer_url": "datasheets/maccaferri/synteen-sc9600-9600.pdf",
       "source_date": "13 February 2023"
     },
     {
@@ -11614,7 +11614,7 @@
         "uv_percent": null,
         "uv_hours": null
       },
-      "viewer_url": "datasheets/maccaferri/mactex-w2-series.pdf",
+      "viewer_url": "datasheets/maccaferri/mactex-w2-20s.pdf",
       "source_date": "Rev. 2, 28.10.2020"
     },
     {
@@ -11647,7 +11647,7 @@
         "uv_percent": null,
         "uv_hours": null
       },
-      "viewer_url": "datasheets/maccaferri/mactex-w2-series.pdf",
+      "viewer_url": "datasheets/maccaferri/mactex-w2-30s.pdf",
       "source_date": "Rev. 2, 28.10.2020"
     },
     {
@@ -11680,7 +11680,7 @@
         "uv_percent": null,
         "uv_hours": null
       },
-      "viewer_url": "datasheets/maccaferri/mactex-w2-series.pdf",
+      "viewer_url": "datasheets/maccaferri/mactex-w2-50-05.pdf",
       "source_date": "Rev. 2, 28.10.2020"
     },
     {
@@ -11713,7 +11713,7 @@
         "uv_percent": null,
         "uv_hours": null
       },
-      "viewer_url": "datasheets/maccaferri/mactex-w2-series.pdf",
+      "viewer_url": "datasheets/maccaferri/mactex-w2-60-05.pdf",
       "source_date": "Rev. 2, 28.10.2020"
     },
     {
@@ -11746,7 +11746,7 @@
         "uv_percent": null,
         "uv_hours": null
       },
-      "viewer_url": "datasheets/maccaferri/mactex-w2-series.pdf",
+      "viewer_url": "datasheets/maccaferri/mactex-w2-80-05.pdf",
       "source_date": "Rev. 2, 28.10.2020"
     },
     {
@@ -11779,7 +11779,7 @@
         "uv_percent": null,
         "uv_hours": null
       },
-      "viewer_url": "datasheets/maccaferri/mactex-w2-series.pdf",
+      "viewer_url": "datasheets/maccaferri/mactex-w2-100-05.pdf",
       "source_date": "Rev. 2, 28.10.2020"
     },
     {
@@ -11812,7 +11812,7 @@
         "uv_percent": null,
         "uv_hours": null
       },
-      "viewer_url": "datasheets/maccaferri/mactex-w2-series.pdf",
+      "viewer_url": "datasheets/maccaferri/mactex-w2-120-10.pdf",
       "source_date": "Rev. 2, 28.10.2020"
     },
     {
@@ -11845,7 +11845,7 @@
         "uv_percent": null,
         "uv_hours": null
       },
-      "viewer_url": "datasheets/maccaferri/mactex-w2-series.pdf",
+      "viewer_url": "datasheets/maccaferri/mactex-w2-140-10.pdf",
       "source_date": "Rev. 2, 28.10.2020"
     },
     {
@@ -11878,7 +11878,7 @@
         "uv_percent": null,
         "uv_hours": null
       },
-      "viewer_url": "datasheets/maccaferri/mactex-w2-series.pdf",
+      "viewer_url": "datasheets/maccaferri/mactex-w2-150-10.pdf",
       "source_date": "Rev. 2, 15.12.2020"
     },
     {

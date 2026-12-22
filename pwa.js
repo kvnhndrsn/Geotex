@@ -31,11 +31,12 @@
     return Number(value || 0).toLocaleString('en-US');
   }
 
-  function fmtMB(bytes) {
-    var mb = (bytes || 0) / 1048576;
-    if (mb >= 10) return String(Math.round(mb));
-    if (mb >= 1) return mb.toFixed(1);
-    return String(Math.round((bytes || 0) / 1024)) + ' KB';
+  function fmtSize(bytes) {
+    var n = bytes || 0;
+    var mb = n / 1048576;
+    if (mb >= 10) return Math.round(mb) + ' MB';
+    if (mb >= 1) return mb.toFixed(1) + ' MB';
+    return Math.max(1, Math.round(n / 1024)) + ' KB';
   }
 
   function setButton(label, disabled, ready) {
@@ -76,9 +77,14 @@
     if (state.pdfTotal > 0) {
       if (state.pdfComplete) {
         setWarning('All ' + fmtCount(state.pdfTotal) + ' datasheets are saved for offline use.');
+      } else if (state.pdfCached > 0) {
+        var left = state.pdfTotal - state.pdfCached;
+        var leftBytes = Math.max(0, (state.pdfBytes || 0) - (state.pdfCachedBytes || 0));
+        setWarning(fmtCount(left) + ' of ' + fmtCount(state.pdfTotal) + ' datasheets still to download (about ' +
+          fmtSize(leftBytes) + '). Use Wi-Fi and keep the app open.');
       } else {
         setWarning('Download all ' + fmtCount(state.pdfTotal) + ' datasheets for offline use. This adds about ' +
-          fmtMB(state.pdfBytes) + ' MB. Use Wi-Fi and keep the app open.');
+          fmtSize(state.pdfBytes) + '. Use Wi-Fi and keep the app open.');
       }
     }
 
@@ -86,12 +92,8 @@
       setButton('All datasheets saved', true, true);
       setPdfStatus('');
     } else {
-      setButton('Download all datasheets', false, false);
-      if (state.pdfCached > 0) {
-        setPdfStatus(fmtCount(state.pdfCached) + ' of ' + fmtCount(state.pdfTotal) + ' PDFs already saved.');
-      } else {
-        setPdfStatus('');
-      }
+      setButton(state.pdfCached > 0 ? 'Download remaining datasheets' : 'Download all datasheets', false, false);
+      setPdfStatus('');
     }
 
     if (state.coreComplete) {
@@ -141,7 +143,7 @@
         if (msg.type === 'PDF_PROGRESS') {
           btn.textContent = 'Saving PDFs…';
           setPdfStatus('Saved ' + fmtCount(msg.saved) + ' of ' + fmtCount(msg.total) +
-            ' PDFs — ' + fmtMB(msg.bytesSaved) + ' of ' + fmtMB(msg.bytesTotal) + ' MB' +
+            ' PDFs — ' + fmtSize(msg.bytesSaved) + ' of ' + fmtSize(msg.bytesTotal) +
             (msg.failed ? ' (' + fmtCount(msg.failed) + ' failed)' : ''));
         }
       }).then(function (res) {

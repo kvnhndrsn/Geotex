@@ -5285,7 +5285,7 @@
         "junction_efficiency": null
       },
       "source_date": "Rev. AH, 20.02.2025",
-      "viewer_url": "datasheets/geogrids/maccaferri/macgrid-wg-cw-series.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/macgrid-wg-4-5s.pdf"
     },
     {
       "id": "us-fabrics-basegrid-11",
@@ -6179,7 +6179,7 @@
         "junction_efficiency": null
       },
       "source_date": "Rev. 15, 28.10.2020",
-      "viewer_url": "datasheets/geogrids/maccaferri/macgrid-wg-cw-series.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/macgrid-wg-10.pdf"
     },
     {
       "id": "maccaferri-macgrid-wg-12",
@@ -6203,7 +6203,7 @@
         "junction_efficiency": null
       },
       "source_date": "Rev. 15, 28.10.2020",
-      "viewer_url": "datasheets/geogrids/maccaferri/macgrid-wg-cw-series.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/macgrid-wg-12.pdf"
     },
     {
       "id": "maccaferri-macgrid-wg-15",
@@ -6227,7 +6227,7 @@
         "junction_efficiency": null
       },
       "source_date": "Rev. 15, 28.10.2020",
-      "viewer_url": "datasheets/geogrids/maccaferri/macgrid-wg-cw-series.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/macgrid-wg-15.pdf"
     },
     {
       "id": "maccaferri-macgrid-wg-25",
@@ -6251,7 +6251,7 @@
         "junction_efficiency": null
       },
       "source_date": "Rev. 15, 28.10.2020",
-      "viewer_url": "datasheets/geogrids/maccaferri/macgrid-wg-cw-series.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/macgrid-wg-25.pdf"
     },
     {
       "id": "maccaferri-macgrid-wg-50",
@@ -6275,7 +6275,7 @@
         "junction_efficiency": null
       },
       "source_date": "Rev. 15, 28.10.2020",
-      "viewer_url": "datasheets/geogrids/maccaferri/macgrid-wg-cw-series.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/macgrid-wg-50.pdf"
     },
     {
       "id": "maccaferri-macgrid-wg-11",
@@ -6328,7 +6328,7 @@
         "fabric_aos": null
       },
       "source_date": "Rev. 02, 08.02.2022",
-      "viewer_url": "datasheets/geogrids/maccaferri/macgrid-wg-cw-series.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/macgrid-cw-20.pdf"
     },
     {
       "id": "maccaferri-synteen-sf20",
@@ -6640,7 +6640,7 @@
         "junction_efficiency": 93
       },
       "source_date": "Undated brochure",
-      "viewer_url": "datasheets/geogrids/maccaferri/synteen-biaxial-geogrids.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/synteen-stf-p11.pdf"
     },
     {
       "id": "maccaferri-synteen-stf-p12",
@@ -6664,7 +6664,7 @@
         "junction_efficiency": 93
       },
       "source_date": "Undated brochure",
-      "viewer_url": "datasheets/geogrids/maccaferri/synteen-biaxial-geogrids.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/synteen-stf-p12.pdf"
     },
     {
       "id": "maccaferri-paralink-300",
@@ -10739,7 +10739,7 @@
         "fabric_aos": null
       },
       "source_date": "Rev. 04, 28.06.2024",
-      "viewer_url": "datasheets/geogrids/maccaferri/paragrid-hf-series.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/paragrid-hf-90-5.pdf"
     },
     {
       "id": "maccaferri-paragrid-hf-100-5",
@@ -10768,7 +10768,7 @@
         "fabric_aos": null
       },
       "source_date": "Rev. 04, 28.06.2024",
-      "viewer_url": "datasheets/geogrids/maccaferri/paragrid-hf-series.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/paragrid-hf-100-5.pdf"
     },
     {
       "id": "maccaferri-paragrid-hf-125-5",
@@ -10797,7 +10797,7 @@
         "fabric_aos": null
       },
       "source_date": "Rev. 04, 28.06.2024",
-      "viewer_url": "datasheets/geogrids/maccaferri/paragrid-hf-series.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/paragrid-hf-125-5.pdf"
     },
     {
       "id": "maccaferri-paragrid-hf-150-5",
@@ -10826,7 +10826,7 @@
         "fabric_aos": null
       },
       "source_date": "Rev. 04, 28.06.2024",
-      "viewer_url": "datasheets/geogrids/maccaferri/paragrid-hf-series.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/paragrid-hf-150-5.pdf"
     },
     {
       "id": "maccaferri-paragrid-hf-175-5",
@@ -10855,7 +10855,7 @@
         "fabric_aos": null
       },
       "source_date": "Rev. 04, 28.06.2024",
-      "viewer_url": "datasheets/geogrids/maccaferri/paragrid-hf-series.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/paragrid-hf-175-5.pdf"
     },
     {
       "id": "maccaferri-paragrid-hf-200-5",
@@ -10884,7 +10884,7 @@
         "fabric_aos": null
       },
       "source_date": "Rev. 04, 28.06.2024",
-      "viewer_url": "datasheets/geogrids/maccaferri/paragrid-hf-series.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/paragrid-hf-200-5.pdf"
     },
     {
       "id": "maccaferri-paragrid-hf-250-5",
@@ -10913,7 +10913,7 @@
         "fabric_aos": null
       },
       "source_date": "Rev. 04, 28.06.2024",
-      "viewer_url": "datasheets/geogrids/maccaferri/paragrid-hf-series.pdf"
+      "viewer_url": "datasheets/geogrids/maccaferri/paragrid-hf-250-5.pdf"
     },
     {
       "id": "maccaferri-paralink-400",
@@ -14102,7 +14102,7 @@
         "fabric_flow": null,
         "fabric_aos": null
       },
-      "viewer_url": "datasheets/geogrids/ace/acegrid-gg.pdf",
+      "viewer_url": "datasheets/geogrids/ace/acegrid-gg-40-200.pdf",
       "source_date": "February 2025"
     },
     {
@@ -14131,7 +14131,7 @@
         "fabric_flow": null,
         "fabric_aos": null
       },
-      "viewer_url": "datasheets/geogrids/ace/acegrid-gg.pdf",
+      "viewer_url": "datasheets/geogrids/ace/acegrid-gg-40-200.pdf",
       "source_date": "February 2025"
     },
     {
@@ -14160,7 +14160,7 @@
         "fabric_flow": null,
         "fabric_aos": null
       },
-      "viewer_url": "datasheets/geogrids/ace/acegrid-gg.pdf",
+      "viewer_url": "datasheets/geogrids/ace/acegrid-gg-40-200.pdf",
       "source_date": "February 2025"
     },
     {
@@ -14189,7 +14189,7 @@
         "fabric_flow": null,
         "fabric_aos": null
       },
-      "viewer_url": "datasheets/geogrids/ace/acegrid-gg.pdf",
+      "viewer_url": "datasheets/geogrids/ace/acegrid-gg-40-200.pdf",
       "source_date": "February 2025"
     },
     {
@@ -14218,7 +14218,7 @@
         "fabric_flow": null,
         "fabric_aos": null
       },
-      "viewer_url": "datasheets/geogrids/ace/acegrid-gg.pdf",
+      "viewer_url": "datasheets/geogrids/ace/acegrid-gg-40-200.pdf",
       "source_date": "February 2025"
     },
     {
@@ -14247,7 +14247,7 @@
         "fabric_flow": null,
         "fabric_aos": null
       },
-      "viewer_url": "datasheets/geogrids/ace/acegrid-gg.pdf",
+      "viewer_url": "datasheets/geogrids/ace/acegrid-gg-40-200.pdf",
       "source_date": "February 2025"
     },
     {
@@ -14276,7 +14276,7 @@
         "fabric_flow": null,
         "fabric_aos": null
       },
-      "viewer_url": "datasheets/geogrids/ace/acegrid-gg.pdf",
+      "viewer_url": "datasheets/geogrids/ace/acegrid-gg-40-200.pdf",
       "source_date": "February 2025"
     },
     {
@@ -14305,7 +14305,7 @@
         "fabric_flow": null,
         "fabric_aos": null
       },
-      "viewer_url": "datasheets/geogrids/ace/acegrid-gg.pdf",
+      "viewer_url": "datasheets/geogrids/ace/acegrid-gg-300-900.pdf",
       "source_date": "February 2025"
     },
     {
@@ -14334,7 +14334,7 @@
         "fabric_flow": null,
         "fabric_aos": null
       },
-      "viewer_url": "datasheets/geogrids/ace/acegrid-gg.pdf",
+      "viewer_url": "datasheets/geogrids/ace/acegrid-gg-300-900.pdf",
       "source_date": "February 2025"
     },
     {
@@ -14363,7 +14363,7 @@
         "fabric_flow": null,
         "fabric_aos": null
       },
-      "viewer_url": "datasheets/geogrids/ace/acegrid-gg.pdf",
+      "viewer_url": "datasheets/geogrids/ace/acegrid-gg-300-900.pdf",
       "source_date": "February 2025"
     },
     {
@@ -14392,7 +14392,7 @@
         "fabric_flow": null,
         "fabric_aos": null
       },
-      "viewer_url": "datasheets/geogrids/ace/acegrid-gg.pdf",
+      "viewer_url": "datasheets/geogrids/ace/acegrid-gg-300-900.pdf",
       "source_date": "February 2025"
     },
     {
@@ -14421,7 +14421,7 @@
         "fabric_flow": null,
         "fabric_aos": null
       },
-      "viewer_url": "datasheets/geogrids/ace/acegrid-gg.pdf",
+      "viewer_url": "datasheets/geogrids/ace/acegrid-gg-300-900.pdf",
       "source_date": "February 2025"
     },
     {
@@ -14450,7 +14450,7 @@
         "fabric_flow": null,
         "fabric_aos": null
       },
-      "viewer_url": "datasheets/geogrids/permathene/permathene-uniaxial.pdf",
+      "viewer_url": "datasheets/geogrids/permathene/permathene-permagrid-80.pdf",
       "source_date": "Sept 1, 2012"
     },
     {
@@ -14479,7 +14479,7 @@
         "fabric_flow": null,
         "fabric_aos": null
       },
-      "viewer_url": "datasheets/geogrids/permathene/permathene-uniaxial.pdf",
+      "viewer_url": "datasheets/geogrids/permathene/permathene-permagrid-120.pdf",
       "source_date": "Sept 1, 2012"
     },
     {

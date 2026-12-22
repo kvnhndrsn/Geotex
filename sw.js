@@ -5,8 +5,8 @@
    Bump CORE_CACHE when the precache list changes. */
 'use strict';
 
-var CORE_CACHE = 'geomatch-core-2026-12-22-5';
-var PDF_CACHE = 'geomatch-pdfs-v1';
+var CORE_CACHE = 'geomatch-core-2026-12-22-9';
+var PDF_CACHE = 'geomatch-pdfs-v2';
 
 var CORE_PATHS = [
   './',
@@ -205,51 +205,97 @@ async function saveCore(port) {
 }
 
 var pdfManifestCache = null;
+var pdfManifestCheckedAt = 0;
 
-async function getPdfManifest() {
-  if (pdfManifestCache) return pdfManifestCache;
+// Keep the query string here, because PDF cache keys carry ?rev=.
+function fullKey(url) {
+  var u = new URL(url, BASE);
+  u.hash = '';
+  return u.href;
+}
+
+function pdfKeyFor(item) {
+  var u = new URL(pathUrl(item.path));
+  u.search = item.rev ? '?rev=' + encodeURIComponent(item.rev) : '';
+  u.hash = '';
+  return u.href;
+}
+
+function relativePathFor(url) {
+  var u = new URL(url, BASE);
+  if (u.pathname.indexOf(BASE.pathname) !== 0) return null;
+  var rel = u.pathname.slice(BASE.pathname.length);
+  try { return decodeURIComponent(rel); } catch (err) { return rel; }
+}
+
+function parsePdfManifest(data) {
+  var files = Array.isArray(data && data.files) ? data.files : [];
+  var totalBytes = 0;
+  var clean = [];
+  for (var i = 0; i < files.length; i++) {
+    var item = files[i];
+    if (!item || !item.path) continue;
+    var bytes = typeof item.bytes === 'number' ? item.bytes : 0;
+    var rev = typeof item.rev === 'string' ? item.rev : '';
+    totalBytes += bytes;
+    clean.push({ path: item.path, bytes: bytes, rev: rev });
+  }
+  return {
+    count: clean.length,
+    bytes: clean.length && typeof data.bytes === 'number' ? data.bytes : totalBytes,
+    files: clean
+  };
+}
+
+// Prefer the network so a new manifest appears after data or PDF changes.
+// The core cache is the offline fallback.
+async function getPdfManifest(force) {
+  var now = Date.now();
   var cache = await caches.open(CORE_CACHE);
   var url = pathUrl('offline-pdfs.json');
-  var res = await cache.match(url);
-  if (!res) {
+  var stale = now - pdfManifestCheckedAt > 5 * 60 * 1000;
+  if (force || !pdfManifestCache || stale) {
+    pdfManifestCheckedAt = now;
+    try {
+      var res = await fetch(url + '?t=' + now, { cache: 'no-store' });
+      if (res && res.status === 200) {
+        await cache.put(url, res.clone());
+        pdfManifestCache = parsePdfManifest(await res.json());
+        return pdfManifestCache;
+      }
+    } catch (err) { /* offline: fall back to the cached copy */ }
+  }
+  if (pdfManifestCache) return pdfManifestCache;
+  var hit = await cache.match(url);
+  if (!hit) {
     try {
       var fetched = await fetch(url);
       if (fetched && fetched.status === 200) {
-        res = fetched;
         await cache.put(url, fetched.clone());
+        hit = fetched;
       }
     } catch (err) { /* handled below */ }
   }
-  if (!res || !res.ok) return { count: 0, bytes: 0, files: [] };
-  var data = await res.json();
-  if (!Array.isArray(data.files)) data.files = [];
-  var totalBytes = 0;
-  for (var i = 0; i < data.files.length; i++) {
-    var item = data.files[i];
-    if (!item || !item.path) continue;
-    if (typeof item.bytes !== 'number') item.bytes = 0;
-    totalBytes += item.bytes;
+  if (!hit || !hit.ok) return { count: 0, bytes: 0, files: [] };
+  try {
+    pdfManifestCache = parsePdfManifest(await hit.json());
+  } catch (err) {
+    return { count: 0, bytes: 0, files: [] };
   }
-  pdfManifestCache = {
-    count: data.files.length,
-    bytes: typeof data.bytes === 'number' ? data.bytes : totalBytes,
-    files: data.files
-  };
   return pdfManifestCache;
 }
 
-async function pdfStatus() {
-  var manifest = await getPdfManifest();
+async function pdfStatus(force) {
+  var manifest = await getPdfManifest(force);
   var cache = await caches.open(PDF_CACHE);
   var keys = await cache.keys();
   var have = Object.create(null);
-  for (var i = 0; i < keys.length; i++) have[keyFor(keys[i].url)] = true;
+  for (var i = 0; i < keys.length; i++) have[fullKey(keys[i].url)] = true;
   var cached = 0;
   var cachedBytes = 0;
   for (var j = 0; j < manifest.files.length; j++) {
     var item = manifest.files[j];
-    if (!item || !item.path) continue;
-    if (have[keyFor(pathUrl(item.path))]) {
+    if (have[pdfKeyFor(item)]) {
       cached++;
       cachedBytes += item.bytes || 0;
     }
@@ -265,9 +311,10 @@ async function pdfStatus() {
   };
 }
 
-// Download every datasheet in offline-pdfs.json that is not saved yet.
+// Download every datasheet in offline-pdfs.json that is new or changed.
+// Unchanged PDFs stay in the cache; cache keys include the file revision.
 async function saveAllPdfs(port) {
-  var manifest = await getPdfManifest();
+  var manifest = await getPdfManifest(true);
   var files = manifest.files;
   var total = files.length;
   if (!total) {
@@ -282,7 +329,7 @@ async function saveAllPdfs(port) {
   var cache = await caches.open(PDF_CACHE);
   var cacheKeys = await cache.keys();
   var have = Object.create(null);
-  for (var i = 0; i < cacheKeys.length; i++) have[keyFor(cacheKeys[i].url)] = true;
+  for (var i = 0; i < cacheKeys.length; i++) have[fullKey(cacheKeys[i].url)] = true;
 
   var cached = 0;
   var cachedBytes = 0;
@@ -293,7 +340,7 @@ async function saveAllPdfs(port) {
     if (!file || !file.path) continue;
     var size = file.bytes || 0;
     totalBytes += size;
-    if (have[keyFor(pathUrl(file.path))]) {
+    if (have[pdfKeyFor(file)]) {
       cached++;
       cachedBytes += size;
     } else {
@@ -330,10 +377,11 @@ async function saveAllPdfs(port) {
       if (index >= pending.length) return;
       var item = pending[index];
       var url = pathUrl(item.path);
+      var fetchUrl = url + (item.rev ? '?rev=' + encodeURIComponent(item.rev) : '');
       try {
-        var res = await fetch(url);
+        var res = await fetch(fetchUrl, { cache: 'no-store' });
         if (!res || res.status !== 200) throw new Error('HTTP ' + (res ? res.status : '?'));
-        await cache.put(keyFor(url), res);
+        await cache.put(pdfKeyFor(item), res);
         cached++;
         cachedBytes += item.bytes || 0;
         consecutiveFailures = 0;
@@ -351,6 +399,18 @@ async function saveAllPdfs(port) {
   await Promise.all(pool);
 
   var complete = cached === total;
+  if (complete) {
+    // Drop old revisions and PDFs that are no longer in the manifest.
+    try {
+      var valid = Object.create(null);
+      for (var v = 0; v < files.length; v++) valid[pdfKeyFor(files[v])] = true;
+      var allKeys = await cache.keys();
+      for (var k = 0; k < allKeys.length; k++) {
+        if (!valid[fullKey(allKeys[k].url)]) await cache.delete(allKeys[k]);
+      }
+    } catch (err) { /* cleanup is best effort */ }
+  }
+
   var state = {
     ok: failed === 0 && complete,
     complete: complete,
@@ -450,12 +510,21 @@ function handleAsset(event, request, key) {
 
 async function handlePdf(request, key) {
   var cache = await caches.open(PDF_CACHE);
-  var hit = await cache.match(key);
+  var manifest = await getPdfManifest(false);
+  var rel = relativePathFor(request.url);
+  var entry = null;
+  if (rel) {
+    for (var i = 0; i < manifest.files.length; i++) {
+      if (manifest.files[i].path === rel) { entry = manifest.files[i]; break; }
+    }
+  }
+  var cacheKey = entry ? pdfKeyFor(entry) : key;
+  var hit = await cache.match(cacheKey);
   if (hit) return hit;
   try {
     var res = await fetch(request);
     var cacheable = res && res.status === 200 && !request.headers.has('range');
-    if (cacheable) await cache.put(key, res.clone());
+    if (cacheable) await cache.put(cacheKey, res.clone());
     return res;
   } catch (err) {
     return new Response('This datasheet is not saved for offline use.', {
@@ -495,7 +564,7 @@ self.addEventListener('message', function (event) {
   var data = event.data || {};
   var port = event.ports && event.ports[0];
   if (data.type === 'CHECK_CACHE') {
-    event.waitUntil(Promise.all([coreStatus(), pdfStatus()]).then(function (results) {
+    event.waitUntil(Promise.all([coreStatus(), pdfStatus(true)]).then(function (results) {
       var core = results[0];
       var pdf = results[1];
       report(port, {
@@ -507,6 +576,7 @@ self.addEventListener('message', function (event) {
         coreComplete: core.complete,
         pdfComplete: pdf.complete,
         pdfCached: pdf.cached,
+        pdfMissing: pdf.missing,
         pdfTotal: pdf.count,
         pdfBytes: pdf.bytes,
         pdfCachedBytes: pdf.cachedBytes
