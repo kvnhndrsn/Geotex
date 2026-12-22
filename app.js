@@ -87,6 +87,12 @@
     searchNote: document.getElementById('search-note'),
     sparseNote: document.getElementById('sparse-note'),
     makerFilter: null,
+    makerFilterLabel: null,
+    makerFilterCount: null,
+    makerDialog: null,
+    makerList: null,
+    makerAllBtn: null,
+    makerDialogCount: null,
     productFilter: null,
     typeFilter: null,
     gridFilters: {},
@@ -114,6 +120,8 @@
   var others = []; // products from the other table pages, for search links
   var sortKey = '';  // column key, or 'manufacturer' / 'product'
   var sortDir = 'asc';
+  var makerOptions = [];      // sorted makers for this table, with product counts
+  var selectedMakers = null;  // null means every maker is selected
 
   var rowCache = {};
   var rowCacheUnits = '';
@@ -350,6 +358,159 @@
       col.sparse = products.length > 0 && col.count < products.length / 2;
       return col;
     });
+    buildMakerOptions();
+  }
+
+  function buildMakerOptions() {
+    var counts = Object.create(null);
+    products.forEach(function (p) {
+      var name = p.manufacturer || '';
+      if (!name) return;
+      counts[name] = (counts[name] || 0) + 1;
+    });
+    makerOptions = Object.keys(counts).sort(function (a, b) {
+      return a.localeCompare(b, undefined, { sensitivity: 'base' });
+    }).map(function (name) {
+      return { name: name, count: counts[name], logo: MAKER_LOGOS[name] || '' };
+    });
+  }
+
+  function selectedMakerCount() {
+    if (selectedMakers === null) return makerOptions.length;
+    return Object.keys(selectedMakers).length;
+  }
+
+  function makerFilterActive() {
+    return selectedMakers !== null && selectedMakerCount() < makerOptions.length;
+  }
+
+  function isMakerSelected(name) {
+    return selectedMakers === null || selectedMakers[name] === true;
+  }
+
+  function ensureMakerDialog() {
+    if (els.makerDialog) return;
+    var dialog = document.createElement('dialog');
+    dialog.className = 'maker-dialog';
+    dialog.id = 'maker-dialog';
+    dialog.setAttribute('aria-labelledby', 'maker-dialog-title');
+    dialog.innerHTML =
+      '<div class="maker-dialog-head">' +
+        '<h2 class="maker-dialog-title" id="maker-dialog-title">Manufacturers</h2>' +
+        '<button type="button" class="maker-dialog-close" id="maker-dialog-close" aria-label="Close manufacturer list">×</button>' +
+      '</div>' +
+      '<div class="maker-dialog-tools">' +
+        '<button type="button" class="maker-all-btn" id="maker-all-btn">Deselect all</button>' +
+        '<span class="maker-dialog-count" id="maker-dialog-count" role="status" aria-live="polite"></span>' +
+      '</div>' +
+      '<div class="maker-list" id="maker-list" role="group" aria-label="Choose manufacturers"></div>';
+    document.body.appendChild(dialog);
+    els.makerDialog = dialog;
+    els.makerList = document.getElementById('maker-list');
+    els.makerAllBtn = document.getElementById('maker-all-btn');
+    els.makerDialogCount = document.getElementById('maker-dialog-count');
+    document.getElementById('maker-dialog-close').addEventListener('click', closeMakerDialog);
+    els.makerAllBtn.addEventListener('click', function () {
+      selectedMakers = selectedMakers === null ? Object.create(null) : null;
+      syncMakerControls();
+      scheduleRender();
+    });
+    els.makerList.addEventListener('change', function (e) {
+      var input = e.target;
+      if (!input || input.type !== 'checkbox' || !input.dataset.maker) return;
+      setMakerSelected(input.dataset.maker, input.checked);
+    });
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) closeMakerDialog();
+    });
+    dialog.addEventListener('close', function () {
+      document.body.classList.remove('maker-open');
+      if (els.makerFilter) els.makerFilter.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function buildMakerList() {
+    if (!els.makerList) return;
+    els.makerList.innerHTML = makerOptions.map(function (opt) {
+      var logo = opt.logo
+        ? '<img class="maker-logo maker-option-logo" src="' + esc(opt.logo) + '" alt="" loading="lazy" decoding="async">'
+        : '';
+      return '<label class="maker-option">' +
+        '<input type="checkbox" data-maker="' + esc(opt.name) + '">' +
+        logo +
+        '<span class="maker-option-name">' + esc(opt.name) + '</span>' +
+        '<span class="maker-option-count" aria-label="' + opt.count + ' products">' + opt.count + '</span>' +
+        '</label>';
+    }).join('');
+  }
+
+  function setMakerSelected(name, on) {
+    if (on) {
+      if (selectedMakers === null) return;
+      selectedMakers[name] = true;
+      if (Object.keys(selectedMakers).length === makerOptions.length) selectedMakers = null;
+    } else {
+      if (selectedMakers === null) {
+        selectedMakers = Object.create(null);
+        makerOptions.forEach(function (opt) { selectedMakers[opt.name] = true; });
+      }
+      delete selectedMakers[name];
+    }
+    syncMakerControls();
+    scheduleRender();
+  }
+
+  function syncMakerControls() {
+    var total = makerOptions.length;
+    var count = selectedMakerCount();
+    var allSelected = selectedMakers === null || (total > 0 && count === total);
+    if (els.makerList) {
+      var boxes = els.makerList.querySelectorAll('input[data-maker]');
+      for (var i = 0; i < boxes.length; i++) {
+        boxes[i].checked = isMakerSelected(boxes[i].dataset.maker);
+      }
+    }
+    if (els.makerAllBtn) {
+      els.makerAllBtn.textContent = allSelected ? 'Deselect all' : 'Select all';
+    }
+    if (els.makerDialogCount) {
+      els.makerDialogCount.textContent = count + ' of ' + total + ' selected';
+    }
+    if (els.makerFilterLabel) {
+      var label;
+      if (allSelected) label = 'All makers';
+      else if (count === 0) label = 'No makers selected';
+      else if (count === 1) label = Object.keys(selectedMakers)[0];
+      else label = count + ' makers';
+      els.makerFilterLabel.textContent = label;
+      if (els.makerFilter) els.makerFilter.title = allSelected ? 'Filter by manufacturer' : label;
+    }
+    if (els.makerFilterCount) {
+      els.makerFilterCount.textContent = allSelected ? String(total) : count + '/' + total;
+    }
+    if (els.makerFilter) {
+      els.makerFilter.classList.toggle('has-selection', !allSelected);
+    }
+  }
+
+  function openMakerDialog() {
+    if (!els.makerDialog) return;
+    syncMakerControls();
+    if (typeof els.makerDialog.showModal === 'function') {
+      if (!els.makerDialog.open) els.makerDialog.showModal();
+    } else {
+      els.makerDialog.setAttribute('open', '');
+    }
+    document.body.classList.add('maker-open');
+    if (els.makerFilter) els.makerFilter.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeMakerDialog() {
+    if (!els.makerDialog) return;
+    if (typeof els.makerDialog.close === 'function') els.makerDialog.close();
+    else els.makerDialog.removeAttribute('open');
+    document.body.classList.remove('maker-open');
+    if (els.makerFilter) els.makerFilter.setAttribute('aria-expanded', 'false');
   }
 
   function renderHead() {
@@ -360,8 +521,9 @@
                '<span class="count-label">' + countNoun + '</span></span>' +
                'Manufacturer<span class="sort-mark" aria-hidden="true"></span></th>' +
                '<th scope="col" tabindex="0" data-sort="product">Product<span class="sort-mark" aria-hidden="true"></span></th>';
-    var filters = '<th data-label="Manufacturer"><input class="col-filter col-text" id="maker-filter" type="search" placeholder="filter maker"' +
-                  ' aria-label="Filter by manufacturer" autocomplete="off"></th>' +
+    var filters = '<th data-label="Manufacturer"><button type="button" class="maker-picker" id="maker-filter" aria-haspopup="dialog" aria-expanded="false" aria-label="Filter by manufacturer">' +
+                  '<span class="maker-picker-label" id="maker-picker-label">All makers</span>' +
+                  '<span class="maker-picker-count" id="maker-picker-count"></span></button></th>' +
                   '<th data-label="Product"><input class="col-filter col-text" id="product-filter" type="search" placeholder="filter product"' +
                   ' aria-label="Filter by product name" autocomplete="off"></th>';
 
@@ -416,6 +578,11 @@
     }
 
     els.makerFilter = document.getElementById('maker-filter');
+    els.makerFilterLabel = document.getElementById('maker-picker-label');
+    els.makerFilterCount = document.getElementById('maker-picker-count');
+    if (els.makerFilter) els.makerFilter.addEventListener('click', openMakerDialog);
+    ensureMakerDialog();
+    buildMakerList();
     els.productFilter = document.getElementById('product-filter');
     els.typeFilter = document.getElementById('type-filter');
     els.gridFilters = {};
@@ -436,6 +603,7 @@
 
     populateMobileSort();
     updateSortMarks();
+    syncMakerControls();
     updateSticky();
   }
 
@@ -630,23 +798,38 @@
   }
 
   // On phones the sideways-scrolling table wrapper stops CSS sticky headers
-  // from sticking to the page. Shift the header down with the page scroll instead.
+  // from sticking to the page. Shift the header row with a transform instead.
+  // Measure the table once when layout changes, then read only scrollY while scrolling.
+  var mobileHeadGeom = null;
+
+  function measureMobileHead() {
+    var wrap = document.querySelector('.matrix-wrap');
+    mobileHeadGeom = null;
+    if (!wrap || !els.headRow || !isMobileView() || wrap.classList.contains('show-filters')) return;
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var wrapRect = wrap.getBoundingClientRect();
+    mobileHeadGeom = {
+      stickTop: siteHead ? siteHead.getBoundingClientRect().height : 0,
+      wrapTop: wrapRect.top + scrollY + (wrap.clientTop || 0),
+      wrapHeight: wrapRect.height,
+      headH: els.headRow.getBoundingClientRect().height
+    };
+  }
+
   function updateMobileHead() {
     var wrap = document.querySelector('.matrix-wrap');
-    var root = document.documentElement;
-    if (!wrap) return;
-    if (!isMobileView() || wrap.classList.contains('show-filters')) {
-      root.style.removeProperty('--mobile-head-top');
+    if (!wrap || !els.headRow) return;
+    if (!isMobileView() || wrap.classList.contains('show-filters') || !mobileHeadGeom) {
+      els.headRow.style.removeProperty('--mobile-head-top');
       return;
     }
-    var stickTop = siteHead ? siteHead.getBoundingClientRect().height : 0;
-    var wrapRect = wrap.getBoundingClientRect();
-    var headH = els.headRow ? els.headRow.getBoundingClientRect().height : 0;
-    if (wrapRect.top < stickTop && wrapRect.bottom > stickTop + headH) {
-      var wrapContentTop = wrapRect.top + (wrap.clientTop || 0);
-      root.style.setProperty('--mobile-head-top', (stickTop - wrapContentTop) + 'px');
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var wrapTop = mobileHeadGeom.wrapTop - scrollY;
+    var stickTop = mobileHeadGeom.stickTop;
+    if (wrapTop < stickTop && wrapTop + mobileHeadGeom.wrapHeight > stickTop + mobileHeadGeom.headH) {
+      els.headRow.style.setProperty('--mobile-head-top', (stickTop - wrapTop) + 'px');
     } else {
-      root.style.removeProperty('--mobile-head-top');
+      els.headRow.style.removeProperty('--mobile-head-top');
     }
   }
 
@@ -655,13 +838,14 @@
   function updateTableFit() {
     var wrap = document.querySelector('.matrix-wrap');
     if (!wrap) return;
-    updateMobileHead();
     var table = wrap.querySelector('.matrix');
-    if (!table) return;
-    var first = table.querySelector('thead tr:first-child th:nth-child(1)');
-    if (!first || first.getBoundingClientRect().width === 0) return;
-    table.style.setProperty('--maker-col-w', first.getBoundingClientRect().width + 'px');
-    wrap.classList.toggle('is-scroll', table.getBoundingClientRect().width > wrap.clientWidth + 1);
+    var first = table ? table.querySelector('thead tr:first-child th:nth-child(1)') : null;
+    if (first && first.getBoundingClientRect().width > 0) {
+      table.style.setProperty('--maker-col-w', first.getBoundingClientRect().width + 'px');
+      wrap.classList.toggle('is-scroll', table.getBoundingClientRect().width > wrap.clientWidth + 1);
+    }
+    measureMobileHead();
+    updateMobileHead();
   }
 
   function raf(fn) {
@@ -1256,7 +1440,12 @@
       var term = searchTerm();
       if (term === '') url.searchParams.delete('q');
       else url.searchParams.set('q', term);
-      setParam(url, 'maker', els.makerFilter ? els.makerFilter.value.trim() : '');
+      url.searchParams.delete('maker');
+      if (selectedMakers !== null) {
+        Object.keys(selectedMakers).sort(function (a, b) {
+          return a.localeCompare(b, undefined, { sensitivity: 'base' });
+        }).forEach(function (name) { url.searchParams.append('maker', name); });
+      }
       setParam(url, 'prod', els.productFilter ? els.productFilter.value.trim() : '');
       if (els.typeFilter) setParam(url, 'type', els.typeFilter.value);
       if (TEXT_DEFS) {
@@ -1281,7 +1470,8 @@
     }
     var active = activeFilters();
     var term = searchTerm();
-    var makerTerm = els.makerFilter ? els.makerFilter.value.trim() : '';
+    var makerActive = makerFilterActive();
+    var selectedMakersNow = selectedMakers;
     var productTerm = els.productFilter ? els.productFilter.value.trim() : '';
     var typeTerm = els.typeFilter ? els.typeFilter.value : '';
     var textTerms = {};
@@ -1295,13 +1485,12 @@
     var hidden = 0;
 
     var termWords = wordsList(term);
-    var makerWords = wordsList(makerTerm);
     var productWords = wordsList(productTerm);
     products.forEach(function (p) {
       var state = check(p, active);
+      var makerOk = selectedMakersNow === null || selectedMakersNow[p.manufacturer] === true;
       if (state === 'missing') hidden++;
-      else if (state === 'ok' && hasWords(p._searchLc, termWords) &&
-               hasWords(p._makerLc, makerWords) &&
+      else if (state === 'ok' && makerOk && hasWords(p._searchLc, termWords) &&
                hasWords(p._nameLc, productWords) &&
                (typeTerm === '' || (p.type || '').toLowerCase() === typeTerm) &&
                (!TEXT_DEFS || TEXT_DEFS.every(function (def) {
@@ -1326,10 +1515,12 @@
     if (TEXT_DEFS) {
       anyTextFilter = TEXT_DEFS.some(function (def) { return textTerms[def.key] !== ''; });
     }
-    els.clear.hidden = !(active.length > 0 || term !== '' || makerTerm !== '' || productTerm !== '' || typeTerm !== '' || anyTextFilter);
+    els.clear.hidden = !(active.length > 0 || term !== '' || makerActive || productTerm !== '' || typeTerm !== '' || anyTextFilter);
     var noun = (category === 'grids' || category === 'ecb') ? 'product' : 'fabric';
 
-    if (term && shown.length === 0) {
+    if (selectedMakers !== null && selectedMakerCount() === 0) {
+      els.empty.textContent = 'No manufacturers selected. Choose one or more manufacturers, or clear filters.';
+    } else if (term && shown.length === 0) {
       els.empty.textContent = active.length === 0
         ? 'No ' + noun + ' matches your search. Try another maker or product name.'
         : 'No ' + noun + ' meets your search and limits. Raise a limit, or clear them all.';
@@ -1351,7 +1542,8 @@
   function clearFilters() {
     if (els.search) els.search.value = '';
     cols.forEach(function (col) { col.input.value = ''; });
-    if (els.makerFilter) els.makerFilter.value = '';
+    selectedMakers = null;
+    syncMakerControls();
     if (els.productFilter) els.productFilter.value = '';
     if (els.typeFilter) els.typeFilter.value = '';
     if (TEXT_DEFS) {
@@ -1990,7 +2182,23 @@
       else col.input.value = '';
     });
     if (els.search) els.search.value = params.get('q') || '';
-    if (els.makerFilter) els.makerFilter.value = params.get('maker') || '';
+    selectedMakers = null;
+    var makerParams = params.getAll('maker').filter(function (value) { return value.trim() !== ''; });
+    if (makerParams.length) {
+      var pickedMakers = Object.create(null);
+      var matchedMakers = 0;
+      makerParams.forEach(function (raw) {
+        var wanted = raw.trim().toLowerCase();
+        var exact = makerOptions.filter(function (opt) { return opt.name.toLowerCase() === wanted; });
+        var matches = exact.length ? exact : makerOptions.filter(function (opt) {
+          return opt.name.toLowerCase().indexOf(wanted) !== -1;
+        });
+        matches.forEach(function (opt) {
+          if (!pickedMakers[opt.name]) { pickedMakers[opt.name] = true; matchedMakers++; }
+        });
+      });
+      selectedMakers = matchedMakers === makerOptions.length ? null : pickedMakers;
+    }
     if (els.productFilter) els.productFilter.value = params.get('prod') || '';
     if (els.typeFilter) els.typeFilter.value = params.get('type') || '';
     if (TEXT_DEFS) {
@@ -2010,6 +2218,7 @@
       setDefaultSort();
     }
     updateSortMarks();
+    syncMakerControls();
     render();
   }
 
