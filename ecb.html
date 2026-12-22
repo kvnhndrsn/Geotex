@@ -15,7 +15,7 @@
       }
     } catch (err) {}
   </script>
-  <link rel="stylesheet" href="style.css?v=81">
+  <link rel="stylesheet" href="style.css?v=87">
 </head>
 <body class="page-finder cat-ecb">
   <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,7 @@
         <a href="woven.html">Woven</a>
         <a href="nonwoven.html">Non-woven</a>
         <a href="geogrids.html">Geogrids<span class="nav-more"> / Composites</span></a>
-        <a href="ecb.html" aria-current="page">Erosion<span class="nav-more"> control</span></a>
+        <a href="ecb.html" aria-current="page">ECBs</a>
       </nav>
       <div class="search" role="search">
         <label class="visually-hidden" for="search-input">Search manufacturer or product</label>
@@ -81,17 +81,19 @@
 
   <dialog class="viewer" id="viewer" aria-label="Datasheet viewer">
     <div class="viewer-tools" id="viewer-tools" role="group" aria-label="Zoom" hidden>
-      <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+      <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button>
       <span class="viewer-zoom-level" id="zoom-level" aria-live="polite">100%</span>
-      <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
-      <button type="button" class="viewer-fit" id="zoom-fit" aria-label="Fit page to window" title="Fit page to window">Fit</button>
+      <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+      <button type="button" class="viewer-fit" id="zoom-fit" aria-label="Fit page to window" title="Fit page to window (0)">Fit</button>
     </div>
+    <a class="viewer-ext" id="viewer-ext" href="#" target="_blank" rel="noopener" title="Open PDF in new tab" aria-label="Open PDF in new tab" hidden>Open ↗</a>
     <button type="button" class="viewer-close" id="viewer-close" aria-label="Close viewer">×</button>
     <div class="viewer-sheets" id="viewer-sheets" role="group" aria-label="Data sheets" hidden></div>
-    <div class="viewer-body" id="viewer-body">
+    <div class="viewer-body" id="viewer-body" tabindex="-1">
       <div class="viewer-pages" id="viewer-pages"></div>
       <iframe class="viewer-frame" id="viewer-frame" title="Spec page" hidden></iframe>
     </div>
+    <span class="viewer-count" id="viewer-count" aria-hidden="true" hidden></span>
   </dialog>
 
   <div class="tip" id="tip" hidden></div>
@@ -99,6 +101,6 @@
     <p>Data is for educational and archival purposes only.</p>
   </footer>
 
-  <script src="app.js?v=109"></script>
+  <script src="app.js?v=121"></script>
 </body>
 </html>

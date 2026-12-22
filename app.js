@@ -81,6 +81,8 @@
     zoomOut: document.getElementById('zoom-out'),
     zoomFit: document.getElementById('zoom-fit'),
     zoomLevel: document.getElementById('zoom-level'),
+    viewerExt: document.getElementById('viewer-ext'),
+    viewerCount: document.getElementById('viewer-count'),
     search: document.getElementById('search-input'),
     searchNote: document.getElementById('search-note'),
     sparseNote: document.getElementById('sparse-note'),
@@ -88,7 +90,6 @@
     productFilter: null,
     typeFilter: null,
     gridFilters: {},
-    mobileCards: null,
     mobileFilterToggle: null,
     mobileSortKey: null,
     mobileSortDir: null
@@ -106,6 +107,7 @@
   var pdfBaseW = 0;
   var wheelAccum = 0;
   var wheelLockUntil = 0;
+  var panDrag = null;
 
   var products = [];
   var cols = [];   // column defs with an .input reference, in display order
@@ -123,18 +125,12 @@
   var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
   // Every result gets a placeholder first. This keeps the page height and
-  // scrollbar stable. Real rows and cards fill in near the viewport.
+  // scrollbar stable. Real rows fill in near the viewport.
   var ROW_PLACEHOLDER_H = 32.5;
-  var CARD_BASE_H = 61;
-  var CARD_ROW_PITCH = 29.3;
   var shownRows = [];
-  var shownCards = [];
   var rowObserver = null;
-  var cardObserver = null;
   var pendingRowSlots = [];
-  var pendingCardSlots = [];
   var rowFillFrame = 0;
-  var cardFillFrame = 0;
   var pendingAnimate = false;
   var pendingOldVisible = null;
   var renderTimer = 0;
@@ -158,7 +154,7 @@
   };
 
   // Bump this one number when a data file changes.
-  var DATA_VERSION = '69';
+  var DATA_VERSION = '75';
 
   var GRID_TEXT_DEFS = [
     { key: 'type', info: 'grid-type', label: 'Type', param: 'type', hint: 'Grid type. Woven means a woven sheet with no grid.' },
@@ -216,56 +212,72 @@
 
   // Logo mark only (no wordmark). The full company name shows beside it as text.
   var MAKER_LOGOS = {
-    'Titan Environmental Containment': 'logos/titan.png',
-    'Advanced Drainage Systems, Inc.': 'logos/ads.png?v=1',
-    'Armtec': 'logos/armtec.png?v=1',
-    'Layfield Group Ltd.': 'logos/layfield.svg',
-    'Propex Operating Company, LLC': 'logos/propex.png',
-    'Nilex Inc.': 'logos/nilex.png',
-    'Carthage Mills': 'logos/carthage.png',
-    'Terrafix Geosynthetics Inc.': 'logos/terrafix.png',
-    'Mirafi': 'logos/solmax.png',
-    'SKAPS Industries': 'logos/skaps.png',
-    'Hanes Geo Components': 'logos/hanes.png',
-    'Thrace-LINQ': 'logos/thrace.png',
-    'WINFAB Industrial Fabrics': 'logos/winfab.svg',
-    'Solmax': 'logos/solmax.png',
-    'Naue GmbH & Co. KG': 'logos/naue.png',
-    'Tensar International Corporation': 'logos/tensar.png',
-    'HUESKER Synthetic GmbH': 'logos/huesker.png',
-    'Maccaferri': 'logos/maccaferri.png',
-    'Texel Technical Materials Inc.': 'logos/texel.svg?v=4',
-    'Strata': 'logos/strata.svg',
-    'US Fabrics': 'logos/usfabrics.png',
-    'Typar': 'logos/typar.png',
-    'Tenax': 'logos/tenax.png?v=3',
-    'TenCate Geosynthetics': 'logos/tencate.png',
-    'BW Geotextiles': 'logos/bw.png?v=3',
-    'Amanco Wavin': 'logos/amanco-wavin.png?v=3',
-    'Soleno Textile': 'logos/soleno.svg?v=3',
-    'Amoco Fabrics and Fibers Company': 'logos/amoco.png?v=1',
-    'Hoechst Celanese': 'logos/hoechst-celanese.png?v=1',
-    'Phillips Fibers': 'logos/phillips-fibers.png?v=1',
-    'Fiberweb Geosynthetics': 'logos/fiberweb.png?v=1',
-    'Ten Cate Nicolon': 'logos/ten-cate-nicolon.png?v=1',
-    'DuPont': 'logos/dupont.png?v=1',
-    'Belton Industries': 'logos/belton.png?v=1',
-    'Polyfelt': 'logos/polyfelt.png?v=1',
-    'Don & Low': 'logos/donlow.png?v=1',
-    'Fibertex Nonwovens': 'logos/fibertex.png?v=1',
-    'Terram': 'logos/terram.png?v=1',
-    'Syntec': 'logos/syntec.png?v=2',
-    'SRW Products': 'logos/srw.png?v=2',
-    'Dalco Nonwovens, LLC': 'logos/dalco.png?v=2',
-    'GSE Environmental': 'logos/gse.png?v=2',
-    'Industrial Fabrics, Inc.': 'logos/indfab.png?v=2',
-    'ACF Environmental': 'logos/acf.png?v=1',
-    'AGRU America, Inc.': 'logos/agru.png?v=1',
-    'BontexGeo': 'logos/bontexgeo.png?v=1',
-    'DeWitt': 'logos/dewitt.png?v=1',
-    'Edilfloor': 'logos/edilfloor.png?v=1',
-    'Freudenberg Politex': 'logos/freudenberg.png?v=1',
-    'Geotexan S.A.': 'logos/geotexan.png?v=1'
+    'Titan Environmental Containment': 'logos/titan.png?v=1',
+    'Advanced Drainage Systems, Inc.': 'logos/ads.png?v=2',
+    'Armtec': 'logos/armtec.png?v=2',
+    'Layfield Group Ltd.': 'logos/layfield.svg?v=1',
+    'Propex Operating Company, LLC': 'logos/propex.png?v=1',
+    'Nilex Inc.': 'logos/nilex.png?v=1',
+    'Carthage Mills': 'logos/carthage.png?v=1',
+    'Terrafix Geosynthetics Inc.': 'logos/terrafix.png?v=1',
+    'Mirafi': 'logos/solmax.png?v=1',
+    'SKAPS Industries': 'logos/skaps.png?v=1',
+    'Hanes Geo Components': 'logos/hanes.png?v=1',
+    'Thrace-LINQ': 'logos/thrace.png?v=1',
+    'WINFAB Industrial Fabrics': 'logos/winfab.svg?v=1',
+    'Solmax': 'logos/solmax.png?v=1',
+    'Naue GmbH & Co. KG': 'logos/naue.png?v=1',
+    'Tensar International Corporation': 'logos/tensar.png?v=1',
+    'HUESKER Synthetic GmbH': 'logos/huesker.png?v=1',
+    'Maccaferri': 'logos/maccaferri.png?v=1',
+    'Texel Technical Materials Inc.': 'logos/texel.svg?v=5',
+    'Strata': 'logos/strata.svg?v=1',
+    'US Fabrics': 'logos/usfabrics.png?v=1',
+    'Typar': 'logos/typar.png?v=1',
+    'Tenax': 'logos/tenax.png?v=4',
+    'TenCate Geosynthetics': 'logos/tencate.png?v=1',
+    'BW Geotextiles': 'logos/bw.png?v=4',
+    'Amanco Wavin': 'logos/amanco-wavin.png?v=4',
+    'Soleno Textile': 'logos/soleno.svg?v=4',
+    'Amoco Fabrics and Fibers Company': 'logos/amoco.png?v=2',
+    'Hoechst Celanese': 'logos/hoechst-celanese.png?v=2',
+    'Phillips Fibers': 'logos/phillips-fibers.png?v=2',
+    'Fiberweb Geosynthetics': 'logos/fiberweb.png?v=2',
+    'Ten Cate Nicolon': 'logos/ten-cate-nicolon.png?v=2',
+    'DuPont': 'logos/dupont.png?v=2',
+    'Belton Industries': 'logos/belton.png?v=2',
+    'Polyfelt': 'logos/polyfelt.png?v=2',
+    'Don & Low': 'logos/donlow.png?v=2',
+    'Fibertex Nonwovens': 'logos/fibertex.png?v=2',
+    'Terram': 'logos/terram.png?v=2',
+    'Syntec': 'logos/syntec.png?v=3',
+    'SRW Products': 'logos/srw.png?v=3',
+    'Dalco Nonwovens, LLC': 'logos/dalco.png?v=3',
+    'GSE Environmental': 'logos/gse.png?v=3',
+    'Industrial Fabrics, Inc.': 'logos/indfab.png?v=3',
+    'ACF Environmental': 'logos/acf.png?v=2',
+    'AGRU America, Inc.': 'logos/agru.png?v=2',
+    'BontexGeo': 'logos/bontexgeo.png?v=2',
+    'DeWitt': 'logos/dewitt.png?v=2',
+    'Edilfloor': 'logos/edilfloor.png?v=2',
+    'Freudenberg Politex': 'logos/freudenberg.png?v=2',
+    'Geotexan S.A.': 'logos/geotexan.png?v=2',
+    'ACE Geosynthetics': 'logos/ace.png?v=2',
+    'Permathene': 'logos/permathene.png?v=2',
+    'BOSTD Geosynthetics': 'logos/bostd.png?v=2',
+    'GeoPool': 'logos/geopool.png?v=2',
+    'American Excelsior Company': 'logos/american-excelsior.png?v=2',
+    'MKB Company': 'logos/mkb.png?v=2',
+    'Salix River & Wetland Services Ltd.': 'logos/salix.png?v=2',
+    'Profile Products LLC': 'logos/profile-products.png?v=2',
+    'Enviroscape ECM': 'logos/enviroscape.png?v=2',
+    'Erosion Tech': 'logos/erosion-tech.png?v=3',
+    'Nedia Enterprises': 'logos/nedia.png?v=2',
+    'BMP Supplies': 'logos/bmp-supplies.png?v=2',
+    'ECBVerdyol': 'logos/ecbverdyol.png?v=3',
+    'Kansas Erosion Products': 'logos/kansas-erosion.png?v=2',
+    'US Erosion Control Products': 'logos/us-erosion.png?v=3',
+    'Winter Excelsior Company': 'logos/winter-excelsior.png?v=2'
   };
 
   function esc(text) {
@@ -617,11 +629,33 @@
     }
   }
 
+  // On phones the sideways-scrolling table wrapper stops CSS sticky headers
+  // from sticking to the page. Shift the header down with the page scroll instead.
+  function updateMobileHead() {
+    var wrap = document.querySelector('.matrix-wrap');
+    var root = document.documentElement;
+    if (!wrap) return;
+    if (!isMobileView() || wrap.classList.contains('show-filters')) {
+      root.style.removeProperty('--mobile-head-top');
+      return;
+    }
+    var stickTop = siteHead ? siteHead.getBoundingClientRect().height : 0;
+    var wrapRect = wrap.getBoundingClientRect();
+    var headH = els.headRow ? els.headRow.getBoundingClientRect().height : 0;
+    if (wrapRect.top < stickTop && wrapRect.bottom > stickTop + headH) {
+      var wrapContentTop = wrapRect.top + (wrap.clientTop || 0);
+      root.style.setProperty('--mobile-head-top', (stickTop - wrapContentTop) + 'px');
+    } else {
+      root.style.removeProperty('--mobile-head-top');
+    }
+  }
+
   // Turn on sideways scrolling only when the table is wider than its box,
   // and record the maker column width so both sticky columns line up.
   function updateTableFit() {
     var wrap = document.querySelector('.matrix-wrap');
     if (!wrap) return;
+    updateMobileHead();
     var table = wrap.querySelector('.matrix');
     if (!table) return;
     var first = table.querySelector('thead tr:first-child th:nth-child(1)');
@@ -639,9 +673,14 @@
     if (scrollFrame) return;
     scrollFrame = raf(function () {
       scrollFrame = 0;
-      if (isMobileView()) return;
+      if (isMobileView()) {
+        updateMobileHead();
+        fillVisibleRowSlots();
+        return;
+      }
       updateTitleStuck();
       updateHeadShadow();
+      fillVisibleRowSlots();
     });
   }
 
@@ -697,130 +736,6 @@
 
   function productCell(product) {
     return '<td class="prod">' + productLinkHtml(product) + '</td>';
-  }
-
-  function cardHtml(product) {
-    var logo = MAKER_LOGOS[product.manufacturer];
-    var maker = product.manufacturer
-      ? '<div class="card-maker">' + (logo ? '<img class="maker-logo" src="' + esc(logo) + '" alt="" loading="lazy" decoding="async">' : '') +
-        '<span>' + esc(product.manufacturer) + '</span></div>'
-      : '';
-    var tags = [];
-    if (category === 'nonwoven' && product.type) {
-      tags.push(product.type === 'Environmental' ? 'Enviro' : product.type);
-    }
-    if (category === 'grids') {
-      if (product.type) tags.push(product.type);
-      if (product.polymer) tags.push(product.polymer);
-    }
-    if (category === 'ecb') {
-      if (product.type) tags.push(product.type);
-      if (product.fiber) tags.push(product.fiber);
-    }
-    var tagHtml = tags.length
-      ? '<div class="card-tags">' + tags.map(function (t) { return '<span class="card-tag">' + esc(t) + '</span>'; }).join('') + '</div>'
-      : '';
-    var specs = cols.map(function (col) {
-      var text = cellText(product, col);
-      if (text == null) return '';
-      return '<div class="card-spec"><dt>' + esc(col.label) + '</dt><dd>' + esc(text) +
-             ' <span class="unit">' + esc(currentUnit(col)) + '</span></dd></div>';
-    }).join('');
-    return '<article class="card">' + maker +
-      '<h2 class="card-title">' + productLinkHtml(product) + '</h2>' + tagHtml +
-      (specs ? '<dl class="card-specs">' + specs + '</dl>' : '') + '</article>';
-  }
-
-  function cardSpecCount(product) {
-    var n = 0;
-    for (var i = 0; i < cols.length; i++) {
-      if (cellText(product, cols[i]) != null) n++;
-    }
-    return n;
-  }
-
-  function cardSlotHeight(product) {
-    var specs = cardSpecCount(product);
-    if (!specs) return 52;
-    return CARD_BASE_H + Math.ceil(specs / 2) * CARD_ROW_PITCH;
-  }
-
-  function disconnectCardObserver() {
-    if (cardObserver) {
-      cardObserver.disconnect();
-      cardObserver = null;
-    }
-    pendingCardSlots = [];
-    if (cardFillFrame) {
-      if (window.cancelAnimationFrame) cancelAnimationFrame(cardFillFrame);
-      else clearTimeout(cardFillFrame);
-      cardFillFrame = 0;
-    }
-  }
-
-  function queueCardSlots(ids) {
-    for (var i = 0; i < ids.length; i++) {
-      if (pendingCardSlots.indexOf(ids[i]) === -1) pendingCardSlots.push(ids[i]);
-    }
-    if (cardFillFrame || !pendingCardSlots.length) return;
-    cardFillFrame = raf(function () {
-      cardFillFrame = 0;
-      var batch = pendingCardSlots;
-      pendingCardSlots = [];
-      fillCardSlots(batch);
-    });
-  }
-
-  function fillCardSlots(ids) {
-    if (!els.mobileCards || !ids.length) return;
-    ids = ids.slice().sort(function (a, b) { return a - b; });
-    var targets = [];
-    for (var i = 0; i < ids.length; i++) {
-      var ph = els.mobileCards.querySelector('.card-placeholder[data-slot="' + ids[i] + '"]');
-      if (ph && shownCards[ids[i]]) targets.push({ ph: ph, product: shownCards[ids[i]] });
-    }
-    if (!targets.length) return;
-    var holder = document.createElement('div');
-    holder.innerHTML = targets.map(function (t) { return cardHtml(t.product); }).join('');
-    var cards = Array.prototype.slice.call(holder.children);
-    for (var j = 0; j < targets.length; j++) {
-      if (cards[j]) targets[j].ph.replaceWith(cards[j]);
-    }
-  }
-
-  function renderMobileCards(shown) {
-    if (!els.mobileCards) return;
-    disconnectCardObserver();
-    els.mobileCards.classList.remove('is-all-filled');
-    shownCards = shown;
-    if (!shown.length) {
-      els.mobileCards.replaceChildren();
-      return;
-    }
-    var parts = new Array(shown.length);
-    for (var i = 0; i < shown.length; i++) {
-      parts[i] = '<article class="card card-placeholder" data-slot="' + i + '" style="height:' +
-        cardSlotHeight(shown[i]) + 'px" aria-hidden="true"><span class="loading-row"></span></article>';
-    }
-    els.mobileCards.innerHTML = parts.join('');
-    if (!('IntersectionObserver' in window)) {
-      var all = [];
-      for (var a = 0; a < shown.length; a++) all.push(a);
-      fillCardSlots(all);
-      return;
-    }
-    var obs = new IntersectionObserver(function (entries) {
-      var ids = [];
-      for (var e = 0; e < entries.length; e++) {
-        if (!entries[e].isIntersecting) continue;
-        obs.unobserve(entries[e].target);
-        ids.push(Number(entries[e].target.dataset.slot));
-      }
-      if (ids.length) queueCardSlots(ids);
-    }, { rootMargin: '500px 0px' });
-    cardObserver = obs;
-    var slots = els.mobileCards.children;
-    for (var s = 0; s < slots.length; s++) obs.observe(slots[s]);
   }
 
   function rowHtml(product) {
@@ -932,6 +847,24 @@
       pendingRowSlots = [];
       fillRowSlots(batch);
     });
+  }
+
+  // Fill placeholder rows that sit near the window. The row observer can miss
+  // them when the table is scrolled sideways or a filter panel closes.
+  function fillVisibleRowSlots() {
+    if (!els.tbody) return;
+    var slots = els.tbody.querySelectorAll('.row-placeholder');
+    if (!slots.length) return;
+    var viewportH = window.innerHeight || document.documentElement.clientHeight;
+    var ids = [];
+    for (var i = 0; i < slots.length; i++) {
+      var rect = slots[i].getBoundingClientRect();
+      if (rect.top > viewportH + 600) break;
+      if (rect.height > 0 && rect.bottom >= -600) {
+        ids.push(Number(slots[i].dataset.slot));
+      }
+    }
+    if (ids.length) queueRowSlots(ids);
   }
 
   function fillRowSlots(ids) {
@@ -1141,6 +1074,7 @@
     rowObserver = obs;
     var slots = els.tbody.children;
     for (i = 0; i < slots.length; i++) obs.observe(slots[i]);
+    fillVisibleRowSlots();
   }
 
   // Fill every placeholder now, for browser Find and Print.
@@ -1158,18 +1092,6 @@
         filled = true;
       }
     }
-    if (els.mobileCards) {
-      var cards = els.mobileCards.querySelectorAll('.card-placeholder');
-      if (cards.length) {
-        var cardIds = new Array(cards.length);
-        for (var j = 0; j < cards.length; j++) cardIds[j] = Number(cards[j].dataset.slot);
-        disconnectCardObserver();
-        fillCardSlots(cardIds);
-        // Let real cards keep their full height, so the scrollbar stays put.
-        els.mobileCards.classList.add('is-all-filled');
-        filled = true;
-      }
-    }
     return filled;
   }
 
@@ -1179,24 +1101,6 @@
   function onBeforePrint() {
     printScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
     printFilled = fillAllSlots();
-    // Print uses the table layout at page width. On a phone screen the table
-    // is empty, so build its rows from the cards that are shown.
-    if (isMobileView() && els.tbody && shownCards.length) {
-      disconnectRowObserver();
-      clearRowEffects();
-      var rows = rowsFor(shownCards);
-      var frag = document.createDocumentFragment();
-      for (var i = 0; i < rows.length; i++) {
-        if (rows[i]) frag.appendChild(rows[i]);
-      }
-      els.tbody.replaceChildren(frag);
-      shownRows = shownCards.slice();
-      hasRenderedRows = true;
-      pendingAnimate = false;
-      pendingOldVisible = null;
-      updateTableFit();
-      printFilled = true;
-    }
   }
 
   // Put the placeholders back after printing, so scrolling stays fast.
@@ -1408,17 +1312,8 @@
 
     shown = sortShown(shown);
 
-    var mobile = isMobileView();
-    lastMobileView = mobile;
-    if (mobile) {
-      clearTableForMobile();
-      renderMobileCards(shown);
-    } else {
-      disconnectCardObserver();
-      if (els.mobileCards && els.mobileCards.firstChild) els.mobileCards.replaceChildren();
-      shownCards = [];
-      updateRows(shown);
-    }
+    lastMobileView = isMobileView();
+    updateRows(shown);
     var prevCount = lastShownCount;
     els.shown.textContent = shown.length;
     if (els.shownInline) els.shownInline.textContent = shown.length;
@@ -1450,7 +1345,7 @@
 
     renderSearchNote(term);
     syncUrl();
-    if (!mobile) updateTableFit();
+    updateTableFit();
   }
 
   function clearFilters() {
@@ -1598,6 +1493,7 @@
 
   function viewerMsg(text, url) {
     if (!els.viewerPages) return;
+    if (els.viewerCount) els.viewerCount.hidden = true;
     els.viewerPages.innerHTML = '';
     var p = document.createElement('p');
     p.className = 'viewer-msg';
@@ -1612,6 +1508,24 @@
       p.appendChild(a);
     }
     els.viewerPages.appendChild(p);
+  }
+
+  function updateViewerPageCount() {
+    if (!els.viewerCount || !els.viewerBody || !els.viewerPages) return;
+    var pages = els.viewerPages.querySelectorAll('canvas.viewer-page');
+    if (pages.length < 2) {
+      els.viewerCount.hidden = true;
+      return;
+    }
+    var bodyRect = els.viewerBody.getBoundingClientRect();
+    var mid = bodyRect.top + bodyRect.height / 2;
+    var cur = 1;
+    for (var i = 0; i < pages.length; i++) {
+      if (pages[i].getBoundingClientRect().top <= mid) cur = i + 1;
+      else break;
+    }
+    els.viewerCount.textContent = cur + ' / ' + pages.length;
+    els.viewerCount.hidden = false;
   }
 
   // Draw the pages at the current zoom. Page width is set in CSS pixels;
@@ -1644,7 +1558,9 @@
           });
       });
     }
-    return next(1);
+    return next(1).then(function () {
+      if (token === viewerToken && id === drawId) updateViewerPageCount();
+    });
   }
 
   // Draw the PDF in a borderless dialog that takes the shape of page 1.
@@ -1660,6 +1576,7 @@
       pdfBaseW = cssW;
       els.viewer.style.width = cssW + 'px';
       els.viewer.style.height = cssH + 'px';
+      try { els.viewerBody.focus({ preventScroll: true }); } catch (err) { els.viewerBody.focus(); }
       return drawPdf(doc, token);
     });
   }
@@ -1671,6 +1588,7 @@
     els.zoomOut.disabled = i <= 0;
     els.zoomFit.disabled = viewerZoom === 1;
     els.zoomLevel.textContent = Math.round(viewerZoom * 100) + '%';
+    if (els.viewerBody) els.viewerBody.classList.toggle('is-zoomed', viewerZoom > 1);
   }
 
   // Keep the point under the pointer fixed while zooming (or the centre for buttons).
@@ -1692,6 +1610,7 @@
       if (token !== viewerToken) return;
       body.scrollLeft = Math.max(0, fx * body.scrollWidth - offsetX);
       body.scrollTop = Math.max(0, fy * body.scrollHeight - offsetY);
+      updateViewerPageCount();
     });
   }
 
@@ -1780,6 +1699,8 @@
     wheelAccum = 0;
     wheelLockUntil = 0;
     applyZoomButtons();
+    if (els.viewerCount) els.viewerCount.hidden = true;
+    if (els.viewerExt) { els.viewerExt.href = url; els.viewerExt.hidden = false; }
     els.viewerFrame.hidden = true;
     els.viewerFrame.removeAttribute('src');
     els.viewerBody.classList.remove('is-frame');
@@ -1842,7 +1763,9 @@
       els.viewerBody.scrollTop = 0;
       els.viewer.style.width = 'min(320px, 86vw)';
       els.viewer.style.height = '150px';
+      if (els.viewerExt) els.viewerExt.hidden = false;
     } else {
+      if (els.viewerExt) els.viewerExt.hidden = true;
       els.viewerPages.hidden = true;
       els.viewerBody.classList.add('is-frame');
       els.viewerFrame.title = 'Spec page for ' + name;
@@ -1868,6 +1791,8 @@
     wheelAccum = 0;
     wheelLockUntil = 0;
     if (els.viewerTools) els.viewerTools.hidden = true;
+    if (els.viewerExt) { els.viewerExt.hidden = true; els.viewerExt.href = '#'; }
+    if (els.viewerCount) els.viewerCount.hidden = true;
     if (els.viewerSheets) {
       els.viewerSheets.hidden = true;
       els.viewerSheets.innerHTML = '';
@@ -1897,7 +1822,7 @@
   function onProductAreaClick(e) {
     var link = e.target.closest('a.prod-link');
     if (!link) {
-      var row = e.target.closest('#rows tr, .card');
+      var row = e.target.closest('#rows tr');
       if (!row) return;
       link = row.querySelector('a.prod-link');
       if (!link) return;
@@ -1920,11 +1845,6 @@
         '<button type="button" class="mobile-sort-dir" id="mobile-sort-dir" aria-label="Sort ascending" title="Ascending">↑</button>' +
       '</div>';
     wrap.parentNode.insertBefore(tools, wrap);
-    var cards = document.createElement('div');
-    cards.className = 'mobile-cards';
-    cards.id = 'mobile-cards';
-    wrap.parentNode.insertBefore(cards, wrap.nextSibling);
-    els.mobileCards = cards;
     els.mobileFilterToggle = document.getElementById('mobile-filter-toggle');
     els.mobileSortKey = document.getElementById('mobile-sort-key');
     els.mobileSortDir = document.getElementById('mobile-sort-dir');
@@ -1932,6 +1852,8 @@
       var open = wrap.classList.toggle('show-filters');
       this.setAttribute('aria-expanded', open ? 'true' : 'false');
       this.textContent = open ? 'Hide filters' : 'Filters';
+      updateMobileHead();
+      if (!open) raf(fillVisibleRowSlots);
     });
     els.mobileSortKey.addEventListener('change', function () {
       sortKey = this.value;
@@ -1960,7 +1882,6 @@
   function wireViewer() {
     if (!els.viewer) return;
     if (els.tbody) els.tbody.addEventListener('click', onProductAreaClick);
-    if (els.mobileCards) els.mobileCards.addEventListener('click', onProductAreaClick);
     document.addEventListener('click', function (e) {
       var link = e.target.closest('a.astm-link');
       if (!link) return;
@@ -1972,6 +1893,54 @@
     if (els.zoomOut) els.zoomOut.addEventListener('click', function () { stepZoom(-1); });
     if (els.zoomFit) els.zoomFit.addEventListener('click', function () { setZoom(0); });
     if (els.viewerBody) els.viewerBody.addEventListener('wheel', onViewerWheel, { passive: false });
+    if (els.viewerBody) els.viewerBody.addEventListener('scroll', updateViewerPageCount, { passive: true });
+    if (els.viewerBody) {
+      els.viewerBody.addEventListener('pointerdown', function (e) {
+        if (!pdfDoc || !e.target.closest || !e.target.closest('.viewer-pages')) return;
+        try { els.viewerBody.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+        if (viewerZoom <= 1 || e.pointerType !== 'mouse' || e.button !== 0) return;
+        panDrag = {
+          id: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          left: els.viewerBody.scrollLeft,
+          top: els.viewerBody.scrollTop,
+          moved: false
+        };
+        els.viewerBody.classList.add('is-panning');
+        try { els.viewerBody.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      });
+      els.viewerBody.addEventListener('pointermove', function (e) {
+        if (!panDrag || e.pointerId !== panDrag.id) return;
+        var dx = e.clientX - panDrag.x;
+        var dy = e.clientY - panDrag.y;
+        if (!panDrag.moved && Math.abs(dx) < 3 && Math.abs(dy) < 3) return;
+        panDrag.moved = true;
+        els.viewerBody.scrollLeft = panDrag.left - dx;
+        els.viewerBody.scrollTop = panDrag.top - dy;
+      });
+      var endPan = function (e) {
+        if (!panDrag || (e && e.pointerId !== panDrag.id)) return;
+        panDrag = null;
+        els.viewerBody.classList.remove('is-panning');
+      };
+      els.viewerBody.addEventListener('pointerup', endPan);
+      els.viewerBody.addEventListener('pointercancel', endPan);
+      els.viewerBody.addEventListener('dblclick', function (e) {
+        if (!pdfDoc || !e.target.closest || !e.target.closest('.viewer-pages')) return;
+        var anchor = { x: e.clientX, y: e.clientY };
+        if (viewerZoom === 1) setZoom(ZOOM_STEPS.indexOf(2), anchor);
+        else setZoom(0, anchor);
+      });
+    }
+    els.viewer.addEventListener('keydown', function (e) {
+      if (!pdfDoc || e.ctrlKey || e.metaKey || e.altKey) return;
+      var tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); stepZoom(1); }
+      else if (e.key === '-' || e.key === '_') { e.preventDefault(); stepZoom(-1); }
+      else if (e.key === '0') { e.preventDefault(); setZoom(0); }
+    });
     // A click on the dark area around the panel closes it.
     els.viewer.addEventListener('click', function (e) {
       if (e.target === els.viewer) closeViewer();

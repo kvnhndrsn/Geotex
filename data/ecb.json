@@ -1,8 +1,8 @@
 {
   "dataset": "ecb",
   "label": "Erosion control blankets",
-  "source": "Current public product data sheets from MKB Company (North American Green), American Excelsior Company, ECBVerdyol, Enviroscape ECM, Erosion Tech, Kansas Erosion Products, US Erosion Control Products, Nedia Enterprises, Propex Operating Company, LLC, Terrafix Geosynthetics Inc., Titan Environmental Containment, Layfield Group Ltd., BMP Supplies, WINFAB Industrial Fabrics, Soleno Textile and Winter Excelsior Company. Includes current Titan biodegradable and composite TRM sheets, current Layfield VMax/TMax TRM sheets, and current WINFAB and Soleno blanket sheets. Ero-Guard sheets were reviewed but left out because they give no numeric property table.",
-  "updated": "2026-12-21",
+  "source": "Current public product data sheets from MKB Company (North American Green), American Excelsior Company, ECBVerdyol, Enviroscape ECM, Erosion Tech, Kansas Erosion Products, US Erosion Control Products, Nedia Enterprises, Propex Operating Company, LLC, Terrafix Geosynthetics Inc., Titan Environmental Containment, Layfield Group Ltd., BMP Supplies, WINFAB Industrial Fabrics, Soleno Textile and Winter Excelsior Company, Salix River & Wetland Services Ltd., Industrial Fabrics, Inc. (GreenSolutions) and Profile Products LLC (Futerra). Includes current Titan biodegradable and composite TRM sheets, current Layfield VMax/TMax TRM sheets, current WINFAB and Soleno blanket sheets, and current Profile Futerra TRM and blanket sheets. Ero-Guard sheets were reviewed but left out because they give no numeric property table.",
+  "updated": "2026-12-22",
   "products": [
     {
       "id": "aec-premier-coconut",
@@ -2255,6 +2255,118 @@
       "category": "ecb"
     },
     {
+      "id": "ifi-dns-2",
+      "name": "DNS 2",
+      "manufacturer": "Industrial Fabrics, Inc.",
+      "type": "ECB",
+      "fiber": "Straw",
+      "series": "GreenSolutions",
+      "description": "Double-net 100% agricultural straw erosion control blanket with photodegradable polypropylene netting. For low-flow channels and moderate slopes.",
+      "specs": {
+        "mass": 298.3,
+        "thickness": 6.35,
+        "tensile_md": 1.1,
+        "tensile_cd": 1.1,
+        "light_penetration": null,
+        "longevity": 12,
+        "velocity_unveg": null,
+        "shear_unveg": null,
+        "velocity_veg": null,
+        "shear_veg": null
+      },
+      "source_date": "Current",
+      "viewer_url": "datasheets/ecb/industrial-fabrics/current/GreenSolutions-DNS-2-data-sheet.pdf",
+      "aliases": [
+        "Double Net Straw",
+        "GreenSolutions DNS 2"
+      ],
+      "category": "ecb"
+    },
+    {
+      "id": "ifi-dsc-2",
+      "name": "DSC 2",
+      "manufacturer": "Industrial Fabrics, Inc.",
+      "type": "ECB",
+      "fiber": "Straw/Coconut",
+      "series": "GreenSolutions",
+      "description": "Double-net erosion control blanket with a 70% straw / 30% coconut blend and photodegradable polypropylene netting. For steeper slopes and higher flows.",
+      "specs": {
+        "mass": 298.3,
+        "thickness": 10.2,
+        "tensile_md": 1.5,
+        "tensile_cd": 1.5,
+        "light_penetration": null,
+        "longevity": 24,
+        "velocity_unveg": null,
+        "shear_unveg": null,
+        "velocity_veg": null,
+        "shear_veg": null
+      },
+      "source_date": "Current",
+      "viewer_url": "datasheets/ecb/industrial-fabrics/current/GreenSolutions-DSC-2-data-sheet.pdf",
+      "aliases": [
+        "Double Net Straw/Coconut",
+        "GreenSolutions DSC 2"
+      ],
+      "category": "ecb"
+    },
+    {
+      "id": "ifi-dc-2",
+      "name": "DC 2",
+      "manufacturer": "Industrial Fabrics, Inc.",
+      "type": "ECB",
+      "fiber": "Coconut",
+      "series": "GreenSolutions",
+      "description": "Double-net 100% coconut erosion control blanket with UV-stabilized polypropylene netting. For demanding slopes and channels that need long-term degradable cover.",
+      "specs": {
+        "mass": 298.0,
+        "thickness": 7.6,
+        "tensile_md": 2.2,
+        "tensile_cd": 2.2,
+        "light_penetration": null,
+        "longevity": 36,
+        "velocity_unveg": null,
+        "shear_unveg": null,
+        "velocity_veg": null,
+        "shear_veg": null
+      },
+      "source_date": "Current",
+      "viewer_url": "datasheets/ecb/industrial-fabrics/current/GreenSolutions-DC-2-data-sheet.pdf",
+      "aliases": [
+        "Double Net Coconut",
+        "GreenSolutions DC 2"
+      ],
+      "category": "ecb"
+    },
+    {
+      "id": "ifi-gs-50",
+      "name": "GS 50 TRM",
+      "manufacturer": "Industrial Fabrics, Inc.",
+      "type": "TRM",
+      "fiber": "Synthetic",
+      "series": "GreenSolutions",
+      "description": "Permanent polypropylene turf reinforcement mat for long-term erosion protection on shorelines, channels and steep slopes.",
+      "specs": {
+        "mass": 340.0,
+        "thickness": 10.1,
+        "tensile_md": 5.8,
+        "tensile_cd": 4.3,
+        "light_penetration": 20.0,
+        "longevity": null,
+        "velocity_unveg": null,
+        "shear_unveg": null,
+        "velocity_veg": 5.2,
+        "shear_veg": 479.0
+      },
+      "source_date": "Current",
+      "viewer_url": "datasheets/ecb/industrial-fabrics/current/GreenSolutions-GS-50-TRM-data-sheet.pdf",
+      "aliases": [
+        "GreenSolutions GS 50",
+        "GS 50"
+      ],
+      "category": "ecb"
+    },
+    {
       "id": "kep-c100",
       "name": "C100",
       "manufacturer": "Kansas Erosion Products",
@@ -3087,9 +3199,9 @@
       "specs": {
         "mass": 308,
         "thickness": 12,
-        "tensile_md": null,
-        "tensile_cd": null,
-        "light_penetration": null,
+        "tensile_md": 2.8,
+        "tensile_cd": 1.9,
+        "light_penetration": 20,
         "longevity": 18,
         "velocity_unveg": 2.1,
         "shear_unveg": 85,
@@ -3143,9 +3255,9 @@
       "specs": {
         "mass": 400,
         "thickness": 12,
-        "tensile_md": null,
-        "tensile_cd": null,
-        "light_penetration": null,
+        "tensile_md": 2.8,
+        "tensile_cd": 1.9,
+        "light_penetration": 20,
         "longevity": 24,
         "velocity_unveg": 2.1,
         "shear_unveg": 110,
@@ -3988,6 +4100,126 @@
       "category": "ecb"
     },
     {
+      "id": "profile-futerra-7003",
+      "name": "Futerra 7003",
+      "manufacturer": "Profile Products LLC",
+      "type": "TRM",
+      "fiber": "Synthetic",
+      "series": "Futerra",
+      "description": "Permanent three-dimensional nylon turf reinforcement mat for slopes and vegetated channels.",
+      "specs": {
+        "mass": 170.0,
+        "thickness": 7.5,
+        "tensile_md": 2.2,
+        "tensile_cd": null,
+        "light_penetration": 1.0,
+        "longevity": 36,
+        "velocity_unveg": 1.8,
+        "shear_unveg": 70.0,
+        "velocity_veg": 3.6,
+        "shear_veg": 290.0
+      },
+      "source_date": "DS 07/2017",
+      "viewer_url": "datasheets/ecb/profile-products/futerra-7003-trm-datasheet.pdf",
+      "category": "ecb"
+    },
+    {
+      "id": "profile-futerra-7010",
+      "name": "Futerra 7010",
+      "manufacturer": "Profile Products LLC",
+      "type": "TRM",
+      "fiber": "Synthetic",
+      "series": "Futerra",
+      "description": "Permanent synthetic turf reinforcement mat for slopes and vegetated channels. Current specification covers Futerra 7010 with Flexterra HP-FGM infill (GreenArmor 7010).",
+      "specs": {
+        "mass": 270.0,
+        "thickness": 10.0,
+        "tensile_md": 2.5,
+        "tensile_cd": null,
+        "light_penetration": 1.0,
+        "longevity": 36,
+        "velocity_unveg": 3.7,
+        "shear_unveg": 160.0,
+        "velocity_veg": 4.9,
+        "shear_veg": 380.0
+      },
+      "source_date": "Rev. 2017-02-28",
+      "viewer_url": "datasheets/ecb/profile-products/specs/futerra-7010-trm-specifications.pdf",
+      "category": "ecb"
+    },
+    {
+      "id": "profile-futerra-7020",
+      "name": "Futerra 7020",
+      "manufacturer": "Profile Products LLC",
+      "type": "TRM",
+      "fiber": "Synthetic",
+      "series": "Futerra",
+      "description": "Permanent synthetic turf reinforcement mat for high-flow vegetated channels and steep slopes. Current specification covers Futerra 7020 with Flexterra HP-FGM infill (GreenArmor 7020).",
+      "specs": {
+        "mass": 407.0,
+        "thickness": 19.0,
+        "tensile_md": 3.5,
+        "tensile_cd": null,
+        "light_penetration": 1.0,
+        "longevity": 36,
+        "velocity_unveg": 4.9,
+        "shear_unveg": 280.0,
+        "velocity_veg": 6.1,
+        "shear_veg": 810.0
+      },
+      "source_date": "Rev. 2018-02-28",
+      "viewer_url": "datasheets/ecb/profile-products/specs/futerra-7020-trm-standard-specifications.pdf",
+      "category": "ecb"
+    },
+    {
+      "id": "profile-futerra-environet",
+      "name": "Futerra EnviroNet",
+      "manufacturer": "Profile Products LLC",
+      "type": "ECB",
+      "fiber": "Wood",
+      "series": "Futerra",
+      "description": "Wood fiber erosion control blanket with rectangular photodegradable polypropylene netting, for slope and channel protection.",
+      "specs": {
+        "mass": 294.0,
+        "thickness": 3.9,
+        "tensile_md": 0.696,
+        "tensile_cd": 0.784,
+        "light_penetration": 59.0,
+        "longevity": null,
+        "velocity_unveg": null,
+        "shear_unveg": null,
+        "velocity_veg": null,
+        "shear_veg": null
+      },
+      "source_date": "Rev. 03/2009",
+      "viewer_url": "datasheets/ecb/profile-products/futerra-environet-csi-specifications.pdf",
+      "category": "ecb"
+    },
+    {
+      "id": "profile-futerra-f4-netless",
+      "name": "Futerra F4 Netless",
+      "manufacturer": "Profile Products LLC",
+      "type": "ECB",
+      "fiber": "Wood",
+      "series": "Futerra",
+      "description": "Netless biodegradable erosion control blanket made from thermally bonded wood and man-made fibers. For steep slopes, low-flow channels and wetland areas.",
+      "specs": {
+        "mass": 170.0,
+        "thickness": 5.1,
+        "tensile_md": 0.8,
+        "tensile_cd": null,
+        "light_penetration": null,
+        "longevity": 12,
+        "velocity_unveg": null,
+        "shear_unveg": 48.0,
+        "velocity_veg": null,
+        "shear_veg": null
+      },
+      "source_date": "F-16 5/08",
+      "viewer_url": "datasheets/ecb/profile-products/futerra-f4-netless-data-specification.pdf",
+      "category": "ecb"
+    },
+    {
       "id": "propex-landlok-435",
       "name": "Landlok 435",
       "manufacturer": "Propex Operating Company, LLC",
@@ -4177,6 +4409,118 @@
       },
       "source_date": "Effective 05/01/2023 (FGS000858 Rev 3)",
       "viewer_url": "datasheets/ecb/propex-solmax/current/Pyramat-75-TDS-2026.pdf",
+      "category": "ecb"
+    },
+    {
+      "id": "salix-cocobn",
+      "name": "CocoBN",
+      "manufacturer": "Salix River & Wetland Services Ltd.",
+      "type": "ECB",
+      "fiber": "Coconut",
+      "series": "Coir Erosion Control",
+      "description": "Fully biodegradable coir erosion control mat with a woven 60 x 50 coir top net and a biodegradable jute bottom net. For high-flow sites and steep slopes. Mass is the sum of sheet component weights: 270 + 700 + 37.6 g/m².",
+      "specs": {
+        "mass": 1007.6,
+        "thickness": 14.2,
+        "tensile_md": 17.9,
+        "tensile_cd": 11.2,
+        "light_penetration": 14.9,
+        "longevity": null,
+        "velocity_unveg": 3.05,
+        "shear_unveg": 112.0,
+        "velocity_veg": null,
+        "shear_veg": null
+      },
+      "source_date": "2026",
+      "viewer_url": "datasheets/ecb/salix/current/SRW-TS-CocoBN-1.0.pdf",
+      "aliases": [
+        "Coco BN",
+        "Salix CocoBN"
+      ],
+      "category": "ecb"
+    },
+    {
+      "id": "salix-bionet-c125bn",
+      "name": "BioNet C125BN",
+      "manufacturer": "Salix River & Wetland Services Ltd.",
+      "type": "ECB",
+      "fiber": "Coconut",
+      "series": "BioNet",
+      "description": "Long-term double-net 100% coconut blanket with biodegradable woven jute Leno netting. Rated for up to 24 months. Mass is the sum of sheet component weights: 270 + 45 + 37.6 g/m².",
+      "specs": {
+        "mass": 352.6,
+        "thickness": 5.84,
+        "tensile_md": 4.2,
+        "tensile_cd": 3.7,
+        "light_penetration": 16.2,
+        "longevity": 24,
+        "velocity_unveg": 3.05,
+        "shear_unveg": 112.0,
+        "velocity_veg": null,
+        "shear_veg": null
+      },
+      "source_date": "2026",
+      "viewer_url": "datasheets/ecb/salix/current/SRW-TS-BioNet-C125BN-1.0.pdf",
+      "aliases": [
+        "Bionet C125BN",
+        "Salix C125BN"
+      ],
+      "category": "ecb"
+    },
+    {
+      "id": "salix-coconet-800",
+      "name": "CocoNet 800",
+      "manufacturer": "Salix River & Wetland Services Ltd.",
+      "type": "ECB",
+      "fiber": "Coconut",
+      "series": "CocoNet",
+      "description": "Fully biodegradable hand-woven coir erosion control net for high-flow sites and slow vegetation establishment. Can be laid over BioNet C125BN to retain fine soil. Sheet and brochure give no product thickness.",
+      "specs": {
+        "mass": 700.0,
+        "thickness": null,
+        "tensile_md": 17.9,
+        "tensile_cd": 11.2,
+        "light_penetration": null,
+        "longevity": null,
+        "velocity_unveg": null,
+        "shear_unveg": null,
+        "velocity_veg": null,
+        "shear_veg": null
+      },
+      "source_date": "2026",
+      "viewer_url": "datasheets/ecb/salix/current/SRW-TS-CocoNet800-1.0.pdf",
+      "aliases": [
+        "CocoNet-800",
+        "Coco Net 800"
+      ],
+      "category": "ecb"
+    },
+    {
+      "id": "salix-vmax-c500",
+      "name": "VMax C500",
+      "manufacturer": "Salix River & Wetland Services Ltd.",
+      "type": "TRM",
+      "fiber": "Composite",
+      "series": "VMax",
+      "description": "Permanent composite turf reinforcement mat with a 100% coconut fibre matrix and a three-dimensional UV-stabilized polypropylene net structure.",
+      "specs": {
+        "mass": 723.0,
+        "thickness": 18.29,
+        "tensile_md": 21.07,
+        "tensile_cd": 17.67,
+        "light_penetration": 16.5,
+        "longevity": null,
+        "velocity_unveg": 3.8,
+        "shear_unveg": 191.0,
+        "velocity_veg": 7.6,
+        "shear_veg": 672.0
+      },
+      "source_date": "2026",
+      "viewer_url": "datasheets/ecb/salix/current/SRW-TS-VMax-C500-1.0.pdf",
+      "aliases": [
+        "VMax3 C500",
+        "Salix VMax C500"
+      ],
       "category": "ecb"
     },
     {
@@ -4688,7 +5032,7 @@
         "thickness": 5.1,
         "tensile_md": 1.5,
         "tensile_cd": 0.6,
-        "light_penetration": null,
+        "light_penetration": 15.9,
         "longevity": 36,
         "velocity_unveg": null,
         "shear_unveg": 108,
@@ -4808,7 +5152,7 @@
         "thickness": 6.4,
         "tensile_md": 0.9,
         "tensile_cd": 0.3,
-        "light_penetration": null,
+        "light_penetration": 11.7,
         "longevity": 12,
         "velocity_unveg": null,
         "shear_unveg": 72,
@@ -4856,7 +5200,7 @@
         "thickness": 6.4,
         "tensile_md": 1.1,
         "tensile_cd": 0.6,
-        "light_penetration": null,
+        "light_penetration": 6.2,
         "longevity": 12,
         "velocity_unveg": null,
         "shear_unveg": 84,
@@ -4904,7 +5248,7 @@
         "thickness": 6.4,
         "tensile_md": 1.5,
         "tensile_cd": 0.6,
-        "light_penetration": null,
+        "light_penetration": 6.0,
         "longevity": 24,
         "velocity_unveg": null,
         "shear_unveg": 96,
