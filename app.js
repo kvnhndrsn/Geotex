@@ -759,14 +759,36 @@
     updateSticky();
   }
 
-  // Keep the top bar, title, column names and filter row stacked when the page scrolls.
+  var stackSizes = { headerH: 0, titleH: 0, barH: 0, noteH: 0, toolsH: 0 };
+
+  // Record the heights of the sticky top stack so each row sits flush below the last.
+  function updateStackVars() {
+    stackSizes.headerH = siteHead ? siteHead.getBoundingClientRect().height : 0;
+    stackSizes.titleH = finderTop ? finderTop.getBoundingClientRect().height : 0;
+    stackSizes.barH = 0;
+    stackSizes.noteH = 0;
+    stackSizes.toolsH = 0;
+    var bar = document.querySelector('.matrix-bar');
+    if (bar) stackSizes.barH = bar.getBoundingClientRect().height;
+    if (els.searchNote && !els.searchNote.hidden) {
+      stackSizes.noteH = els.searchNote.getBoundingClientRect().height;
+    }
+    var tools = document.querySelector('.mobile-tools');
+    if (tools && isMobileView()) stackSizes.toolsH = tools.getBoundingClientRect().height;
+    var rootStyle = document.documentElement.style;
+    rootStyle.setProperty('--header-h', stackSizes.headerH + 'px');
+    rootStyle.setProperty('--title-h', stackSizes.titleH + 'px');
+    rootStyle.setProperty('--bar-h', stackSizes.barH + 'px');
+    rootStyle.setProperty('--note-h', stackSizes.noteH + 'px');
+    rootStyle.setProperty('--tools-h', stackSizes.toolsH + 'px');
+    return stackSizes;
+  }
+
+  // Keep the top bar, title, count bar, search note, column names and filter row stacked when the page scrolls.
   function updateSticky() {
-    var headerH = siteHead ? siteHead.getBoundingClientRect().height : 0;
-    document.documentElement.style.setProperty('--header-h', headerH + 'px');
+    updateStackVars();
     var h = els.headRow.getBoundingClientRect().height;
     if (h > 0) document.documentElement.style.setProperty('--filter-top', h + 'px');
-    var titleH = finderTop ? finderTop.getBoundingClientRect().height : 0;
-    document.documentElement.style.setProperty('--title-h', titleH + 'px');
     var main = document.querySelector('main.finder');
     if (main) {
       titleOffset = main.getBoundingClientRect().top + window.scrollY +
@@ -785,10 +807,8 @@
       if (wrap.classList.contains('is-head-stuck')) wrap.classList.remove('is-head-stuck');
       return;
     }
-    var headerH = siteHead ? siteHead.getBoundingClientRect().height : 0;
-    var titleH = finderTop ? finderTop.getBoundingClientRect().height : 0;
     var headH = els.headRow ? els.headRow.getBoundingClientRect().height : 0;
-    var lineTop = headerH + titleH + headH;
+    var lineTop = stackSizes.headerH + stackSizes.titleH + stackSizes.barH + stackSizes.noteH + headH;
     var cellRect = cell.getBoundingClientRect();
     var wrapRect = wrap.getBoundingClientRect();
     var stuck = cellRect.top <= lineTop + 1 && wrapRect.bottom > lineTop + cellRect.height + 1;
@@ -809,8 +829,8 @@
     var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
     var wrapRect = wrap.getBoundingClientRect();
     mobileHeadGeom = {
-      stickTop: siteHead ? siteHead.getBoundingClientRect().height : 0,
-      wrapTop: wrapRect.top + scrollY + (wrap.clientTop || 0),
+      stickTop: stackSizes.headerH + stackSizes.titleH + stackSizes.barH + stackSizes.noteH + stackSizes.toolsH,
+      wrapTop: wrapRect.top + scrollY,
       wrapHeight: wrapRect.height,
       headH: els.headRow.getBoundingClientRect().height
     };
@@ -838,6 +858,7 @@
   function updateTableFit() {
     var wrap = document.querySelector('.matrix-wrap');
     if (!wrap) return;
+    updateStackVars();
     var table = wrap.querySelector('.matrix');
     var first = table ? table.querySelector('thead tr:first-child th:nth-child(1)') : null;
     if (first && first.getBoundingClientRect().width > 0) {
@@ -1536,7 +1557,7 @@
 
     renderSearchNote(term);
     syncUrl();
-    updateTableFit();
+    updateSticky();
   }
 
   function clearFilters() {
@@ -2045,7 +2066,7 @@
       var open = wrap.classList.toggle('show-filters');
       this.setAttribute('aria-expanded', open ? 'true' : 'false');
       this.textContent = open ? 'Hide filters' : 'Filters';
-      updateMobileHead();
+      updateTableFit();
       if (!open) raf(fillVisibleRowSlots);
     });
     els.mobileSortKey.addEventListener('change', function () {

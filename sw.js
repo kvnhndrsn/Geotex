@@ -5,7 +5,7 @@
    Bump CORE_CACHE when the precache list changes. */
 'use strict';
 
-var CORE_CACHE = 'geomatch-core-2026-12-22-14';
+var CORE_CACHE = 'geomatch-core-2026-12-22-24';
 var PDF_CACHE = 'geomatch-pdfs-v2';
 
 var CORE_PATHS = [
@@ -23,6 +23,7 @@ var CORE_PATHS = [
   'pwa.js',
   'manifest.webmanifest',
   'favicon.ico',
+  'icons/logo.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
@@ -462,7 +463,7 @@ async function handlePage(request, key) {
     var hit = await cache.match(key);
     if (hit) return hit;
     return new Response(
-      '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Offline — GeoMatch</title><p>This page is not saved for offline use. <a href="./">Open GeoMatch</a></p>',
+      '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Offline — GeoSpecs</title><p>This page is not saved for offline use. <a href="./">Open GeoSpecs</a></p>',
       { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
     );
   }

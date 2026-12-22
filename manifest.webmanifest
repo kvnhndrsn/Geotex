@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "GeoMatch — Geosynthetics Finder",
-  "short_name": "GeoMatch",
+  "name": "GeoSpecs — Geosynthetics Finder",
+  "short_name": "GeoSpecs",
   "description": "Find and compare woven geotextiles, non-woven geotextiles, geogrids, composites and erosion control blankets.",
   "start_url": "./",
   "scope": "./",
@@ -12,19 +12,19 @@
   "lang": "en",
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "icons/icon-192.png?v=7",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "icons/icon-512.png?v=7",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-maskable-512.png",
+      "src": "icons/icon-maskable-512.png?v=7",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -35,25 +35,25 @@
       "name": "Woven geotextiles",
       "short_name": "Woven",
       "url": "./woven.html",
-      "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]
+      "icons": [{"src": "icons/icon-192.png?v=7", "sizes": "192x192", "type": "image/png"}]
     },
     {
       "name": "Non-woven geotextiles",
       "short_name": "Non-woven",
       "url": "./nonwoven.html",
-      "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]
+      "icons": [{"src": "icons/icon-192.png?v=7", "sizes": "192x192", "type": "image/png"}]
     },
     {
       "name": "Geogrids and composites",
       "short_name": "Geogrids",
       "url": "./geogrids.html",
-      "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]
+      "icons": [{"src": "icons/icon-192.png?v=7", "sizes": "192x192", "type": "image/png"}]
     },
     {
       "name": "Erosion control blankets",
       "short_name": "ECBs",
       "url": "./ecb.html",
-      "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]
+      "icons": [{"src": "icons/icon-192.png?v=7", "sizes": "192x192", "type": "image/png"}]
     }
   ]
 }
